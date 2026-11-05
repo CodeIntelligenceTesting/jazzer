@@ -21,6 +21,7 @@
     "com.unboundid:unboundid-ldapsdk": -1036201052,
     "io.github.classgraph:classgraph": -1461122240,
     "jakarta.el:jakarta.el-api": 171705473,
+    "jakarta.persistence:jakarta.persistence-api": -323694225,
     "jakarta.validation:jakarta.validation-api": -186402049,
     "javax.el:javax.el-api": -2068634010,
     "javax.persistence:javax.persistence-api": -631950732,
@@ -104,6 +105,7 @@
     "io.github.classgraph:classgraph": 1394841189,
     "io.projectreactor:reactor-core": 1200961785,
     "jakarta.el:jakarta.el-api": -78449182,
+    "jakarta.persistence:jakarta.persistence-api": 1039972679,
     "jakarta.validation:jakarta.validation-api": -1708329466,
     "javax.activation:javax.activation-api": 1384047725,
     "javax.annotation:javax.annotation-api": -1009230154,
@@ -367,6 +369,12 @@
         "jar": "7e84b5bed49de32b79cc5e85d90b6f5adb1a953ac67283adbb41c1e297f9c605"
       },
       "version": "6.0.1"
+    },
+    "jakarta.persistence:jakarta.persistence-api": {
+      "shasums": {
+        "jar": "be8a26b0e75c84c1b7600f759256fbc68d60333d89ec0ce3f784fc3ffa09aa8c"
+      },
+      "version": "3.2.0"
     },
     "jakarta.validation:jakarta.validation-api": {
       "shasums": {
@@ -1508,6 +1516,12 @@
     ],
     "jakarta.el:jakarta.el-api": [
       "jakarta.el"
+    ],
+    "jakarta.persistence:jakarta.persistence-api": [
+      "jakarta.persistence",
+      "jakarta.persistence.criteria",
+      "jakarta.persistence.metamodel",
+      "jakarta.persistence.spi"
     ],
     "jakarta.validation:jakarta.validation-api": [
       "jakarta.validation",
@@ -3000,6 +3014,7 @@
       "io.github.classgraph:classgraph",
       "io.projectreactor:reactor-core",
       "jakarta.el:jakarta.el-api",
+      "jakarta.persistence:jakarta.persistence-api",
       "jakarta.validation:jakarta.validation-api",
       "javax.activation:javax.activation-api",
       "javax.annotation:javax.annotation-api",
