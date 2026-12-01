@@ -240,10 +240,13 @@ JVM::JVM() {
   // Optimize GC for high throughput rather than low latency.
   options.push_back(JavaVMOption{(char *)"-XX:+UseParallelGC"});
   // CriticalJNINatives has been removed in JDK 18, EnableDynamicAgentLoading
-  // has been added in JDK 9.
+  // has been added in JDK 9, --enable-native-access in JDK 17.
   options.push_back(JavaVMOption{(char *)"-XX:+IgnoreUnrecognizedVMOptions"});
   options.push_back(JavaVMOption{(char *)"-XX:+CriticalJNINatives"});
   options.push_back(JavaVMOption{(char *)"-XX:+EnableDynamicAgentLoading"});
+  // Allows Jazzer to load its native libraries, which JDK 24+ otherwise warns
+  // about and a future JDK will deny.
+  options.push_back(JavaVMOption{(char *)"--enable-native-access=ALL-UNNAMED"});
 #endif
 
   std::vector<std::string> java_opts_args;

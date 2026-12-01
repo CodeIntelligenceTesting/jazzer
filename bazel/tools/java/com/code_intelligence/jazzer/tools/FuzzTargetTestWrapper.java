@@ -137,7 +137,8 @@ public class FuzzTargetTestWrapper {
                   "-XX:+UseParallelGC",
                   "-XX:+IgnoreUnrecognizedVMOptions",
                   "-XX:+CriticalJNINatives",
-                  "-XX:+EnableDynamicAgentLoading"));
+                  "-XX:+EnableDynamicAgentLoading",
+                  "--enable-native-access=ALL-UNNAMED"));
       if (System.getenv("JAZZER_DEBUG") != null && System.getenv("JAZZER_DEBUG").equals("1")) {
         command.add("--debug");
       }
