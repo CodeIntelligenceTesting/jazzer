@@ -56,6 +56,15 @@ public class FuzzTargetTestWrapper {
   private static final Set<String> IGNORED_WARNINGS =
       // Triggered by BatikTranscoderFuzzer on macOS in Github Actions.
       Collections.singleton("WARNING: GL pipe is running in software mode (Renderer ID=0x1020400)");
+  // Printed by JDK 24+ when Jazzer uses the memory-access methods of sun.misc.Unsafe (#1069).
+  private static final Pattern IGNORED_UNSAFE_WARNINGS =
+      Pattern.compile(
+          String.join(
+              "|",
+              "^WARNING: A terminally deprecated method in sun\\.misc\\.Unsafe has been called",
+              "^WARNING: sun\\.misc\\.Unsafe::\\w+ has been called by ",
+              "^WARNING: sun\\.misc\\.Unsafe::\\w+ will be removed in a future release",
+              "^WARNING: Please consider reporting this to the maintainers of class "));
   private static final String EXCEPTION_PREFIX = "== Java Exception: ";
   private static final String FRAME_PREFIX = "\tat ";
   private static final Pattern SANITIZER_FINDING = Pattern.compile("^SUMMARY: \\w*Sanitizer");
@@ -259,6 +268,7 @@ public class FuzzTargetTestWrapper {
         lines.stream()
             .filter(line -> line.startsWith("WARN") || line.startsWith("ERROR"))
             .filter(line -> !IGNORED_WARNINGS.contains(line))
+            .filter(line -> !IGNORED_UNSAFE_WARNINGS.matcher(line).find())
             .collect(toList());
     boolean sawError = warningsAndErrors.stream().anyMatch(line -> line.startsWith("ERROR"));
     if (!expectedWarningOrError.isPresent() && !warningsAndErrors.isEmpty()) {
