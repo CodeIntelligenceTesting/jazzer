@@ -1,0 +1,16 @@
+--- a/java/private/junit5.bzl
++++ b/java/private/junit5.bzl
+@@ -91,13 +91,6 @@
+     if exclude_engines:
+         jvm_flags = jvm_flags + ["-DJUNIT5_EXCLUDE_ENGINES=%s" % ",".join(exclude_engines)]
+ 
+-    security_manager_flag_seen = False
+-    for flag in jvm_flags:
+-        if flag.startswith("-Djava.security.manager="):
+-            security_manager_flag_seen = True
+-    if not security_manager_flag_seen:
+-        jvm_flags = jvm_flags + ["-Djava.security.manager=allow"]
+-
+     java_test(
+         name = name,
+         main_class = "com.github.bazel_contrib.contrib_rules_jvm.junit5.JUnit5Runner",

@@ -15,6 +15,15 @@ bazel_dep(name = "buildifier_prebuilt", version = "8.2.1.2")
 # TODO: Starting with version 0.28.0 the JUnit test runner is compiled for Java 11 which breaks our JDK 8 tests.
 #       https://github.com/bazel-contrib/rules_jvm/pull/307
 bazel_dep(name = "contrib_rules_jvm", version = "0.27.0")
+
+# java_junit5_test always passes -Djava.security.manager=allow, which JDK 24+ refuses to start with. rules_java already
+# passes it to tests on JDK 17 to 23, which need it.
+single_version_override(
+    module_name = "contrib_rules_jvm",
+    patch_strip = 1,
+    patches = ["//third_party:contrib_rules_jvm-no-security-manager-flag.patch"],
+)
+
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
 bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "protobuf", version = "33.5")
