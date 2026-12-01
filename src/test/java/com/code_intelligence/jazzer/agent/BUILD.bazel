@@ -1,0 +1,35 @@
+[
+    java_test(
+        name = name,
+        srcs = ["NativeAccessTest.java"],
+        args = args,
+        jvm_flags = [
+            "-XX:+IgnoreUnrecognizedVMOptions",
+            "--illegal-native-access=deny",
+        ],
+        main_class = "com.code_intelligence.jazzer.agent.NativeAccessTest",
+        use_testrunner = False,
+        deps = [
+            "//src/main/java/com/code_intelligence/jazzer/agent:agent_installer",
+            # Provides Jazzer's native library.
+            "//src/main/java/com/code_intelligence/jazzer/driver:fuzz_target_runner",
+        ],
+    )
+    for name, args in [
+        ("NativeAccessTest", []),
+        (
+            "NativeAccessWithoutAgentTest",
+            ["--without_agent"],
+        ),
+    ]
+]
+
+java_test(
+    name = "AgentInstallerTest",
+    size = "small",
+    srcs = ["AgentInstallerTest.java"],
+    deps = [
+        "//src/main/java/com/code_intelligence/jazzer/agent:agent_installer",
+        "@maven//:junit_junit",
+    ],
+)

@@ -22,6 +22,9 @@ import static com.code_intelligence.jazzer.runtime.Constants.IS_ANDROID;
 import java.lang.instrument.Instrumentation;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.bytebuddy.agent.ByteBuddyAgent;
 
@@ -52,11 +55,31 @@ public class AgentInstaller {
       Class<?> agent = Class.forName("com.code_intelligence.jazzer.agent.Agent");
       Method install = agent.getMethod("install", Instrumentation.class);
       install.invoke(null, instrumentation);
-    } catch (ClassNotFoundException
-        | InvocationTargetException
-        | NoSuchMethodException
-        | IllegalAccessException e) {
+    } catch (InvocationTargetException e) {
+      if (isNativeAccessDenied(e)) {
+        throw new IllegalStateException(
+            "Jazzer needs native access: add --enable-native-access=ALL-UNNAMED to the JVM"
+                + " arguments",
+            e);
+      }
+      throw new IllegalStateException("Failed to run Agent.install", e);
+    } catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException e) {
       throw new IllegalStateException("Failed to run Agent.install", e);
     }
+  }
+
+  // By default, installing the agent loads Jazzer's native library, which fails if the JVM denies
+  // native access.
+  static boolean isNativeAccessDenied(Throwable t) {
+    Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+    for (; t != null && seen.add(t); t = t.getCause()) {
+      // Compare by name as IllegalCallerException doesn't exist in Java 8, which Jazzer targets.
+      if (t.getClass().getName().equals("java.lang.IllegalCallerException")
+          && t.getMessage() != null
+          && t.getMessage().startsWith("Illegal native access")) {
+        return true;
+      }
+    }
+    return false;
   }
 }
