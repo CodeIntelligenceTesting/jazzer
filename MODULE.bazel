@@ -433,6 +433,26 @@ REMOTE_JDK21 = [
     for jdk in REMOTE_JDK21
 ]
 
+remote_jdk27_repos = use_extension("//third_party:jdk_27.bzl", "remote_jdk27_repos")
+
+REMOTE_JDK27 = [
+    "remote_jdk27_linux",
+    "remote_jdk27_linux_aarch64",
+    "remote_jdk27_macos",
+    "remote_jdk27_macos_aarch64",
+    "remote_jdk27_windows",
+]
+
+[
+    use_repo(remote_jdk27_repos, "{}_toolchain_config_repo".format(jdk))
+    for jdk in REMOTE_JDK27
+]
+
+[
+    register_toolchains("@{}_toolchain_config_repo//:all".format(jdk))
+    for jdk in REMOTE_JDK27
+]
+
 register_toolchains("//bazel/toolchains:kotlin_toolchain")
 
 # Used in CI.
