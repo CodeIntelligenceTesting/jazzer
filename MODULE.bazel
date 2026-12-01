@@ -45,9 +45,9 @@ SHADED_RUNTIME_MAVEN_ARTIFACTS = [
     "io.github.classgraph:classgraph:4.8.184",
     "net.bytebuddy:byte-buddy-agent:1.18.4",
     "net.jodah:typetools:0.6.3",
-    "org.ow2.asm:asm:9.9.1",
-    "org.ow2.asm:asm-commons:9.9.1",
-    "org.ow2.asm:asm-tree:9.9.1",
+    "org.ow2.asm:asm:9.11.1",
+    "org.ow2.asm:asm-commons:9.11.1",
+    "org.ow2.asm:asm-tree:9.11.1",
 ]
 
 # Runtime dependencies of Jazzer that are expected to be provided by the fuzzed project.
