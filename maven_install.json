@@ -66,9 +66,9 @@
     "org.openjdk.jmh:jmh-core": -975784527,
     "org.openjdk.jmh:jmh-generator-annprocess": -833845560,
     "org.opentest4j:opentest4j": -1152999839,
-    "org.ow2.asm:asm": 1206815935,
-    "org.ow2.asm:asm-commons": 1607605466,
-    "org.ow2.asm:asm-tree": -1365652182,
+    "org.ow2.asm:asm": 1350841764,
+    "org.ow2.asm:asm-commons": 890415337,
+    "org.ow2.asm:asm-tree": -1086258535,
     "org.springframework.cloud:spring-cloud-function-context": 191971828,
     "org.springframework.cloud:spring-cloud-function-core": -1854900684,
     "org.springframework:spring-messaging": 328550982,
@@ -92,10 +92,10 @@
     "com.google.guava:listenablefuture": 1079558157,
     "com.google.j2objc:j2objc-annotations": -1008747351,
     "com.google.protobuf:protobuf-java": 1555861032,
-    "com.google.truth.extensions:truth-java8-extension": 1186293162,
-    "com.google.truth.extensions:truth-liteproto-extension": 2044092816,
-    "com.google.truth.extensions:truth-proto-extension": -194966365,
-    "com.google.truth:truth": -1359112801,
+    "com.google.truth.extensions:truth-java8-extension": -2015579325,
+    "com.google.truth.extensions:truth-liteproto-extension": -1385654615,
+    "com.google.truth.extensions:truth-proto-extension": -2008601139,
+    "com.google.truth:truth": -1509608953,
     "com.h2database:h2": 475457751,
     "com.mikesamuel:json-sanitizer": 1715785415,
     "com.unboundid:unboundid-ldapsdk": -911278373,
@@ -148,7 +148,7 @@
     "org.glassfish:javax.el": 631698101,
     "org.hamcrest:hamcrest-core": 649657847,
     "org.hibernate:hibernate-validator": 1029552718,
-    "org.jacoco:org.jacoco.core": -1495664227,
+    "org.jacoco:org.jacoco.core": -1636461585,
     "org.javassist:javassist": 1095674094,
     "org.jboss.logging:jboss-logging": 197007362,
     "org.jetbrains.kotlin:kotlin-reflect": -1292560044,
@@ -170,9 +170,9 @@
     "org.openjdk.jmh:jmh-core": 262505124,
     "org.openjdk.jmh:jmh-generator-annprocess": 554503664,
     "org.opentest4j:opentest4j": -1584531193,
-    "org.ow2.asm:asm": 1614653533,
-    "org.ow2.asm:asm-commons": 33716409,
-    "org.ow2.asm:asm-tree": -1173653421,
+    "org.ow2.asm:asm": -406993722,
+    "org.ow2.asm:asm-commons": 1705619162,
+    "org.ow2.asm:asm-tree": -1950755079,
     "org.reactivestreams:reactive-streams": -164947187,
     "org.springframework.boot:spring-boot": 2047288717,
     "org.springframework.boot:spring-boot-autoconfigure": 1133681824,
@@ -766,21 +766,21 @@
     },
     "org.ow2.asm:asm": {
       "shasums": {
-        "jar": "6f3828a215c920059a5efa2fb55c233d6c54ec5cadca99ce1b1bdd10077c7ddd"
+        "jar": "ae4e6e10d59d0a1500317764b21881ad883f8550e33c66e6142f7032c6fb566c"
       },
-      "version": "9.9.1"
+      "version": "9.11.1"
     },
     "org.ow2.asm:asm-commons": {
       "shasums": {
-        "jar": "c2319e014ce7199f2b7f7d56d6bb991863168c3f4b6cd6c9f542a4937ef7ef88"
+        "jar": "6a5095ec53726156a78b2cd2efd45bc4e877754eca7c234f61224a53d6bfa661"
       },
-      "version": "9.9.1"
+      "version": "9.11.1"
     },
     "org.ow2.asm:asm-tree": {
       "shasums": {
-        "jar": "0f3555096b720b820bbacab0b515589bee0200bee099bda14c561738ae837ba1"
+        "jar": "2b15c3c1b288a9fad3bb2cd6d988ba9521554914ed1f2a2029141fa3f483154a"
       },
-      "version": "9.9.1"
+      "version": "9.11.1"
     },
     "org.reactivestreams:reactive-streams": {
       "shasums": {

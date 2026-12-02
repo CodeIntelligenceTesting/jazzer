@@ -50,6 +50,13 @@ The following JVM settings are recommended for running Jazzer:
   instrumentation.
 * `-XX:+EnableDynamicAgentLoading`: Silences a warning with JDK 21 and later triggered by the Java agent that Jazzer
   attaches to instrument the fuzzed code.
+* `--enable-native-access=ALL-UNNAMED`: Allows Jazzer to load its native libraries.
+  JDK 24 and later warn without it, and a future JDK will refuse to run Jazzer without it.
+
+The `jazzer` binary sets these options automatically.
+When running fuzz tests with JUnit, pass them to the test JVM together with `-XX:+IgnoreUnrecognizedVMOptions`, so that
+each JDK ignores the options it doesn't support, e.g. via `argLine` of the Maven Surefire plugin or `jvmArgs` of the
+Gradle `test` task.
 
 
 ## Passing JVM Arguments
