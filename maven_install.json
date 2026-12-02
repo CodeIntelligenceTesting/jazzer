@@ -29,7 +29,7 @@
     "junit:junit": -652553691,
     "net.bytebuddy:byte-buddy-agent": -1065427230,
     "net.jodah:typetools": 1676712931,
-    "ognl:ognl": 2052829285,
+    "ognl:ognl": -2009417364,
     "org.apache.commons:commons-imaging": -1220018277,
     "org.apache.commons:commons-jexl": 813523241,
     "org.apache.commons:commons-text": -1377889016,
@@ -72,6 +72,7 @@
     "org.springframework.cloud:spring-cloud-function-context": 191971828,
     "org.springframework.cloud:spring-cloud-function-core": -1854900684,
     "org.springframework:spring-messaging": 328550982,
+    "org.thymeleaf:thymeleaf": 2089867911,
     "repositories": -1949687017
   },
   "__RESOLVED_ARTIFACTS_HASH": {
@@ -116,7 +117,7 @@
     "net.bytebuddy:byte-buddy-agent": 1350687472,
     "net.jodah:typetools": -1869254284,
     "net.sf.jopt-simple:jopt-simple": -1677351973,
-    "ognl:ognl": 1948208138,
+    "ognl:ognl": 283904971,
     "org.apache.commons:commons-imaging": -1061935142,
     "org.apache.commons:commons-jexl": -336898056,
     "org.apache.commons:commons-lang3": 510221269,
@@ -144,12 +145,13 @@
     "org.apache.xmlgraphics:xmlgraphics-commons": -1151421338,
     "org.apiguardian:apiguardian-api": 1279798469,
     "org.assertj:assertj-core": -313838767,
+    "org.attoparser:attoparser": -672082190,
     "org.freemarker:freemarker": -1834118444,
     "org.glassfish:javax.el": 631698101,
     "org.hamcrest:hamcrest-core": 649657847,
     "org.hibernate:hibernate-validator": 1029552718,
     "org.jacoco:org.jacoco.core": -1495664227,
-    "org.javassist:javassist": 1095674094,
+    "org.javassist:javassist": 940731595,
     "org.jboss.logging:jboss-logging": 197007362,
     "org.jetbrains.kotlin:kotlin-reflect": -1292560044,
     "org.jetbrains.kotlin:kotlin-stdlib": 89537549,
@@ -174,6 +176,7 @@
     "org.ow2.asm:asm-commons": 33716409,
     "org.ow2.asm:asm-tree": -1173653421,
     "org.reactivestreams:reactive-streams": -164947187,
+    "org.slf4j:slf4j-api": -736053657,
     "org.springframework.boot:spring-boot": 2047288717,
     "org.springframework.boot:spring-boot-autoconfigure": 1133681824,
     "org.springframework.cloud:spring-cloud-function-context": -1370136668,
@@ -185,6 +188,8 @@
     "org.springframework:spring-expression": 2025602550,
     "org.springframework:spring-jcl": -962998374,
     "org.springframework:spring-messaging": -1462145322,
+    "org.thymeleaf:thymeleaf": -400591794,
+    "org.unbescape:unbescape": 1014161983,
     "xalan:serializer": 1423473969,
     "xalan:xalan": 393750935,
     "xml-apis:xml-apis": 632917632,
@@ -442,9 +447,9 @@
     },
     "ognl:ognl": {
       "shasums": {
-        "jar": "c69d04d378394ca0cc6a9dcde629555e34a1fa9540ac8ca5d07128d5ed52f491"
+        "jar": "9929910f6352a6bbc188e945ca88342964b55a1b956296bf65df55565b45f0e8"
       },
-      "version": "3.4.10"
+      "version": "3.4.17"
     },
     "org.apache.commons:commons-imaging": {
       "shasums": {
@@ -608,6 +613,12 @@
       },
       "version": "3.27.7"
     },
+    "org.attoparser:attoparser": {
+      "shasums": {
+        "jar": "8e85ebd7cd6a3e894c8745fe30779943c1d0a6214201f9a053238fc82e9893fa"
+      },
+      "version": "2.0.10.RELEASE"
+    },
     "org.freemarker:freemarker": {
       "shasums": {
         "jar": "9a9fb91cd64199232eb1ca9766148a5d30ef8944be5fac051018f96c70c8f6a3"
@@ -640,9 +651,9 @@
     },
     "org.javassist:javassist": {
       "shasums": {
-        "jar": "eba37290994b5e4868f3af98ff113f6244a6b099385d9ad46881307d3cb01aaf"
+        "jar": "1620478adc5f4d2eccd356e59513c270f1508bed53ce75deffb3107b7b43db2c"
       },
-      "version": "3.30.2-GA"
+      "version": "3.33.0-GA"
     },
     "org.jboss.logging:jboss-logging": {
       "shasums": {
@@ -788,6 +799,12 @@
       },
       "version": "1.0.3"
     },
+    "org.slf4j:slf4j-api": {
+      "shasums": {
+        "jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439"
+      },
+      "version": "2.0.20"
+    },
     "org.springframework.boot:spring-boot": {
       "shasums": {
         "jar": "fca95eb7a9547b89f9722010eceae9604a098dfbfb4cf37f80ed16354bcfdaba"
@@ -853,6 +870,18 @@
         "jar": "3f84fa9a4963a1a1764a235ee76bb85af6012f1c2358a399ddaad065889d271e"
       },
       "version": "6.1.4"
+    },
+    "org.thymeleaf:thymeleaf": {
+      "shasums": {
+        "jar": "3b10820d4b81f227c26a77426b376197fe2d2572dbae8007a7c48227a3cb5c02"
+      },
+      "version": "3.1.7.RELEASE"
+    },
+    "org.unbescape:unbescape": {
+      "shasums": {
+        "jar": "b02195dca9c3b83dcc74234f25ed7eedceacf8f75904f984bc54fc4bb0e926d0"
+      },
+      "version": "1.1.8.RELEASE"
     },
     "xalan:serializer": {
       "shasums": {
@@ -1180,6 +1209,12 @@
     "org.springframework:spring-messaging": [
       "org.springframework:spring-beans",
       "org.springframework:spring-core"
+    ],
+    "org.thymeleaf:thymeleaf": [
+      "ognl:ognl",
+      "org.attoparser:attoparser",
+      "org.slf4j:slf4j-api",
+      "org.unbescape:unbescape"
     ],
     "xalan:serializer": [
       "xml-apis:xml-apis"
@@ -2034,6 +2069,20 @@
       "org.assertj.core.util.introspection",
       "org.assertj.core.util.xml"
     ],
+    "org.attoparser:attoparser": [
+      "org.attoparser",
+      "org.attoparser.config",
+      "org.attoparser.discard",
+      "org.attoparser.dom",
+      "org.attoparser.duplicate",
+      "org.attoparser.minimize",
+      "org.attoparser.output",
+      "org.attoparser.prettyhtml",
+      "org.attoparser.select",
+      "org.attoparser.simple",
+      "org.attoparser.trace",
+      "org.attoparser.util"
+    ],
     "org.freemarker:freemarker": [
       "freemarker.cache",
       "freemarker.core",
@@ -2151,9 +2200,6 @@
       "javassist.runtime",
       "javassist.scopedpool",
       "javassist.tools",
-      "javassist.tools.reflect",
-      "javassist.tools.rmi",
-      "javassist.tools.web",
       "javassist.util",
       "javassist.util.proxy"
     ],
@@ -2485,6 +2531,12 @@
     ],
     "org.reactivestreams:reactive-streams": [
       "org.reactivestreams"
+    ],
+    "org.slf4j:slf4j-api": [
+      "org.slf4j",
+      "org.slf4j.event",
+      "org.slf4j.helpers",
+      "org.slf4j.spi"
     ],
     "org.springframework.boot:spring-boot": [
       "org.springframework.boot",
@@ -2875,6 +2927,61 @@
       "org.springframework.messaging.tcp",
       "org.springframework.messaging.tcp.reactor"
     ],
+    "org.thymeleaf:thymeleaf": [
+      "org.thymeleaf",
+      "org.thymeleaf.cache",
+      "org.thymeleaf.context",
+      "org.thymeleaf.dialect",
+      "org.thymeleaf.engine",
+      "org.thymeleaf.exceptions",
+      "org.thymeleaf.expression",
+      "org.thymeleaf.inline",
+      "org.thymeleaf.linkbuilder",
+      "org.thymeleaf.messageresolver",
+      "org.thymeleaf.model",
+      "org.thymeleaf.postprocessor",
+      "org.thymeleaf.preprocessor",
+      "org.thymeleaf.processor",
+      "org.thymeleaf.processor.cdatasection",
+      "org.thymeleaf.processor.comment",
+      "org.thymeleaf.processor.doctype",
+      "org.thymeleaf.processor.element",
+      "org.thymeleaf.processor.processinginstruction",
+      "org.thymeleaf.processor.templateboundaries",
+      "org.thymeleaf.processor.text",
+      "org.thymeleaf.processor.xmldeclaration",
+      "org.thymeleaf.standard",
+      "org.thymeleaf.standard.expression",
+      "org.thymeleaf.standard.inline",
+      "org.thymeleaf.standard.processor",
+      "org.thymeleaf.standard.serializer",
+      "org.thymeleaf.standard.util",
+      "org.thymeleaf.templatemode",
+      "org.thymeleaf.templateparser",
+      "org.thymeleaf.templateparser.markup",
+      "org.thymeleaf.templateparser.markup.decoupled",
+      "org.thymeleaf.templateparser.raw",
+      "org.thymeleaf.templateparser.reader",
+      "org.thymeleaf.templateparser.text",
+      "org.thymeleaf.templateresolver",
+      "org.thymeleaf.templateresource",
+      "org.thymeleaf.util",
+      "org.thymeleaf.util.temporal",
+      "org.thymeleaf.web",
+      "org.thymeleaf.web.servlet"
+    ],
+    "org.unbescape:unbescape": [
+      "org.unbescape",
+      "org.unbescape.css",
+      "org.unbescape.csv",
+      "org.unbescape.html",
+      "org.unbescape.java",
+      "org.unbescape.javascript",
+      "org.unbescape.json",
+      "org.unbescape.properties",
+      "org.unbescape.uri",
+      "org.unbescape.xml"
+    ],
     "xalan:serializer": [
       "org.apache.xml.serializer",
       "org.apache.xml.serializer.dom3",
@@ -3040,6 +3147,7 @@
       "org.apache.xmlgraphics:xmlgraphics-commons",
       "org.apiguardian:apiguardian-api",
       "org.assertj:assertj-core",
+      "org.attoparser:attoparser",
       "org.freemarker:freemarker",
       "org.glassfish:javax.el",
       "org.hamcrest:hamcrest-core",
@@ -3070,6 +3178,7 @@
       "org.ow2.asm:asm-commons",
       "org.ow2.asm:asm-tree",
       "org.reactivestreams:reactive-streams",
+      "org.slf4j:slf4j-api",
       "org.springframework.boot:spring-boot",
       "org.springframework.boot:spring-boot-autoconfigure",
       "org.springframework.cloud:spring-cloud-function-context",
@@ -3081,6 +3190,8 @@
       "org.springframework:spring-expression",
       "org.springframework:spring-jcl",
       "org.springframework:spring-messaging",
+      "org.thymeleaf:thymeleaf",
+      "org.unbescape:unbescape",
       "xalan:serializer",
       "xalan:xalan",
       "xml-apis:xml-apis",

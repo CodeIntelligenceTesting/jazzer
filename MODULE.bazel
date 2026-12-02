@@ -86,7 +86,7 @@ TEST_MAVEN_ARTIFACTS = [
     "jakarta.validation:jakarta.validation-api:3.1.1",
     "javax.persistence:javax.persistence-api:2.2",
     "junit:junit:4.13.2",
-    "ognl:ognl:3.4.10",
+    "ognl:ognl:3.4.17",
     "org.apache.commons:commons-jexl:2.1.1",
     "org.assertj:assertj-core:3.27.7",
     "org.freemarker:freemarker:2.3.34",
@@ -95,6 +95,7 @@ TEST_MAVEN_ARTIFACTS = [
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
+    "org.thymeleaf:thymeleaf:3.1.7.RELEASE",
 ]
 
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to

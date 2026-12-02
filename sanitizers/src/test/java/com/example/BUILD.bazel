@@ -372,6 +372,46 @@ java_fuzz_target_test(
 )
 
 [java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Thymeleaf for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Thymeleaf's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_thymeleaf_thymeleaf",
+    ],
+) for target in [
+    "ThymeleafTemplateInjection",
+    "ThymeleafViewNameInjection",
+]]
+
+# Verifies that the Thymeleaf hooks don't report fuzzer data that is only rendered as a value.
+java_fuzz_target_test(
+    name = "ThymeleafSafeModelValue",
+    srcs = ["ThymeleafSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.ThymeleafSafeModelValue",
+    deps = [
+        "@maven//:org_thymeleaf_thymeleaf",
+    ],
+)
+
+[java_fuzz_target_test(
     name = "UnsafeArrayOutOfBounds_" + method,
     srcs = [
         "UnsafeArrayOutOfBounds.java",

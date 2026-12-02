@@ -20,6 +20,7 @@ import com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh
 import com.code_intelligence.jazzer.api.HookType
 import com.code_intelligence.jazzer.api.Jazzer
 import com.code_intelligence.jazzer.api.MethodHook
+import com.code_intelligence.jazzer.api.MethodHooks
 import java.lang.invoke.MethodHandle
 
 /**
@@ -28,10 +29,14 @@ import java.lang.invoke.MethodHandle
  * - FreeMarker: Guides parsed templates and `?eval` expressions towards a canary variable reference
  *   and reports a finding when FreeMarker looks up the canary while rendering. This works regardless
  *   of hardening settings such as the `?new` class resolver.
+ * - Thymeleaf: Guides templates and preprocessed expressions towards evaluating a canary variable
+ *   expression and reports a finding when Thymeleaf evaluates it.
  */
 @Suppress("unused_parameter", "unused")
 object TemplateInjection {
     private const val SSTI_CANARY = "jazzerSsti"
+    private const val THYMELEAF_INLINE_ATTACK = "[[\${$SSTI_CANARY}]]"
+    private const val THYMELEAF_PREPROCESS_ATTACK = "__\${$SSTI_CANARY}__"
 
     private val FREEMARKER_ATTACKS =
         listOf(
@@ -46,8 +51,95 @@ object TemplateInjection {
         )
 
     init {
+        require(THYMELEAF_INLINE_ATTACK.length <= 64 && THYMELEAF_PREPROCESS_ATTACK.length <= 64) {
+            "Thymeleaf injection must fit in a table of recent compares entry (64 bytes)"
+        }
         require(FREEMARKER_ATTACKS.all { it.length <= 64 }) {
             "FreeMarker injection must fit in a table of recent compares entry (64 bytes)"
+        }
+    }
+
+    /**
+     * Guides template strings passed to Thymeleaf (e.g. when using a `StringTemplateResolver`)
+     * towards an inlined expression.
+     */
+    @MethodHooks(
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "org.thymeleaf.ITemplateEngine",
+            targetMethod = "process",
+        ),
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "org.thymeleaf.ITemplateEngine",
+            targetMethod = "processThrottled",
+        ),
+    )
+    @JvmStatic
+    fun hookThymeleafProcess(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        val template = arguments.getOrNull(0) as? String ?: return
+        Jazzer.guideTowardsContainment(template, THYMELEAF_INLINE_ATTACK, hookId)
+    }
+
+    /**
+     * Guides expressions that Thymeleaf preprocesses, e.g. Spring view names containing `::`,
+     * towards a nested `__${...}__` expression.
+     */
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "org.thymeleaf.standard.expression.StandardExpressionPreprocessor",
+        targetMethod = "preprocess",
+        additionalClassesToHook = [
+            "org.thymeleaf.standard.expression.StandardExpressionParser",
+            "org.thymeleaf.standard.expression.AssignationUtils",
+            "org.thymeleaf.standard.expression.ExpressionSequenceUtils",
+            "org.thymeleaf.standard.expression.EachUtils",
+        ],
+    )
+    @JvmStatic
+    fun hookThymeleafPreprocess(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        val input = arguments.getOrNull(1) as? String ?: return
+        Jazzer.guideTowardsContainment(input, THYMELEAF_PREPROCESS_ATTACK, hookId)
+    }
+
+    /**
+     * Reports a finding when Thymeleaf evaluates the canary, which only appears in expressions
+     * if fuzzer-controlled data was parsed as an expression.
+     */
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "org.thymeleaf.standard.expression.IStandardVariableExpressionEvaluator",
+        targetMethod = "evaluate",
+        additionalClassesToHook = [
+            "org.thymeleaf.standard.expression.VariableExpression",
+            "org.thymeleaf.standard.expression.SelectionVariableExpression",
+        ],
+    )
+    @JvmStatic
+    fun hookThymeleafEvaluate(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        val expression = arguments.getOrNull(1)?.toString() ?: return
+        if (SSTI_CANARY in expression) {
+            Jazzer.reportFindingFromHook(
+                FuzzerSecurityIssueHigh(
+                    "Server Side Template Injection\n" +
+                        "Fuzzer-controlled data was evaluated as a Thymeleaf expression: $expression",
+                ),
+            )
         }
     }
 
