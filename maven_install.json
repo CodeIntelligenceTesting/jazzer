@@ -35,6 +35,7 @@
     "org.apache.commons:commons-text": -1377889016,
     "org.apache.logging.log4j:log4j-api": -1645212456,
     "org.apache.logging.log4j:log4j-core": -521037129,
+    "org.apache.velocity:velocity-engine-core": 890011617,
     "org.apache.xmlgraphics:batik-anim": 1816317577,
     "org.apache.xmlgraphics:batik-awt-util": -243562583,
     "org.apache.xmlgraphics:batik-bridge": 2092183121,
@@ -120,11 +121,12 @@
     "ognl:ognl": 283904971,
     "org.apache.commons:commons-imaging": -1061935142,
     "org.apache.commons:commons-jexl": -336898056,
-    "org.apache.commons:commons-lang3": 510221269,
+    "org.apache.commons:commons-lang3": 1415496185,
     "org.apache.commons:commons-math3": -1383243934,
-    "org.apache.commons:commons-text": -1906378778,
+    "org.apache.commons:commons-text": 201188438,
     "org.apache.logging.log4j:log4j-api": -1814016300,
     "org.apache.logging.log4j:log4j-core": -938085786,
+    "org.apache.velocity:velocity-engine-core": -987000962,
     "org.apache.xmlgraphics:batik-anim": -2098269098,
     "org.apache.xmlgraphics:batik-awt-util": 462854305,
     "org.apache.xmlgraphics:batik-bridge": -467983036,
@@ -465,9 +467,9 @@
     },
     "org.apache.commons:commons-lang3": {
       "shasums": {
-        "jar": "4ee380259c068d1dbe9e84ab52186f2acd65de067ec09beff731fca1697fdb16"
+        "jar": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4"
       },
-      "version": "3.11"
+      "version": "3.17.0"
     },
     "org.apache.commons:commons-math3": {
       "shasums": {
@@ -492,6 +494,12 @@
         "jar": "ade7402a70667a727635d5c4c29495f4ff96f061f12539763f6f123973b465b0"
       },
       "version": "2.14.1"
+    },
+    "org.apache.velocity:velocity-engine-core": {
+      "shasums": {
+        "jar": "1c19157d1171d560088e485be97c93a7a2f7e9f56e517f0a30273c5c39df6231"
+      },
+      "version": "2.4.1"
     },
     "org.apache.xmlgraphics:batik-anim": {
       "shasums": {
@@ -978,6 +986,10 @@
     ],
     "org.apache.logging.log4j:log4j-core": [
       "org.apache.logging.log4j:log4j-api"
+    ],
+    "org.apache.velocity:velocity-engine-core": [
+      "org.apache.commons:commons-lang3",
+      "org.slf4j:slf4j-api"
     ],
     "org.apache.xmlgraphics:batik-anim": [
       "org.apache.xmlgraphics:batik-awt-util",
@@ -1754,7 +1766,8 @@
       "org.apache.commons.lang3.text",
       "org.apache.commons.lang3.text.translate",
       "org.apache.commons.lang3.time",
-      "org.apache.commons.lang3.tuple"
+      "org.apache.commons.lang3.tuple",
+      "org.apache.commons.lang3.util"
     ],
     "org.apache.commons:commons-math3": [
       "org.apache.commons.math3",
@@ -1904,6 +1917,26 @@
       "org.apache.logging.log4j.core.tools.picocli",
       "org.apache.logging.log4j.core.util",
       "org.apache.logging.log4j.core.util.datetime"
+    ],
+    "org.apache.velocity:velocity-engine-core": [
+      "org.apache.velocity",
+      "org.apache.velocity.app",
+      "org.apache.velocity.app.event",
+      "org.apache.velocity.app.event.implement",
+      "org.apache.velocity.context",
+      "org.apache.velocity.exception",
+      "org.apache.velocity.io",
+      "org.apache.velocity.runtime",
+      "org.apache.velocity.runtime.directive",
+      "org.apache.velocity.runtime.directive.contrib",
+      "org.apache.velocity.runtime.parser",
+      "org.apache.velocity.runtime.parser.node",
+      "org.apache.velocity.runtime.resource",
+      "org.apache.velocity.runtime.resource.loader",
+      "org.apache.velocity.runtime.resource.util",
+      "org.apache.velocity.runtime.visitor",
+      "org.apache.velocity.util",
+      "org.apache.velocity.util.introspection"
     ],
     "org.apache.xmlgraphics:batik-anim": [
       "org.apache.batik.anim",
@@ -3127,6 +3160,7 @@
       "org.apache.commons:commons-text",
       "org.apache.logging.log4j:log4j-api",
       "org.apache.logging.log4j:log4j-core",
+      "org.apache.velocity:velocity-engine-core",
       "org.apache.xmlgraphics:batik-anim",
       "org.apache.xmlgraphics:batik-awt-util",
       "org.apache.xmlgraphics:batik-bridge",

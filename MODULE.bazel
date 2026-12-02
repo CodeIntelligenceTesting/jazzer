@@ -88,6 +88,7 @@ TEST_MAVEN_ARTIFACTS = [
     "junit:junit:4.13.2",
     "ognl:ognl:3.4.17",
     "org.apache.commons:commons-jexl:2.1.1",
+    "org.apache.velocity:velocity-engine-core:2.4.1",
     "org.assertj:assertj-core:3.27.7",
     "org.freemarker:freemarker:2.3.34",
     "org.jacoco:org.jacoco.core:0.8.14",

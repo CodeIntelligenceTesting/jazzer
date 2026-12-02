@@ -21,6 +21,7 @@ import com.code_intelligence.jazzer.api.HookType
 import com.code_intelligence.jazzer.api.Jazzer
 import com.code_intelligence.jazzer.api.MethodHook
 import com.code_intelligence.jazzer.api.MethodHooks
+import java.io.Reader
 import java.lang.invoke.MethodHandle
 
 /**
@@ -31,12 +32,28 @@ import java.lang.invoke.MethodHandle
  *   of hardening settings such as the `?new` class resolver.
  * - Thymeleaf: Guides templates and preprocessed expressions towards evaluating a canary variable
  *   expression and reports a finding when Thymeleaf evaluates it.
+ * - Velocity: Guides parsed templates towards a canary variable reference and reports a finding
+ *   when Velocity looks up the canary while rendering.
  */
 @Suppress("unused_parameter", "unused")
 object TemplateInjection {
     private const val SSTI_CANARY = "jazzerSsti"
     private const val THYMELEAF_INLINE_ATTACK = "[[\${$SSTI_CANARY}]]"
     private const val THYMELEAF_PREPROCESS_ATTACK = "__\${$SSTI_CANARY}__"
+
+    // Velocity only evaluates the canary if it lands outside of comments, unparsed blocks and
+    // single-quoted strings, so all but the first entry break out of these contexts.
+    private val VELOCITY_ATTACKS =
+        listOf(
+            // Text and double-quoted (interpolated) strings
+            "\${$SSTI_CANARY}",
+            // Comments, unparsed blocks and single-quoted strings in #set and #if
+            "*#]]#\n'+\${$SSTI_CANARY}+'",
+            // Single-quoted method arguments and list literals
+            "',\${$SSTI_CANARY},'",
+            // Single-quoted macro arguments
+            "')\${$SSTI_CANARY}#set(\$x='",
+        )
 
     private val FREEMARKER_ATTACKS =
         listOf(
@@ -53,6 +70,9 @@ object TemplateInjection {
     init {
         require(THYMELEAF_INLINE_ATTACK.length <= 64 && THYMELEAF_PREPROCESS_ATTACK.length <= 64) {
             "Thymeleaf injection must fit in a table of recent compares entry (64 bytes)"
+        }
+        require(VELOCITY_ATTACKS.all { it.length <= 64 }) {
+            "Velocity injection must fit in a table of recent compares entry (64 bytes)"
         }
         require(FREEMARKER_ATTACKS.all { it.length <= 64 }) {
             "FreeMarker injection must fit in a table of recent compares entry (64 bytes)"
@@ -141,6 +161,68 @@ object TemplateInjection {
                 ),
             )
         }
+    }
+
+    /**
+     * Reports a finding when Velocity looks up the canary variable, which only happens if
+     * fuzzer-controlled data was parsed as part of a template.
+     *
+     * Velocity 2.x looks up variables via InternalContextAdapter, which only inherits `get` from
+     * Context. Hooks on interfaces also apply to calls on interfaces extending them.
+     */
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "org.apache.velocity.context.Context",
+        targetMethod = "get",
+        additionalClassesToHook = ["org.apache.velocity.runtime.parser.node.ASTReference"],
+    )
+    @JvmStatic
+    fun hookVelocityContextGet(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        if (arguments.getOrNull(0) == SSTI_CANARY) {
+            Jazzer.reportFindingFromHook(
+                FuzzerSecurityIssueHigh(
+                    "Server Side Template Injection\n" +
+                        "Fuzzer-controlled data was evaluated as a Velocity context key: $SSTI_CANARY",
+                ),
+            )
+        }
+    }
+
+    /**
+     * Guides all template source that Velocity parses (templates from resource loaders,
+     * `Velocity.evaluate` and the `#evaluate` directive) towards a canary variable reference.
+     */
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "org.apache.velocity.runtime.RuntimeServices",
+        targetMethod = "parse",
+        additionalClassesToHook = [
+            "org.apache.velocity.runtime.RuntimeInstance",
+            "org.apache.velocity.runtime.RuntimeSingleton",
+            "org.apache.velocity.Template",
+            "org.apache.velocity.runtime.directive.Evaluate",
+        ],
+    )
+    @JvmStatic
+    fun hookVelocityParse(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        val source =
+            when (val src = arguments.getOrNull(0)) {
+                is String -> src
+                // libFuzzer only uses the needle, so readers that can't be peeked at are still guided.
+                is Reader -> if (src.markSupported()) peekMarkableReader(src, 64) else ""
+                else -> return
+            }
+        VELOCITY_ATTACKS.forEach { Jazzer.guideTowardsContainment(source, it, hookId) }
     }
 
     /**
