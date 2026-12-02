@@ -454,6 +454,72 @@ java_fuzz_target_test(
 )
 
 [java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Pebble for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Pebble's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:io_pebbletemplates_pebble",
+    ],
+) for target in [
+    "PebbleDoubleQuotedInjection",
+    "PebbleSingleQuotedInjection",
+    "PebbleTemplateInjection",
+]]
+
+# Pebble 3.1, the last release using the com.mitchellbosecke.pebble package.
+java_fuzz_target_test(
+    name = "PebbleLegacyTemplateInjection",
+    srcs = ["PebbleLegacyTemplateInjection.java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example.PebbleLegacyTemplateInjection",
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    runtime_deps = [
+        "@maven//:org_slf4j_slf4j_api",
+        "@maven//:org_unbescape_unbescape",
+    ],
+    deps = [
+        "@pebble_legacy_jar//jar",
+    ],
+)
+
+# Verifies that the Pebble hooks don't report fuzzer data that is only rendered as a value. Hooks
+# are applied to all classes to also cover Pebble's internal call sites.
+java_fuzz_target_test(
+    name = "PebbleSafeModelValue",
+    srcs = ["PebbleSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.PebbleSafeModelValue",
+    deps = [
+        "@maven//:io_pebbletemplates_pebble",
+    ],
+)
+
+[java_fuzz_target_test(
     name = "UnsafeArrayOutOfBounds_" + method,
     srcs = [
         "UnsafeArrayOutOfBounds.java",

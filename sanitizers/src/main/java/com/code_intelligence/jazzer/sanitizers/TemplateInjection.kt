@@ -34,6 +34,10 @@ import java.lang.invoke.MethodHandle
  *   expression and reports a finding when Thymeleaf evaluates it.
  * - Velocity: Guides parsed templates towards a canary variable reference and reports a finding
  *   when Velocity looks up the canary while rendering.
+ * - Pebble: Guides tokenized templates towards a canary variable reference and reports a finding
+ *   when Pebble looks up the canary while rendering. Covers both the current
+ *   `io.pebbletemplates.pebble` package and the `com.mitchellbosecke.pebble` package used by
+ *   releases before 3.2.
  */
 @Suppress("unused_parameter", "unused")
 object TemplateInjection {
@@ -55,6 +59,18 @@ object TemplateInjection {
             "')\${$SSTI_CANARY}#set(\$x='",
         )
 
+    // Pebble only evaluates the canary if it lands outside of comments, verbatim blocks and
+    // string literals. Double-quoted strings interpolate #{...}.
+    private val PEBBLE_ATTACKS =
+        listOf(
+            // Text; survives input filters that strip quotes
+            "{{$SSTI_CANARY}}",
+            // Text, single- and double-quoted strings and comments
+            "#{$SSTI_CANARY}'~$SSTI_CANARY~'#}{{$SSTI_CANARY}}",
+            // Verbatim blocks
+            "{% endverbatim %}{{$SSTI_CANARY}}{% verbatim %}",
+        )
+
     private val FREEMARKER_ATTACKS =
         listOf(
             // Text and string literals, default syntax
@@ -73,6 +89,9 @@ object TemplateInjection {
         }
         require(VELOCITY_ATTACKS.all { it.length <= 64 }) {
             "Velocity injection must fit in a table of recent compares entry (64 bytes)"
+        }
+        require(PEBBLE_ATTACKS.all { it.length <= 64 }) {
+            "Pebble injection must fit in a table of recent compares entry (64 bytes)"
         }
         require(FREEMARKER_ATTACKS.all { it.length <= 64 }) {
             "FreeMarker injection must fit in a table of recent compares entry (64 bytes)"
@@ -223,6 +242,75 @@ object TemplateInjection {
                 else -> return
             }
         VELOCITY_ATTACKS.forEach { Jazzer.guideTowardsContainment(source, it, hookId) }
+    }
+
+    /**
+     * Guides all template source that Pebble compiles (`getTemplate` with any loader,
+     * `getLiteralTemplate`, `include` and `extends`) towards a canary variable reference.
+     */
+    @MethodHooks(
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "io.pebbletemplates.pebble.lexer.Lexer",
+            targetMethod = "tokenize",
+            additionalClassesToHook = ["io.pebbletemplates.pebble.PebbleEngine"],
+        ),
+        // Pebble 2.x tokenizes templates in an anonymous cache loader.
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "com.mitchellbosecke.pebble.lexer.Lexer",
+            targetMethod = "tokenize",
+            additionalClassesToHook = [
+                "com.mitchellbosecke.pebble.PebbleEngine",
+                "com.mitchellbosecke.pebble.PebbleEngine\$1",
+            ],
+        ),
+    )
+    @JvmStatic
+    fun hookPebbleTokenize(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        // libFuzzer only uses the needle, so there's no need to peek at the Reader.
+        PEBBLE_ATTACKS.forEach { Jazzer.guideTowardsContainment("", it, hookId) }
+    }
+
+    /**
+     * Reports a finding when Pebble looks up the canary variable, which only happens if
+     * fuzzer-controlled data was compiled as part of a template. This works regardless of the
+     * configured method access validator.
+     */
+    @MethodHooks(
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "io.pebbletemplates.pebble.template.ScopeChain",
+            targetMethod = "get",
+            additionalClassesToHook = ["io.pebbletemplates.pebble.node.expression.ContextVariableExpression"],
+        ),
+        MethodHook(
+            type = HookType.BEFORE,
+            targetClassName = "com.mitchellbosecke.pebble.template.ScopeChain",
+            targetMethod = "get",
+            additionalClassesToHook = ["com.mitchellbosecke.pebble.node.expression.ContextVariableExpression"],
+        ),
+    )
+    @JvmStatic
+    fun hookPebbleVariableLookup(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        if (arguments.getOrNull(0) == SSTI_CANARY) {
+            Jazzer.reportFindingFromHook(
+                FuzzerSecurityIssueHigh(
+                    "Server Side Template Injection\n" +
+                        "Fuzzer-controlled data was evaluated as a Pebble template",
+                ),
+            )
+        }
     }
 
     /**

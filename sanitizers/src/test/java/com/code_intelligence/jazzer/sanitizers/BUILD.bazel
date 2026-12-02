@@ -19,6 +19,7 @@ java_junit5_test(
         "//sanitizers/src/main/java/com/code_intelligence/jazzer/sanitizers:constants",
         "//src/main/java/com/code_intelligence/jazzer/api:hooks",
         "@clojure_jar//jar",
+        "@maven//:io_pebbletemplates_pebble",
         "@maven//:jakarta_el_jakarta_el_api",
         "@maven//:jakarta_validation_jakarta_validation_api",
         "@maven//:javax_el_javax_el_api",
@@ -34,5 +35,6 @@ java_junit5_test(
         "@maven//:org_springframework_cloud_spring_cloud_function_context",
         "@maven//:org_springframework_cloud_spring_cloud_function_core",
         "@maven//:org_thymeleaf_thymeleaf",
+        "@pebble_legacy_jar//jar",
     ],
 )

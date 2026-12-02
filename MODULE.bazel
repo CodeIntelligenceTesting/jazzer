@@ -82,6 +82,7 @@ TEST_MAVEN_ARTIFACTS = [
     "com.google.truth.extensions:truth-liteproto-extension:1.4.5",
     "com.google.truth.extensions:truth-proto-extension:1.4.5",
     "com.google.truth:truth:1.4.5",
+    "io.pebbletemplates:pebble:4.2.0",
     "jakarta.el:jakarta.el-api:6.0.1",
     "jakarta.validation:jakarta.validation-api:3.1.1",
     "javax.persistence:javax.persistence-api:2.2",
@@ -96,7 +97,9 @@ TEST_MAVEN_ARTIFACTS = [
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
+    "org.slf4j:slf4j-api:2.0.20",  # Runtime dependency of @pebble_legacy_jar
     "org.thymeleaf:thymeleaf:3.1.7.RELEASE",
+    "org.unbescape:unbescape:1.1.8.RELEASE",  # Runtime dependency of @pebble_legacy_jar
 ]
 
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to
@@ -290,6 +293,14 @@ http_jar(
     name = "clojure_spec_alpha_jar",
     sha256 = "67ec898eb55c66a957a55279dd85d1376bb994bd87668b2b0de1eb3b97e8aae0",
     url = "https://repo1.maven.org/maven2/org/clojure/spec.alpha/0.3.218/spec.alpha-0.3.218.jar",
+)
+
+# Pebble releases before 3.2 use the com.mitchellbosecke.pebble package. They share their Maven
+# coordinates with the current release, so the last such release is fetched as a plain jar.
+http_jar(
+    name = "pebble_legacy_jar",
+    sha256 = "e9ff32ac26759798f440cd3241b2d398fc041a9d6d024b3c0a8d3fde38ca4927",
+    url = "https://repo1.maven.org/maven2/io/pebbletemplates/pebble/3.1.6/pebble-3.1.6.jar",
 )
 
 http_jar(

@@ -20,6 +20,7 @@
     "com.mikesamuel:json-sanitizer": -1840608028,
     "com.unboundid:unboundid-ldapsdk": -1036201052,
     "io.github.classgraph:classgraph": -1461122240,
+    "io.pebbletemplates:pebble": 1545301986,
     "jakarta.el:jakarta.el-api": 171705473,
     "jakarta.validation:jakarta.validation-api": -186402049,
     "javax.el:javax.el-api": -2068634010,
@@ -70,10 +71,12 @@
     "org.ow2.asm:asm": 1206815935,
     "org.ow2.asm:asm-commons": 1607605466,
     "org.ow2.asm:asm-tree": -1365652182,
+    "org.slf4j:slf4j-api": -1656080080,
     "org.springframework.cloud:spring-cloud-function-context": 191971828,
     "org.springframework.cloud:spring-cloud-function-core": -1854900684,
     "org.springframework:spring-messaging": 328550982,
     "org.thymeleaf:thymeleaf": 2089867911,
+    "org.unbescape:unbescape": -404718364,
     "repositories": -1949687017
   },
   "__RESOLVED_ARTIFACTS_HASH": {
@@ -104,6 +107,7 @@
     "commons-io:commons-io": -666806869,
     "commons-logging:commons-logging": -2131529292,
     "io.github.classgraph:classgraph": 1394841189,
+    "io.pebbletemplates:pebble": 2056335635,
     "io.projectreactor:reactor-core": 1200961785,
     "jakarta.el:jakarta.el-api": -78449182,
     "jakarta.validation:jakarta.validation-api": -1708329466,
@@ -362,6 +366,12 @@
         "jar": "6e564e29cec95a392268a609f09071d56199383d906ac70e91753a7998d1a3e8"
       },
       "version": "4.8.184"
+    },
+    "io.pebbletemplates:pebble": {
+      "shasums": {
+        "jar": "01835bac1de7fba72047dda09c2f8451d4d7f300186f7dcc7bda08c47bf97db6"
+      },
+      "version": "4.2.0"
     },
     "io.projectreactor:reactor-core": {
       "shasums": {
@@ -966,6 +976,10 @@
       "org.jspecify:jspecify",
       "org.ow2.asm:asm"
     ],
+    "io.pebbletemplates:pebble": [
+      "org.slf4j:slf4j-api",
+      "org.unbescape:unbescape"
+    ],
     "io.projectreactor:reactor-core": [
       "org.reactivestreams:reactive-streams"
     ],
@@ -1540,6 +1554,31 @@
       "nonapi.io.github.classgraph.scanspec",
       "nonapi.io.github.classgraph.types",
       "nonapi.io.github.classgraph.utils"
+    ],
+    "io.pebbletemplates:pebble": [
+      "io.pebbletemplates.pebble",
+      "io.pebbletemplates.pebble.attributes",
+      "io.pebbletemplates.pebble.attributes.methodaccess",
+      "io.pebbletemplates.pebble.cache",
+      "io.pebbletemplates.pebble.cache.tag",
+      "io.pebbletemplates.pebble.cache.template",
+      "io.pebbletemplates.pebble.error",
+      "io.pebbletemplates.pebble.extension",
+      "io.pebbletemplates.pebble.extension.core",
+      "io.pebbletemplates.pebble.extension.debug",
+      "io.pebbletemplates.pebble.extension.escaper",
+      "io.pebbletemplates.pebble.extension.i18n",
+      "io.pebbletemplates.pebble.extension.writer",
+      "io.pebbletemplates.pebble.lexer",
+      "io.pebbletemplates.pebble.loader",
+      "io.pebbletemplates.pebble.node",
+      "io.pebbletemplates.pebble.node.expression",
+      "io.pebbletemplates.pebble.node.fornode",
+      "io.pebbletemplates.pebble.operator",
+      "io.pebbletemplates.pebble.parser",
+      "io.pebbletemplates.pebble.template",
+      "io.pebbletemplates.pebble.tokenParser",
+      "io.pebbletemplates.pebble.utils"
     ],
     "io.projectreactor:reactor-core": [
       "reactor.adapter",
@@ -3138,6 +3177,7 @@
       "commons-io:commons-io",
       "commons-logging:commons-logging",
       "io.github.classgraph:classgraph",
+      "io.pebbletemplates:pebble",
       "io.projectreactor:reactor-core",
       "jakarta.el:jakarta.el-api",
       "jakarta.validation:jakarta.validation-api",
