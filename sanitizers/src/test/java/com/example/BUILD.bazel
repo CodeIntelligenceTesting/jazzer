@@ -314,23 +314,255 @@ java_fuzz_target_test(
     ],
 )
 
-java_fuzz_target_test(
-    name = "TemplateInjection",
-    srcs = [
-        "TemplateInjection.java",
-    ],
+# FreeMarker template injection. Hooks are only applied to the harness and the classes listed in
+# the hooks' additionalClassesToHook, as in JUnit fuzz tests, to verify that these lists are
+# complete.
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
     allowed_findings = [
-        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical",
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
     ],
     # FreeMarker has too many classes to instrument safely
     fuzzer_args = [
         "--instrumentation_includes=com.example.**",
+        "--custom_hook_includes=com.example.**",
     ],
     tags = ["dangerous"],
-    target_class = "com.example.TemplateInjection",
+    target_class = "com.example." + target,
     verify_crash_reproducer = False,
     deps = [
         "@maven//:org_freemarker_freemarker",
+    ],
+) for target in [
+    "FreeMarkerEvalInjection",
+    "FreeMarkerHardenedInjection",
+    "FreeMarkerSquareBracketInjection",
+    "TemplateInjection",
+]]
+
+# FreeMarker reads template files through a Reader that doesn't support mark(). Verifies that the
+# template injection guidance doesn't break loading them. Fuzzer data is only passed as a value.
+java_fuzz_target_test(
+    name = "FreeMarkerFileTemplate",
+    srcs = ["FreeMarkerFileTemplate.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=10000",
+    ],
+    target_class = "com.example.FreeMarkerFileTemplate",
+    deps = [
+        "@maven//:org_freemarker_freemarker",
+    ],
+)
+
+# Verifies that the FreeMarker hooks don't report fuzzer data that is only rendered as a value.
+# Hooks are applied to all classes to also cover FreeMarker's internal call sites.
+java_fuzz_target_test(
+    name = "FreeMarkerSafeModelValue",
+    srcs = ["FreeMarkerSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.FreeMarkerSafeModelValue",
+    deps = [
+        "@maven//:org_freemarker_freemarker",
+    ],
+)
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Thymeleaf for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Thymeleaf's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_thymeleaf_thymeleaf",
+    ],
+) for target in [
+    "ThymeleafTemplateInjection",
+    "ThymeleafViewNameInjection",
+]]
+
+# Verifies that the Thymeleaf hooks don't report fuzzer data that is only rendered as a value.
+java_fuzz_target_test(
+    name = "ThymeleafSafeModelValue",
+    srcs = ["ThymeleafSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.ThymeleafSafeModelValue",
+    deps = [
+        "@maven//:org_thymeleaf_thymeleaf",
+    ],
+)
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Velocity for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Velocity's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_apache_velocity_velocity_engine_core",
+    ],
+) for target in [
+    "VelocityEvaluateDirective",
+    "VelocitySingleQuotedInjection",
+    "VelocityTemplateInjection",
+]]
+
+# Verifies that the Velocity hooks don't report fuzzer data that is only rendered as a value. Hooks
+# are applied to all classes to also cover Velocity's internal call sites.
+java_fuzz_target_test(
+    name = "VelocitySafeModelValue",
+    srcs = ["VelocitySafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.VelocitySafeModelValue",
+    deps = [
+        "@maven//:org_apache_velocity_velocity_engine_core",
+    ],
+)
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Pebble for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Pebble's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:io_pebbletemplates_pebble",
+    ],
+) for target in [
+    "PebbleDoubleQuotedInjection",
+    "PebbleSingleQuotedInjection",
+    "PebbleTemplateInjection",
+]]
+
+# Pebble 3.1, the last release using the com.mitchellbosecke.pebble package.
+java_fuzz_target_test(
+    name = "PebbleLegacyTemplateInjection",
+    srcs = ["PebbleLegacyTemplateInjection.java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example.PebbleLegacyTemplateInjection",
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    runtime_deps = [
+        "@maven//:org_slf4j_slf4j_api",
+        "@maven//:org_unbescape_unbescape",
+    ],
+    deps = [
+        "@pebble_legacy_jar//jar",
+    ],
+)
+
+# Verifies that the Pebble hooks don't report fuzzer data that is only rendered as a value. Hooks
+# are applied to all classes to also cover Pebble's internal call sites.
+java_fuzz_target_test(
+    name = "PebbleSafeModelValue",
+    srcs = ["PebbleSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.PebbleSafeModelValue",
+    deps = [
+        "@maven//:io_pebbletemplates_pebble",
+    ],
+)
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Jinjava for
+        # coverage would make the test slower and log a warning about its bundled Java 5 classes.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Jinjava's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:com_hubspot_jinjava_jinjava",
+    ],
+) for target in [
+    "JinjavaCommentInjection",
+    "JinjavaNestedInterpretation",
+    "JinjavaRawBlockInjection",
+    "JinjavaSingleQuotedInjection",
+    "JinjavaTemplateInjection",
+]]
+
+# Verifies that the Jinjava hooks don't report fuzzer data that is only rendered as a value with
+# nested interpretation disabled. Hooks are applied to all classes to also cover Jinjava's internal
+# call sites.
+java_fuzz_target_test(
+    name = "JinjavaSafeModelValue",
+    srcs = ["JinjavaSafeModelValue.java"],
+    # Jinjava bundles a copy of JUEL compiled for Java 5.
+    expected_warning_or_error = "WARN: Some hooks could not be applied to class files built for Java 7 or lower.",
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.JinjavaSafeModelValue",
+    deps = [
+        "@maven//:com_hubspot_jinjava_jinjava",
     ],
 )
 

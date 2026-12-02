@@ -82,12 +82,14 @@ TEST_MAVEN_ARTIFACTS = [
     "com.google.truth.extensions:truth-liteproto-extension:1.4.5",
     "com.google.truth.extensions:truth-proto-extension:1.4.5",
     "com.google.truth:truth:1.4.5",
+    "io.pebbletemplates:pebble:4.2.0",
     "jakarta.el:jakarta.el-api:6.0.1",
     "jakarta.validation:jakarta.validation-api:3.1.1",
     "javax.persistence:javax.persistence-api:2.2",
     "junit:junit:4.13.2",
-    "ognl:ognl:3.4.10",
+    "ognl:ognl:3.4.17",
     "org.apache.commons:commons-jexl:2.1.1",
+    "org.apache.velocity:velocity-engine-core:2.4.1",
     "org.assertj:assertj-core:3.27.7",
     "org.freemarker:freemarker:2.3.34",
     "org.jacoco:org.jacoco.core:0.8.14",
@@ -95,6 +97,16 @@ TEST_MAVEN_ARTIFACTS = [
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
+    "org.slf4j:slf4j-api:2.0.20",  # Runtime dependency of @pebble_legacy_jar
+    "org.thymeleaf:thymeleaf:3.1.7.RELEASE",
+    "org.unbescape:unbescape:1.1.8.RELEASE",  # Runtime dependency of @pebble_legacy_jar
+]
+
+# Dependencies used to support Jazzer's own tests whose later versions require a newer Java version
+# than Jazzer's tests run on. Not updated by Renovate.
+TEST_MAVEN_ARTIFACTS_JAVA8 = [
+    # keep sorted
+    "com.hubspot.jinjava:jinjava:2.7.7",  # 2.8 and later require Java 17
 ]
 
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to
@@ -104,9 +116,12 @@ VULNERABLE_TEST_MAVEN_ARTIFACTS = [
     # keep sorted
     "com.alibaba:fastjson:1.2.75",
     "com.beust:klaxon:5.5",
+    "com.fasterxml.jackson.core:jackson-annotations:2.12.1",  # Must match jackson-databind
     "com.fasterxml.jackson.core:jackson-core:2.12.1",
     "com.fasterxml.jackson.core:jackson-databind:2.12.1",
     "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:2.12.1",
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.12.1",  # Must match jackson-databind (used by Jinjava)
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.12.1",  # Must match jackson-databind (used by Jinjava)
     "com.h2database:h2:2.1.212",
     "com.mikesamuel:json-sanitizer:1.2.1",
     "com.unboundid:unboundid-ldapsdk:6.0.3",
@@ -161,7 +176,7 @@ maven.override(
         group = coordinate.split(":")[0],
         version = coordinate.split(":")[2],
     )
-    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + VULNERABLE_TEST_MAVEN_ARTIFACTS
+    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + TEST_MAVEN_ARTIFACTS_JAVA8 + VULNERABLE_TEST_MAVEN_ARTIFACTS
 ]
 
 maven.install(
@@ -288,6 +303,14 @@ http_jar(
     name = "clojure_spec_alpha_jar",
     sha256 = "67ec898eb55c66a957a55279dd85d1376bb994bd87668b2b0de1eb3b97e8aae0",
     url = "https://repo1.maven.org/maven2/org/clojure/spec.alpha/0.3.218/spec.alpha-0.3.218.jar",
+)
+
+# Pebble releases before 3.2 use the com.mitchellbosecke.pebble package. They share their Maven
+# coordinates with the current release, so the last such release is fetched as a plain jar.
+http_jar(
+    name = "pebble_legacy_jar",
+    sha256 = "e9ff32ac26759798f440cd3241b2d398fc041a9d6d024b3c0a8d3fde38ca4927",
+    url = "https://repo1.maven.org/maven2/io/pebbletemplates/pebble/3.1.6/pebble-3.1.6.jar",
 )
 
 http_jar(
