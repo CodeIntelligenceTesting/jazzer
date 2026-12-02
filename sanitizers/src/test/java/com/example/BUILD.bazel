@@ -334,6 +334,21 @@ java_fuzz_target_test(
     ],
 )
 
+# FreeMarker reads template files through a Reader that doesn't support mark(). Verifies that the
+# template injection guidance doesn't break loading them. Fuzzer data is only passed as a value.
+java_fuzz_target_test(
+    name = "FreeMarkerFileTemplate",
+    srcs = ["FreeMarkerFileTemplate.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=10000",
+    ],
+    target_class = "com.example.FreeMarkerFileTemplate",
+    deps = [
+        "@maven//:org_freemarker_freemarker",
+    ],
+)
+
 [java_fuzz_target_test(
     name = "UnsafeArrayOutOfBounds_" + method,
     srcs = [

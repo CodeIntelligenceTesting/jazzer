@@ -54,11 +54,15 @@ object TemplateInjection {
         (1..2)
             .mapNotNull { idx -> (arguments.getOrNull(idx) as? Reader) }
             .forEach { reader ->
-                Jazzer.guideTowardsContainment(
-                    peekMarkableReader(reader, FREEMARKER_INJECTION_ATTACK.length),
-                    FREEMARKER_INJECTION_ATTACK,
-                    hookId,
-                )
+                // FreeMarker reads template files through readers that don't support mark(). libFuzzer
+                // only uses the needle, so these are still guided.
+                val content =
+                    if (reader.markSupported()) {
+                        peekMarkableReader(reader, FREEMARKER_INJECTION_ATTACK.length)
+                    } else {
+                        ""
+                    }
+                Jazzer.guideTowardsContainment(content, FREEMARKER_INJECTION_ATTACK, hookId)
             }
     }
 }
