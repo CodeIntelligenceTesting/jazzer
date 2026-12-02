@@ -314,25 +314,32 @@ java_fuzz_target_test(
     ],
 )
 
-java_fuzz_target_test(
-    name = "TemplateInjection",
-    srcs = [
-        "TemplateInjection.java",
-    ],
+# FreeMarker template injection. Hooks are only applied to the harness and the classes listed in
+# the hooks' additionalClassesToHook, as in JUnit fuzz tests, to verify that these lists are
+# complete.
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
     allowed_findings = [
-        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical",
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
     ],
     # FreeMarker has too many classes to instrument safely
     fuzzer_args = [
         "--instrumentation_includes=com.example.**",
+        "--custom_hook_includes=com.example.**",
     ],
     tags = ["dangerous"],
-    target_class = "com.example.TemplateInjection",
+    target_class = "com.example." + target,
     verify_crash_reproducer = False,
     deps = [
         "@maven//:org_freemarker_freemarker",
     ],
-)
+) for target in [
+    "FreeMarkerEvalInjection",
+    "FreeMarkerHardenedInjection",
+    "FreeMarkerSquareBracketInjection",
+    "TemplateInjection",
+]]
 
 # FreeMarker reads template files through a Reader that doesn't support mark(). Verifies that the
 # template injection guidance doesn't break loading them. Fuzzer data is only passed as a value.
@@ -344,6 +351,21 @@ java_fuzz_target_test(
         "-runs=10000",
     ],
     target_class = "com.example.FreeMarkerFileTemplate",
+    deps = [
+        "@maven//:org_freemarker_freemarker",
+    ],
+)
+
+# Verifies that the FreeMarker hooks don't report fuzzer data that is only rendered as a value.
+# Hooks are applied to all classes to also cover FreeMarker's internal call sites.
+java_fuzz_target_test(
+    name = "FreeMarkerSafeModelValue",
+    srcs = ["FreeMarkerSafeModelValue.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.FreeMarkerSafeModelValue",
     deps = [
         "@maven//:org_freemarker_freemarker",
     ],

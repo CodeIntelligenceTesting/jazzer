@@ -16,53 +16,93 @@
 
 package com.code_intelligence.jazzer.sanitizers
 
+import com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh
 import com.code_intelligence.jazzer.api.HookType
 import com.code_intelligence.jazzer.api.Jazzer
 import com.code_intelligence.jazzer.api.MethodHook
-import java.io.Reader
 import java.lang.invoke.MethodHandle
 
 /**
- * Guides FreeMarker templates towards patterns that can trigger OS command injections.
+ * Detects server-side template injection (SSTI).
  *
- * This does not report findings directly; it steers inputs towards OS command injections,
- * which are detected by another bug detector.
+ * - FreeMarker: Guides parsed templates and `?eval` expressions towards a canary variable reference
+ *   and reports a finding when FreeMarker looks up the canary while rendering. This works regardless
+ *   of hardening settings such as the `?new` class resolver.
  */
 @Suppress("unused_parameter", "unused")
 object TemplateInjection {
-    private const val FREEMARKER_INJECTION_ATTACK: String = "\${\"freemarker.template.utility.Execute\"?new()(\"jazze\")}"
+    private const val SSTI_CANARY = "jazzerSsti"
+
+    private val FREEMARKER_ATTACKS =
+        listOf(
+            // Text and string literals, default syntax
+            "\${$SSTI_CANARY}",
+            // Text, all string literals and comments, in every tag and interpolation syntax
+            "-->--]\"+$SSTI_CANARY+\"'+$SSTI_CANARY+'\${$SSTI_CANARY}[=$SSTI_CANARY]",
+            // ?eval evaluates a single expression
+            SSTI_CANARY,
+            // noparse blocks (angle-bracket syntax)
+            "</#noparse>\${$SSTI_CANARY}<#noparse>",
+        )
 
     init {
-        require(FREEMARKER_INJECTION_ATTACK.length <= 64) {
+        require(FREEMARKER_ATTACKS.all { it.length <= 64 }) {
             "FreeMarker injection must fit in a table of recent compares entry (64 bytes)"
         }
     }
 
+    /**
+     * Reports a finding when FreeMarker looks up the canary variable, which only happens if
+     * fuzzer-controlled data was parsed as part of a template or an `?eval` expression.
+     */
     @MethodHook(
         type = HookType.BEFORE,
-        targetClassName = "freemarker.template.Template",
-        targetMethod = "<init>",
-        additionalClassesToHook = ["freemarker.template.Template"],
+        targetClassName = "freemarker.core.Environment",
+        targetMethod = "getVariable",
+        additionalClassesToHook = [
+            "freemarker.core.Identifier",
+            "freemarker.core.BuiltinVariable\$VarsHash",
+        ],
     )
     @JvmStatic
-    fun hookFreemarker(
+    fun hookFreemarkerVariableLookup(
         method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any>,
         hookId: Int,
     ) {
-        (1..2)
-            .mapNotNull { idx -> (arguments.getOrNull(idx) as? Reader) }
-            .forEach { reader ->
-                // FreeMarker reads template files through readers that don't support mark(). libFuzzer
-                // only uses the needle, so these are still guided.
-                val content =
-                    if (reader.markSupported()) {
-                        peekMarkableReader(reader, FREEMARKER_INJECTION_ATTACK.length)
-                    } else {
-                        ""
-                    }
-                Jazzer.guideTowardsContainment(content, FREEMARKER_INJECTION_ATTACK, hookId)
-            }
+        if (arguments.getOrNull(0) == SSTI_CANARY) {
+            Jazzer.reportFindingFromHook(
+                FuzzerSecurityIssueHigh(
+                    "Server Side Template Injection\n" +
+                        "Fuzzer-controlled data was evaluated as a FreeMarker template",
+                ),
+            )
+        }
+    }
+
+    /**
+     * Guides all FreeMarker template source and `?eval` expressions towards a canary variable
+     * reference. Every template creates its parser in its own constructor, regardless of whether it
+     * is created directly, by a template loader or by `?interpret`. `?eval` creates a parser without
+     * creating a template.
+     */
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "freemarker.core.FMParser",
+        targetMethod = "<init>",
+        additionalClassesToHook = [
+            "freemarker.template.Template",
+            "freemarker.core.BuiltInsForStringsMisc\$evalBI",
+        ],
+    )
+    @JvmStatic
+    fun hookFreemarkerParse(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        FREEMARKER_ATTACKS.forEach { Jazzer.guideTowardsContainment("", it, hookId) }
     }
 }
