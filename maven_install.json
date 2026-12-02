@@ -3,9 +3,12 @@
   "__INPUT_ARTIFACTS_HASH": {
     "com.alibaba:fastjson": 1817768268,
     "com.beust:klaxon": 338175087,
+    "com.fasterxml.jackson.core:jackson-annotations": -1579035903,
     "com.fasterxml.jackson.core:jackson-core": 723971516,
     "com.fasterxml.jackson.core:jackson-databind": 1657199092,
     "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor": 524096757,
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": 1502968880,
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": 1379952144,
     "com.github.jsqlparser:jsqlparser": -85077207,
     "com.google.code.findbugs:jsr305": 495355163,
     "com.google.code.gson:gson": -2119346406,
@@ -17,6 +20,7 @@
     "com.google.truth.extensions:truth-proto-extension": -362698248,
     "com.google.truth:truth": -252459521,
     "com.h2database:h2": -342409218,
+    "com.hubspot.jinjava:jinjava": -412124955,
     "com.mikesamuel:json-sanitizer": -1840608028,
     "com.unboundid:unboundid-ldapsdk": -1036201052,
     "io.github.classgraph:classgraph": -1461122240,
@@ -80,15 +84,19 @@
     "repositories": -1949687017
   },
   "__RESOLVED_ARTIFACTS_HASH": {
+    "ch.obermuhlner:big-math": -315761188,
     "com.alibaba:fastjson": -46287576,
     "com.beust:klaxon": 692624817,
     "com.fasterxml.jackson.core:jackson-annotations": -1954247452,
     "com.fasterxml.jackson.core:jackson-core": 1941349742,
     "com.fasterxml.jackson.core:jackson-databind": 150569930,
     "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor": -541232238,
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": 821503392,
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": 1851013445,
     "com.fasterxml:classmate": -1940972411,
     "com.github.jsqlparser:jsqlparser": 130367484,
     "com.google.auto.value:auto-value-annotations": 641018093,
+    "com.google.code.findbugs:annotations": 139434451,
     "com.google.code.findbugs:jsr305": 870839855,
     "com.google.code.gson:gson": -2092238571,
     "com.google.errorprone:error_prone_annotations": 213918278,
@@ -97,15 +105,20 @@
     "com.google.guava:listenablefuture": 1079558157,
     "com.google.j2objc:j2objc-annotations": -1008747351,
     "com.google.protobuf:protobuf-java": 1555861032,
+    "com.google.re2j:re2j": -1278890506,
     "com.google.truth.extensions:truth-java8-extension": 1186293162,
     "com.google.truth.extensions:truth-liteproto-extension": 2044092816,
     "com.google.truth.extensions:truth-proto-extension": -194966365,
     "com.google.truth:truth": -1359112801,
+    "com.googlecode.java-ipv6:java-ipv6": -1927917311,
     "com.h2database:h2": 475457751,
+    "com.hubspot.immutables:immutables-exceptions": -1773321844,
+    "com.hubspot.jinjava:jinjava": 890803315,
     "com.mikesamuel:json-sanitizer": 1715785415,
     "com.unboundid:unboundid-ldapsdk": -911278373,
     "commons-io:commons-io": -666806869,
     "commons-logging:commons-logging": -2131529292,
+    "commons-net:commons-net": 469450022,
     "io.github.classgraph:classgraph": 1394841189,
     "io.pebbletemplates:pebble": 2056335635,
     "io.projectreactor:reactor-core": 1200961785,
@@ -196,6 +209,7 @@
     "org.springframework:spring-messaging": -1462145322,
     "org.thymeleaf:thymeleaf": -400591794,
     "org.unbescape:unbescape": 1014161983,
+    "org.yaml:snakeyaml": -87186372,
     "xalan:serializer": 1423473969,
     "xalan:xalan": 393750935,
     "xml-apis:xml-apis": 632917632,
@@ -205,6 +219,12 @@
     "com.google.j2objc:j2objc-annotations:2.8": "com.google.j2objc:j2objc-annotations:3.1"
   },
   "artifacts": {
+    "ch.obermuhlner:big-math": {
+      "shasums": {
+        "jar": "e7673cb7d116e4de2a42a483f1f16d91a19228a0a6b3e167cff897934ed68ef6"
+      },
+      "version": "2.0.0"
+    },
     "com.alibaba:fastjson": {
       "shasums": {
         "jar": "9ba58edc4473ee813eca9b8dd4a066378023b7b7e2e605823c07a16abfade189"
@@ -241,6 +261,18 @@
       },
       "version": "2.12.1"
     },
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": {
+      "shasums": {
+        "jar": "58c9db6c379a7ab0bd4f5722a0695b812fdd698d073a8aaa24fae74d3b802f7a"
+      },
+      "version": "2.12.1"
+    },
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": {
+      "shasums": {
+        "jar": "d19fdd14c35bc2501657dc14374106b5c5593ee9e1319737a371bd49ad6d3d7b"
+      },
+      "version": "2.12.1"
+    },
     "com.fasterxml:classmate": {
       "shasums": {
         "jar": "610d23db8ece7268e93930562d89b91546c79fc80f3966baf433e5e93110b118"
@@ -258,6 +290,12 @@
         "jar": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd"
       },
       "version": "1.11.0"
+    },
+    "com.google.code.findbugs:annotations": {
+      "shasums": {
+        "jar": "6b47ff0a6de0ce17cbedc3abb0828ca5bce3009d53ea47b3723ff023c4742f79"
+      },
+      "version": "3.0.1"
     },
     "com.google.code.findbugs:jsr305": {
       "shasums": {
@@ -307,6 +345,12 @@
       },
       "version": "4.32.0"
     },
+    "com.google.re2j:re2j": {
+      "shasums": {
+        "jar": "e9dc705fd4c570344b54a7146b2e3a819cdc271a29793f4acc1a93b56a388e59"
+      },
+      "version": "1.2"
+    },
     "com.google.truth.extensions:truth-java8-extension": {
       "shasums": {
         "jar": "917671963d545be65c8f4e821e8a2794d0f24ffd1d33187a1c022a2e21556d2e"
@@ -331,11 +375,29 @@
       },
       "version": "1.4.5"
     },
+    "com.googlecode.java-ipv6:java-ipv6": {
+      "shasums": {
+        "jar": "37cf71baf707041cb494834c559ad12b631f5c7747c804ec19598bc0e0f01162"
+      },
+      "version": "0.17"
+    },
     "com.h2database:h2": {
       "shasums": {
         "jar": "db9284c6ff9bf3bc0087851edbd34563f1180df3ae87c67c5fe2203c0e67a536"
       },
       "version": "2.1.212"
+    },
+    "com.hubspot.immutables:immutables-exceptions": {
+      "shasums": {
+        "jar": "6f5ea03fbaf1a3852034f25e6ff55549995b0ad1aba19c569d2f925d8dfb8992"
+      },
+      "version": "1.9"
+    },
+    "com.hubspot.jinjava:jinjava": {
+      "shasums": {
+        "jar": "a86d707307baaa5b33a5bfae40132bb8f5acdd4bc7bb365f7bac3030a74d8486"
+      },
+      "version": "2.7.7"
     },
     "com.mikesamuel:json-sanitizer": {
       "shasums": {
@@ -360,6 +422,12 @@
         "jar": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f"
       },
       "version": "1.1.1"
+    },
+    "commons-net:commons-net": {
+      "shasums": {
+        "jar": "e3c1566f821b84489308cd933f57e8c00dd8714dc96b898bef844386510d3461"
+      },
+      "version": "3.9.0"
     },
     "io.github.classgraph:classgraph": {
       "shasums": {
@@ -901,6 +969,12 @@
       },
       "version": "1.1.8.RELEASE"
     },
+    "org.yaml:snakeyaml": {
+      "shasums": {
+        "jar": "7e7cce6740ed705bfdfaac7b442c1375d2986d2f2935936a5bd40c14e18fd736"
+      },
+      "version": "1.27"
+    },
     "xalan:serializer": {
       "shasums": {
         "jar": "e8f5b4340d3b12a0cfa44ac2db4be4e0639e479ae847df04c4ed8b521734bb4a"
@@ -939,6 +1013,18 @@
       "com.fasterxml.jackson.core:jackson-core",
       "com.fasterxml.jackson.core:jackson-databind"
     ],
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": [
+      "com.fasterxml.jackson.core:jackson-core",
+      "com.fasterxml.jackson.core:jackson-databind",
+      "org.yaml:snakeyaml"
+    ],
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": [
+      "com.fasterxml.jackson.core:jackson-core",
+      "com.fasterxml.jackson.core:jackson-databind"
+    ],
+    "com.google.code.findbugs:annotations": [
+      "com.google.code.findbugs:jsr305"
+    ],
     "com.google.code.gson:gson": [
       "com.google.errorprone:error_prone_annotations"
     ],
@@ -975,6 +1061,27 @@
       "junit:junit",
       "org.jspecify:jspecify",
       "org.ow2.asm:asm"
+    ],
+    "com.hubspot.immutables:immutables-exceptions": [
+      "com.google.code.findbugs:annotations",
+      "com.google.guava:guava"
+    ],
+    "com.hubspot.jinjava:jinjava": [
+      "ch.obermuhlner:big-math",
+      "com.fasterxml.jackson.core:jackson-annotations",
+      "com.fasterxml.jackson.core:jackson-core",
+      "com.fasterxml.jackson.core:jackson-databind",
+      "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "com.fasterxml.jackson.datatype:jackson-datatype-jdk8",
+      "com.google.code.findbugs:annotations",
+      "com.google.guava:guava",
+      "com.google.re2j:re2j",
+      "com.googlecode.java-ipv6:java-ipv6",
+      "com.hubspot.immutables:immutables-exceptions",
+      "commons-net:commons-net",
+      "org.apache.commons:commons-lang3",
+      "org.javassist:javassist",
+      "org.slf4j:slf4j-api"
     ],
     "io.pebbletemplates:pebble": [
       "org.slf4j:slf4j-api",
@@ -1250,6 +1357,11 @@
     ]
   },
   "packages": {
+    "ch.obermuhlner:big-math": [
+      "ch.obermuhlner.math.big",
+      "ch.obermuhlner.math.big.internal",
+      "ch.obermuhlner.math.big.stream"
+    ],
     "com.alibaba:fastjson": [
       "com.alibaba.fastjson",
       "com.alibaba.fastjson.annotation",
@@ -1320,6 +1432,14 @@
       "com.fasterxml.jackson.dataformat.cbor",
       "com.fasterxml.jackson.dataformat.cbor.databind"
     ],
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": [
+      "com.fasterxml.jackson.dataformat.yaml",
+      "com.fasterxml.jackson.dataformat.yaml.snakeyaml.error",
+      "com.fasterxml.jackson.dataformat.yaml.util"
+    ],
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": [
+      "com.fasterxml.jackson.datatype.jdk8"
+    ],
     "com.fasterxml:classmate": [
       "com.fasterxml.classmate",
       "com.fasterxml.classmate.members",
@@ -1375,6 +1495,14 @@
       "com.google.auto.value.extension.serializable",
       "com.google.auto.value.extension.toprettystring"
     ],
+    "com.google.code.findbugs:annotations": [
+      "edu.umd.cs.findbugs",
+      "edu.umd.cs.findbugs.annotations",
+      "javax.annotation",
+      "javax.annotation.concurrent",
+      "javax.annotation.meta",
+      "net.jcip.annotations"
+    ],
     "com.google.code.findbugs:jsr305": [
       "javax.annotation",
       "javax.annotation.concurrent",
@@ -1425,6 +1553,9 @@
       "com.google.protobuf",
       "com.google.protobuf.compiler"
     ],
+    "com.google.re2j:re2j": [
+      "com.google.re2j"
+    ],
     "com.google.truth.extensions:truth-liteproto-extension": [
       "com.google.common.truth.extensions.proto"
     ],
@@ -1433,6 +1564,9 @@
     ],
     "com.google.truth:truth": [
       "com.google.common.truth"
+    ],
+    "com.googlecode.java-ipv6:java-ipv6": [
+      "com.googlecode.ipv6"
     ],
     "com.h2database:h2": [
       "org.h2",
@@ -1494,6 +1628,56 @@
       "org.h2.value",
       "org.h2.value.lob"
     ],
+    "com.hubspot.immutables:immutables-exceptions": [
+      "com.hubspot.immutables.validation"
+    ],
+    "com.hubspot.jinjava:jinjava": [
+      "com.hubspot.jinjava",
+      "com.hubspot.jinjava.doc",
+      "com.hubspot.jinjava.doc.annotations",
+      "com.hubspot.jinjava.el",
+      "com.hubspot.jinjava.el.ext",
+      "com.hubspot.jinjava.el.ext.eager",
+      "com.hubspot.jinjava.features",
+      "com.hubspot.jinjava.interpret",
+      "com.hubspot.jinjava.interpret.errorcategory",
+      "com.hubspot.jinjava.lib",
+      "com.hubspot.jinjava.lib.expression",
+      "com.hubspot.jinjava.lib.exptest",
+      "com.hubspot.jinjava.lib.filter",
+      "com.hubspot.jinjava.lib.filter.time",
+      "com.hubspot.jinjava.lib.fn",
+      "com.hubspot.jinjava.lib.fn.eager",
+      "com.hubspot.jinjava.lib.tag",
+      "com.hubspot.jinjava.lib.tag.eager",
+      "com.hubspot.jinjava.lib.tag.eager.importing",
+      "com.hubspot.jinjava.loader",
+      "com.hubspot.jinjava.mode",
+      "com.hubspot.jinjava.objects",
+      "com.hubspot.jinjava.objects.collections",
+      "com.hubspot.jinjava.objects.date",
+      "com.hubspot.jinjava.objects.serialization",
+      "com.hubspot.jinjava.random",
+      "com.hubspot.jinjava.tree",
+      "com.hubspot.jinjava.tree.output",
+      "com.hubspot.jinjava.tree.parse",
+      "com.hubspot.jinjava.util",
+      "jinjava.de.odysseus.el",
+      "jinjava.de.odysseus.el.misc",
+      "jinjava.de.odysseus.el.tree",
+      "jinjava.de.odysseus.el.tree.impl",
+      "jinjava.de.odysseus.el.tree.impl.ast",
+      "jinjava.de.odysseus.el.util",
+      "jinjava.javax.el",
+      "jinjava.org.jsoup",
+      "jinjava.org.jsoup.helper",
+      "jinjava.org.jsoup.internal",
+      "jinjava.org.jsoup.nodes",
+      "jinjava.org.jsoup.parser",
+      "jinjava.org.jsoup.safety",
+      "jinjava.org.jsoup.select",
+      "org.jsoup.helper"
+    ],
     "com.mikesamuel:json-sanitizer": [
       "com.google.json"
     ],
@@ -1539,6 +1723,28 @@
     "commons-logging:commons-logging": [
       "org.apache.commons.logging",
       "org.apache.commons.logging.impl"
+    ],
+    "commons-net:commons-net": [
+      "org.apache.commons.net",
+      "org.apache.commons.net.bsd",
+      "org.apache.commons.net.chargen",
+      "org.apache.commons.net.daytime",
+      "org.apache.commons.net.discard",
+      "org.apache.commons.net.echo",
+      "org.apache.commons.net.finger",
+      "org.apache.commons.net.ftp",
+      "org.apache.commons.net.ftp.parser",
+      "org.apache.commons.net.imap",
+      "org.apache.commons.net.io",
+      "org.apache.commons.net.nntp",
+      "org.apache.commons.net.ntp",
+      "org.apache.commons.net.pop3",
+      "org.apache.commons.net.smtp",
+      "org.apache.commons.net.telnet",
+      "org.apache.commons.net.tftp",
+      "org.apache.commons.net.time",
+      "org.apache.commons.net.util",
+      "org.apache.commons.net.whois"
     ],
     "io.github.classgraph:classgraph": [
       "io.github.classgraph",
@@ -3054,6 +3260,28 @@
       "org.unbescape.uri",
       "org.unbescape.xml"
     ],
+    "org.yaml:snakeyaml": [
+      "org.yaml.snakeyaml",
+      "org.yaml.snakeyaml.composer",
+      "org.yaml.snakeyaml.constructor",
+      "org.yaml.snakeyaml.emitter",
+      "org.yaml.snakeyaml.env",
+      "org.yaml.snakeyaml.error",
+      "org.yaml.snakeyaml.events",
+      "org.yaml.snakeyaml.extensions.compactnotation",
+      "org.yaml.snakeyaml.external.biz.base64Coder",
+      "org.yaml.snakeyaml.external.com.google.gdata.util.common.base",
+      "org.yaml.snakeyaml.introspector",
+      "org.yaml.snakeyaml.nodes",
+      "org.yaml.snakeyaml.parser",
+      "org.yaml.snakeyaml.reader",
+      "org.yaml.snakeyaml.representer",
+      "org.yaml.snakeyaml.resolver",
+      "org.yaml.snakeyaml.scanner",
+      "org.yaml.snakeyaml.serializer",
+      "org.yaml.snakeyaml.tokens",
+      "org.yaml.snakeyaml.util"
+    ],
     "xalan:serializer": [
       "org.apache.xml.serializer",
       "org.apache.xml.serializer.dom3",
@@ -3150,15 +3378,19 @@
   },
   "repositories": {
     "https://repo1.maven.org/maven2/": [
+      "ch.obermuhlner:big-math",
       "com.alibaba:fastjson",
       "com.beust:klaxon",
       "com.fasterxml.jackson.core:jackson-annotations",
       "com.fasterxml.jackson.core:jackson-core",
       "com.fasterxml.jackson.core:jackson-databind",
       "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor",
+      "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "com.fasterxml.jackson.datatype:jackson-datatype-jdk8",
       "com.fasterxml:classmate",
       "com.github.jsqlparser:jsqlparser",
       "com.google.auto.value:auto-value-annotations",
+      "com.google.code.findbugs:annotations",
       "com.google.code.findbugs:jsr305",
       "com.google.code.gson:gson",
       "com.google.errorprone:error_prone_annotations",
@@ -3167,15 +3399,20 @@
       "com.google.guava:listenablefuture",
       "com.google.j2objc:j2objc-annotations",
       "com.google.protobuf:protobuf-java",
+      "com.google.re2j:re2j",
       "com.google.truth.extensions:truth-java8-extension",
       "com.google.truth.extensions:truth-liteproto-extension",
       "com.google.truth.extensions:truth-proto-extension",
       "com.google.truth:truth",
+      "com.googlecode.java-ipv6:java-ipv6",
       "com.h2database:h2",
+      "com.hubspot.immutables:immutables-exceptions",
+      "com.hubspot.jinjava:jinjava",
       "com.mikesamuel:json-sanitizer",
       "com.unboundid:unboundid-ldapsdk",
       "commons-io:commons-io",
       "commons-logging:commons-logging",
+      "commons-net:commons-net",
       "io.github.classgraph:classgraph",
       "io.pebbletemplates:pebble",
       "io.projectreactor:reactor-core",
@@ -3266,6 +3503,7 @@
       "org.springframework:spring-messaging",
       "org.thymeleaf:thymeleaf",
       "org.unbescape:unbescape",
+      "org.yaml:snakeyaml",
       "xalan:serializer",
       "xalan:xalan",
       "xml-apis:xml-apis",
@@ -3300,6 +3538,19 @@
     "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor": {
       "com.fasterxml.jackson.core.JsonFactory": [
         "com.fasterxml.jackson.dataformat.cbor.CBORFactory"
+      ]
+    },
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": {
+      "com.fasterxml.jackson.core.JsonFactory": [
+        "com.fasterxml.jackson.dataformat.yaml.YAMLFactory"
+      ],
+      "com.fasterxml.jackson.core.ObjectCodec": [
+        "com.fasterxml.jackson.dataformat.yaml.YAMLMapper"
+      ]
+    },
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8": {
+      "com.fasterxml.jackson.databind.Module": [
+        "com.fasterxml.jackson.datatype.jdk8.Jdk8Module"
       ]
     },
     "com.h2database:h2": {

@@ -520,6 +520,53 @@ java_fuzz_target_test(
 )
 
 [java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Jinjava for
+        # coverage would make the test slower and log a warning about its bundled Java 5 classes.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Jinjava's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:com_hubspot_jinjava_jinjava",
+    ],
+) for target in [
+    "JinjavaCommentInjection",
+    "JinjavaNestedInterpretation",
+    "JinjavaRawBlockInjection",
+    "JinjavaSingleQuotedInjection",
+    "JinjavaTemplateInjection",
+]]
+
+# Verifies that the Jinjava hooks don't report fuzzer data that is only rendered as a value with
+# nested interpretation disabled. Hooks are applied to all classes to also cover Jinjava's internal
+# call sites.
+java_fuzz_target_test(
+    name = "JinjavaSafeModelValue",
+    srcs = ["JinjavaSafeModelValue.java"],
+    # Jinjava bundles a copy of JUEL compiled for Java 5.
+    expected_warning_or_error = "WARN: Some hooks could not be applied to class files built for Java 7 or lower.",
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.JinjavaSafeModelValue",
+    deps = [
+        "@maven//:com_hubspot_jinjava_jinjava",
+    ],
+)
+
+[java_fuzz_target_test(
     name = "UnsafeArrayOutOfBounds_" + method,
     srcs = [
         "UnsafeArrayOutOfBounds.java",

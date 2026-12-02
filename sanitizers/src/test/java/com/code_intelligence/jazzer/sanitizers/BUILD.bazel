@@ -19,6 +19,7 @@ java_junit5_test(
         "//sanitizers/src/main/java/com/code_intelligence/jazzer/sanitizers:constants",
         "//src/main/java/com/code_intelligence/jazzer/api:hooks",
         "@clojure_jar//jar",
+        "@maven//:com_hubspot_jinjava_jinjava",
         "@maven//:io_pebbletemplates_pebble",
         "@maven//:jakarta_el_jakarta_el_api",
         "@maven//:jakarta_validation_jakarta_validation_api",

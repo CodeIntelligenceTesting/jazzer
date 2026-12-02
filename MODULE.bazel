@@ -102,6 +102,13 @@ TEST_MAVEN_ARTIFACTS = [
     "org.unbescape:unbescape:1.1.8.RELEASE",  # Runtime dependency of @pebble_legacy_jar
 ]
 
+# Dependencies used to support Jazzer's own tests whose later versions require a newer Java version
+# than Jazzer's tests run on. Not updated by Renovate.
+TEST_MAVEN_ARTIFACTS_JAVA8 = [
+    # keep sorted
+    "com.hubspot.jinjava:jinjava:2.7.7",  # 2.8 and later require Java 17
+]
+
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to
 # find and are only used in tests. DO NOT USE.
 # Do not update these deps as doing so may fix the vulnerability that Jazzer is supposed to detect.
@@ -109,9 +116,12 @@ VULNERABLE_TEST_MAVEN_ARTIFACTS = [
     # keep sorted
     "com.alibaba:fastjson:1.2.75",
     "com.beust:klaxon:5.5",
+    "com.fasterxml.jackson.core:jackson-annotations:2.12.1",  # Must match jackson-databind
     "com.fasterxml.jackson.core:jackson-core:2.12.1",
     "com.fasterxml.jackson.core:jackson-databind:2.12.1",
     "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:2.12.1",
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.12.1",  # Must match jackson-databind (used by Jinjava)
+    "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.12.1",  # Must match jackson-databind (used by Jinjava)
     "com.h2database:h2:2.1.212",
     "com.mikesamuel:json-sanitizer:1.2.1",
     "com.unboundid:unboundid-ldapsdk:6.0.3",
@@ -166,7 +176,7 @@ maven.override(
         group = coordinate.split(":")[0],
         version = coordinate.split(":")[2],
     )
-    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + VULNERABLE_TEST_MAVEN_ARTIFACTS
+    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + TEST_MAVEN_ARTIFACTS_JAVA8 + VULNERABLE_TEST_MAVEN_ARTIFACTS
 ]
 
 maven.install(

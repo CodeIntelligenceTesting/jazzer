@@ -38,6 +38,10 @@ import java.lang.invoke.MethodHandle
  *   when Pebble looks up the canary while rendering. Covers both the current
  *   `io.pebbletemplates.pebble` package and the `com.mitchellbosecke.pebble` package used by
  *   releases before 3.2.
+ * - Jinjava: Guides parsed templates towards a canary variable reference and reports a finding
+ *   when Jinjava looks up the canary while rendering. With Jinjava's default configuration, this also
+ *   detects values that contain template code, as Jinjava renders the output of expressions again
+ *   (nested interpretation).
  */
 @Suppress("unused_parameter", "unused")
 object TemplateInjection {
@@ -71,6 +75,16 @@ object TemplateInjection {
             "{% endverbatim %}{{$SSTI_CANARY}}{% verbatim %}",
         )
 
+    private val JINJAVA_ATTACKS =
+        listOf(
+            // Text and printed strings (nested interpretation); survives input filters that strip quotes
+            "{{$SSTI_CANARY}}",
+            // Text, single- and double-quoted strings and comments
+            "\"~$SSTI_CANARY~\"'~$SSTI_CANARY~'#}{{$SSTI_CANARY}}",
+            // Raw blocks
+            "{% endraw %}{{$SSTI_CANARY}}{% raw %}",
+        )
+
     private val FREEMARKER_ATTACKS =
         listOf(
             // Text and string literals, default syntax
@@ -92,6 +106,9 @@ object TemplateInjection {
         }
         require(PEBBLE_ATTACKS.all { it.length <= 64 }) {
             "Pebble injection must fit in a table of recent compares entry (64 bytes)"
+        }
+        require(JINJAVA_ATTACKS.all { it.length <= 64 }) {
+            "Jinjava injection must fit in a table of recent compares entry (64 bytes)"
         }
         require(FREEMARKER_ATTACKS.all { it.length <= 64 }) {
             "FreeMarker injection must fit in a table of recent compares entry (64 bytes)"
@@ -308,6 +325,57 @@ object TemplateInjection {
                 FuzzerSecurityIssueHigh(
                     "Server Side Template Injection\n" +
                         "Fuzzer-controlled data was evaluated as a Pebble template",
+                ),
+            )
+        }
+    }
+
+    // All template text (render, include, import, from, extends) is parsed by a TreeParser,
+    // which only JinjavaInterpreter.parse creates.
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "com.hubspot.jinjava.tree.TreeParser",
+        targetMethod = "<init>",
+        additionalClassesToHook = ["com.hubspot.jinjava.interpret.JinjavaInterpreter"],
+    )
+    @JvmStatic
+    fun hookJinjavaParse(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        JINJAVA_ATTACKS.forEach { Jazzer.guideTowardsContainment("", it, hookId) }
+    }
+
+    // Template variables are resolved through retraceVariable; both overloads take the name first.
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "com.hubspot.jinjava.interpret.JinjavaInterpreter",
+        targetMethod = "retraceVariable",
+        additionalClassesToHook = [
+            "com.hubspot.jinjava.el.JinjavaInterpreterResolver",
+            // Resolves bare tag arguments, e.g. {% include name %}
+            "com.hubspot.jinjava.interpret.JinjavaInterpreter",
+            "com.hubspot.jinjava.lib.tag.CycleTag",
+            "com.hubspot.jinjava.lib.tag.IfchangedTag",
+            "com.hubspot.jinjava.lib.tag.eager.EagerCycleTag",
+            "com.hubspot.jinjava.lib.tag.eager.EagerSetTagStrategy",
+            "com.hubspot.jinjava.util.EagerExpressionResolver",
+        ],
+    )
+    @JvmStatic
+    fun hookJinjavaVariableLookup(
+        method: MethodHandle?,
+        thisObject: Any?,
+        arguments: Array<Any>,
+        hookId: Int,
+    ) {
+        if (arguments.getOrNull(0) == SSTI_CANARY) {
+            Jazzer.reportFindingFromHook(
+                FuzzerSecurityIssueHigh(
+                    "Server Side Template Injection\n" +
+                        "Fuzzer-controlled data was evaluated as a Jinjava template",
                 ),
             )
         }
