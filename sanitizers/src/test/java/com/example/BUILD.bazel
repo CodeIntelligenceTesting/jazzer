@@ -659,6 +659,26 @@ java_fuzz_target_test(
 )
 
 java_fuzz_target_test(
+    name = "XxeJdom2SaxBuilder",
+    srcs = [
+        "XxeJdom2SaxBuilder.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    # Keeps XmlParserSsrfGuidance enabled, but doesn't report the connections it guides towards.
+    fuzzer_args = [
+        "--disabled_hooks=com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example.XxeJdom2SaxBuilder",
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_jdom_jdom2",
+    ],
+)
+
+java_fuzz_target_test(
     name = "XxeSecureProcessing",
     srcs = [
         "XxeSecureProcessing.java",

@@ -53,6 +53,7 @@
     "org.glassfish:javax.el": 125177410,
     "org.hibernate:hibernate-validator": -1353801614,
     "org.jacoco:org.jacoco.core": -372056147,
+    "org.jdom:jdom2": 2144467984,
     "org.junit.jupiter:junit-jupiter-api": -1488163120,
     "org.junit.jupiter:junit-jupiter-engine": 479628524,
     "org.junit.jupiter:junit-jupiter-params": 1068856624,
@@ -152,6 +153,7 @@
     "org.jacoco:org.jacoco.core": -1495664227,
     "org.javassist:javassist": 1095674094,
     "org.jboss.logging:jboss-logging": 197007362,
+    "org.jdom:jdom2": -672417091,
     "org.jetbrains.kotlin:kotlin-reflect": -1292560044,
     "org.jetbrains.kotlin:kotlin-stdlib": 89537549,
     "org.jetbrains.kotlin:kotlin-stdlib-common": 1671774946,
@@ -651,6 +653,12 @@
         "jar": "a3b0ffa8ae2b2f2387ebdfdce29086d3955d2a46ce7da802c2ba6ae47fa2f1bf"
       },
       "version": "3.2.1.Final"
+    },
+    "org.jdom:jdom2": {
+      "shasums": {
+        "jar": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c"
+      },
+      "version": "2.0.6.1"
     },
     "org.jetbrains.kotlin:kotlin-reflect": {
       "shasums": {
@@ -2171,6 +2179,23 @@
     "org.jboss.logging:jboss-logging": [
       "org.jboss.logging"
     ],
+    "org.jdom:jdom2": [
+      "org.jdom2",
+      "org.jdom2.adapters",
+      "org.jdom2.filter",
+      "org.jdom2.input",
+      "org.jdom2.input.sax",
+      "org.jdom2.input.stax",
+      "org.jdom2.internal",
+      "org.jdom2.located",
+      "org.jdom2.output",
+      "org.jdom2.output.support",
+      "org.jdom2.transform",
+      "org.jdom2.util",
+      "org.jdom2.xpath",
+      "org.jdom2.xpath.jaxen",
+      "org.jdom2.xpath.util"
+    ],
     "org.jetbrains.kotlin:kotlin-reflect": [
       "kotlin.reflect.full",
       "kotlin.reflect.jvm",
@@ -3100,6 +3125,7 @@
       "org.jacoco:org.jacoco.core",
       "org.javassist:javassist",
       "org.jboss.logging:jboss-logging",
+      "org.jdom:jdom2",
       "org.jetbrains.kotlin:kotlin-reflect",
       "org.jetbrains.kotlin:kotlin-stdlib",
       "org.jetbrains.kotlin:kotlin-stdlib-common",
