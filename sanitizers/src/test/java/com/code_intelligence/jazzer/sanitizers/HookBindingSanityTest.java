@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.code_intelligence.jazzer.api.MethodHook;
 import com.code_intelligence.jazzer.api.MethodHooks;
 import java.lang.invoke.MethodType;
+import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Objects;
@@ -201,7 +202,7 @@ public class HookBindingSanityTest {
       if (methodDesc == null) {
         // Require at least one declared method with that name
         assertTrue(
-            Arrays.stream(targetClass.getDeclaredMethods())
+            declaredAndInheritedMethods(targetClass)
                 .anyMatch(md -> md.getName().equals(methodName)),
             String.format("method name %s not found in class %s", methodName, targetClassName));
       } else {
@@ -209,7 +210,7 @@ public class HookBindingSanityTest {
         Class<?> descriptorReturnType = mt.returnType();
         Class<?>[] descriptorParams = mt.parameterArray();
         assertTrue(
-            Arrays.stream(targetClass.getDeclaredMethods())
+            declaredAndInheritedMethods(targetClass)
                 .anyMatch(
                     md ->
                         md.getName().equals(methodName)
@@ -220,6 +221,15 @@ public class HookBindingSanityTest {
                 methodName, methodDesc, targetClassName));
       }
     }
+  }
+
+  // Call sites refer to methods via the static type of the receiver, which may inherit them.
+  static Stream<Method> declaredAndInheritedMethods(Class<?> clazz) {
+    Stream<Method> methods = Stream.empty();
+    for (Class<?> c = clazz; c != null; c = c.getSuperclass()) {
+      methods = Stream.concat(methods, Arrays.stream(c.getDeclaredMethods()));
+    }
+    return methods;
   }
 
   static Class<?> getHookClass(String className) {

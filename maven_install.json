@@ -72,7 +72,8 @@
     "org.springframework.cloud:spring-cloud-function-context": 191971828,
     "org.springframework.cloud:spring-cloud-function-core": -1854900684,
     "org.springframework:spring-messaging": 328550982,
-    "repositories": -1949687017
+    "repositories": -1949687017,
+    "xerces:xercesImpl": -840301998
   },
   "__RESOLVED_ARTIFACTS_HASH": {
     "com.alibaba:fastjson": -46287576,
@@ -187,6 +188,7 @@
     "org.springframework:spring-messaging": -1462145322,
     "xalan:serializer": 1423473969,
     "xalan:xalan": 393750935,
+    "xerces:xercesImpl": 1299162055,
     "xml-apis:xml-apis": 632917632,
     "xml-apis:xml-apis-ext": 814558833
   },
@@ -866,6 +868,12 @@
       },
       "version": "2.7.2"
     },
+    "xerces:xercesImpl": {
+      "shasums": {
+        "jar": "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16"
+      },
+      "version": "2.12.2"
+    },
     "xml-apis:xml-apis": {
       "shasums": {
         "jar": "a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad"
@@ -1186,6 +1194,9 @@
     ],
     "xalan:xalan": [
       "xalan:serializer"
+    ],
+    "xerces:xercesImpl": [
+      "xml-apis:xml-apis"
     ]
   },
   "packages": {
@@ -2931,6 +2942,48 @@
       "org.apache.xpath.patterns",
       "org.apache.xpath.res"
     ],
+    "xerces:xercesImpl": [
+      "org.apache.html.dom",
+      "org.apache.wml",
+      "org.apache.wml.dom",
+      "org.apache.xerces.dom",
+      "org.apache.xerces.dom.events",
+      "org.apache.xerces.dom3.as",
+      "org.apache.xerces.impl",
+      "org.apache.xerces.impl.dtd",
+      "org.apache.xerces.impl.dtd.models",
+      "org.apache.xerces.impl.dv",
+      "org.apache.xerces.impl.dv.dtd",
+      "org.apache.xerces.impl.dv.util",
+      "org.apache.xerces.impl.dv.xs",
+      "org.apache.xerces.impl.io",
+      "org.apache.xerces.impl.msg",
+      "org.apache.xerces.impl.validation",
+      "org.apache.xerces.impl.xpath",
+      "org.apache.xerces.impl.xpath.regex",
+      "org.apache.xerces.impl.xs",
+      "org.apache.xerces.impl.xs.identity",
+      "org.apache.xerces.impl.xs.models",
+      "org.apache.xerces.impl.xs.opti",
+      "org.apache.xerces.impl.xs.traversers",
+      "org.apache.xerces.impl.xs.util",
+      "org.apache.xerces.jaxp",
+      "org.apache.xerces.jaxp.datatype",
+      "org.apache.xerces.jaxp.validation",
+      "org.apache.xerces.parsers",
+      "org.apache.xerces.stax",
+      "org.apache.xerces.stax.events",
+      "org.apache.xerces.util",
+      "org.apache.xerces.xinclude",
+      "org.apache.xerces.xni",
+      "org.apache.xerces.xni.grammars",
+      "org.apache.xerces.xni.parser",
+      "org.apache.xerces.xpointer",
+      "org.apache.xerces.xs",
+      "org.apache.xerces.xs.datatypes",
+      "org.apache.xml.serialize",
+      "org.w3c.dom.html"
+    ],
     "xml-apis:xml-apis": [
       "javax.xml",
       "javax.xml.datatype",
@@ -3083,6 +3136,7 @@
       "org.springframework:spring-messaging",
       "xalan:serializer",
       "xalan:xalan",
+      "xerces:xercesImpl",
       "xml-apis:xml-apis",
       "xml-apis:xml-apis-ext"
     ]
@@ -3255,6 +3309,29 @@
       ],
       "org.apache.xml.dtm.DTMManager": [
         "org.apache.xml.dtm.ref.DTMManagerDefault"
+      ]
+    },
+    "xerces:xercesImpl": {
+      "javax.xml.datatype.DatatypeFactory": [
+        "org.apache.xerces.jaxp.datatype.DatatypeFactoryImpl"
+      ],
+      "javax.xml.parsers.DocumentBuilderFactory": [
+        "org.apache.xerces.jaxp.DocumentBuilderFactoryImpl"
+      ],
+      "javax.xml.parsers.SAXParserFactory": [
+        "org.apache.xerces.jaxp.SAXParserFactoryImpl"
+      ],
+      "javax.xml.stream.XMLEventFactory": [
+        "org.apache.xerces.stax.XMLEventFactoryImpl"
+      ],
+      "javax.xml.validation.SchemaFactory": [
+        "org.apache.xerces.jaxp.validation.XMLSchemaFactory"
+      ],
+      "org.w3c.dom.DOMImplementationSourceList": [
+        "org.apache.xerces.dom.DOMXSImplementationSourceImpl"
+      ],
+      "org.xml.sax.driver": [
+        "org.apache.xerces.parsers.SAXParser"
       ]
     }
   },

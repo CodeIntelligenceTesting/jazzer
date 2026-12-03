@@ -82,6 +82,7 @@ kt_jvm_library(
         "TemplateInjection.kt",
         "Utils.kt",
         "XPathInjection.kt",
+        "XmlExternalEntity.kt",
         "XmlParserSsrfGuidance.kt",
     ],
     visibility = [

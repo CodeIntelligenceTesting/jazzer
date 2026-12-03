@@ -95,6 +95,7 @@ TEST_MAVEN_ARTIFACTS = [
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
+    "xerces:xercesImpl:2.12.2",
 ]
 
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to

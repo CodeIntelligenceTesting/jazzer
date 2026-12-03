@@ -594,6 +594,81 @@ java_fuzz_target_test(
     verify_crash_reproducer = False,
 )
 
+[java_fuzz_target_test(
+    name = target,
+    srcs = [
+        target + ".java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    # Only guide towards local file inclusion, not towards network connections.
+    fuzzer_args = [
+        "--disabled_hooks=com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer.
+    verify_crash_reproducer = False,
+) for target in [
+    "XxeDocumentBuilder",
+    "XxeLsParser",
+    "XxeSaxParser",
+    "XxeXmlEventReader",
+    "XxeXmlStreamReader",
+    "XxeXmlStreamReaderTextCharacters",
+    "XxeXmlStreamReaderTextCharactersCopy",
+]]
+
+java_fuzz_target_test(
+    name = "XxeXercesDomParser",
+    srcs = [
+        "XxeXercesDomParser.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        "--disabled_hooks=com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example.XxeXercesDomParser",
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:xerces_xercesImpl",
+    ],
+)
+
+java_fuzz_target_test(
+    name = "XxeXercesSaxParser",
+    srcs = [
+        "XxeXercesSaxParser.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    fuzzer_args = [
+        "--disabled_hooks=com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example.XxeXercesSaxParser",
+    verify_crash_reproducer = False,
+    runtime_deps = [
+        "@maven//:xerces_xercesImpl",
+    ],
+)
+
+java_fuzz_target_test(
+    name = "XxeSecureProcessing",
+    srcs = [
+        "XxeSecureProcessing.java",
+    ],
+    fuzzer_args = [
+        "-runs=20000",
+    ],
+    target_class = "com.example.XxeSecureProcessing",
+)
+
 java_fuzz_target_test(
     name = "SsrfAllowUntilConfigured",
     srcs = [
