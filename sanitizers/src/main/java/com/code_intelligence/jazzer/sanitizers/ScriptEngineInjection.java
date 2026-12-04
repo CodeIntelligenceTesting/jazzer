@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandle;
+import java.util.Arrays;
+import java.util.stream.Stream;
 
 /**
  * Detects Script Engine injections.
@@ -90,7 +92,8 @@ public final class ScriptEngineInjection {
       checkScriptContent(content, hookId);
       arguments[0] = new StringReader(content);
     }
-    return method.invokeWithArguments(thisObject, arguments);
+    return method.invokeWithArguments(
+        Stream.concat(Stream.of(thisObject), Arrays.stream(arguments)).toArray());
   }
 
   private static void checkScriptContent(String content, int hookId) {

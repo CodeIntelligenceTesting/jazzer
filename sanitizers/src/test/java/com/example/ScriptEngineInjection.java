@@ -35,10 +35,7 @@ public class ScriptEngineInjection {
   }
 
   public static void fuzzerTestOneInput(FuzzedDataProvider data) throws Exception {
-    try {
-      insecureScriptEval(data.consumeRemainingAsAsciiString());
-    } catch (Exception ignored) {
-    }
+    insecureScriptEval(data.consumeRemainingAsAsciiString());
   }
 
   private static class DummyScriptEngine implements ScriptEngine {
