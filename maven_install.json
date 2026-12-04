@@ -33,6 +33,9 @@
     "org.apache.commons:commons-imaging": -1220018277,
     "org.apache.commons:commons-jexl": 813523241,
     "org.apache.commons:commons-text": -1377889016,
+    "org.apache.groovy:groovy": 1632671249,
+    "org.apache.groovy:groovy-templates": -1386624219,
+    "org.apache.groovy:groovy-xml": -1283491321,
     "org.apache.logging.log4j:log4j-api": -1645212456,
     "org.apache.logging.log4j:log4j-core": -521037129,
     "org.apache.xmlgraphics:batik-anim": 1816317577,
@@ -122,6 +125,9 @@
     "org.apache.commons:commons-lang3": 510221269,
     "org.apache.commons:commons-math3": -1383243934,
     "org.apache.commons:commons-text": -1906378778,
+    "org.apache.groovy:groovy": 963892903,
+    "org.apache.groovy:groovy-templates": -938517930,
+    "org.apache.groovy:groovy-xml": -481914657,
     "org.apache.logging.log4j:log4j-api": -1814016300,
     "org.apache.logging.log4j:log4j-core": -938085786,
     "org.apache.xmlgraphics:batik-anim": -2098269098,
@@ -475,6 +481,24 @@
         "jar": "0812f284ac5dd0d617461d9a2ab6ac6811137f25122dfffd4788a4871e732d00"
       },
       "version": "1.9"
+    },
+    "org.apache.groovy:groovy": {
+      "shasums": {
+        "jar": "5240a9151289115e4d447d6b6d4cb9ac8a9fc6374e079714dfeeffda42323be8"
+      },
+      "version": "4.0.33"
+    },
+    "org.apache.groovy:groovy-templates": {
+      "shasums": {
+        "jar": "fe34f48e52686effcf30feba158e1bfabde484303a051fad259f6616bba8ff31"
+      },
+      "version": "4.0.33"
+    },
+    "org.apache.groovy:groovy-xml": {
+      "shasums": {
+        "jar": "d444d22878867ec68fb69b25a65709776cb7b96f843572446e73f8fd9d9ebfac"
+      },
+      "version": "4.0.33"
     },
     "org.apache.logging.log4j:log4j-api": {
       "shasums": {
@@ -946,6 +970,13 @@
     ],
     "org.apache.commons:commons-text": [
       "org.apache.commons:commons-lang3"
+    ],
+    "org.apache.groovy:groovy-templates": [
+      "org.apache.groovy:groovy",
+      "org.apache.groovy:groovy-xml"
+    ],
+    "org.apache.groovy:groovy-xml": [
+      "org.apache.groovy:groovy"
     ],
     "org.apache.logging.log4j:log4j-core": [
       "org.apache.logging.log4j:log4j-api"
@@ -1806,6 +1837,141 @@
       "org.apache.commons.text.matcher",
       "org.apache.commons.text.similarity",
       "org.apache.commons.text.translate"
+    ],
+    "org.apache.groovy:groovy": [
+      "groovy.beans",
+      "groovy.cli",
+      "groovy.cli.internal",
+      "groovy.grape",
+      "groovy.inspect",
+      "groovy.io",
+      "groovy.lang",
+      "groovy.lang.groovydoc",
+      "groovy.namespace",
+      "groovy.security",
+      "groovy.time",
+      "groovy.transform",
+      "groovy.transform.builder",
+      "groovy.transform.options",
+      "groovy.transform.stc",
+      "groovy.ui",
+      "groovy.util",
+      "groovy.util.logging",
+      "groovyjarjarantlr4.runtime",
+      "groovyjarjarantlr4.runtime.debug",
+      "groovyjarjarantlr4.runtime.misc",
+      "groovyjarjarantlr4.runtime.tree",
+      "groovyjarjarantlr4.v4",
+      "groovyjarjarantlr4.v4.analysis",
+      "groovyjarjarantlr4.v4.automata",
+      "groovyjarjarantlr4.v4.codegen",
+      "groovyjarjarantlr4.v4.codegen.model",
+      "groovyjarjarantlr4.v4.codegen.model.chunk",
+      "groovyjarjarantlr4.v4.codegen.model.decl",
+      "groovyjarjarantlr4.v4.codegen.target",
+      "groovyjarjarantlr4.v4.gui",
+      "groovyjarjarantlr4.v4.misc",
+      "groovyjarjarantlr4.v4.parse",
+      "groovyjarjarantlr4.v4.runtime",
+      "groovyjarjarantlr4.v4.runtime.atn",
+      "groovyjarjarantlr4.v4.runtime.dfa",
+      "groovyjarjarantlr4.v4.runtime.misc",
+      "groovyjarjarantlr4.v4.runtime.tree",
+      "groovyjarjarantlr4.v4.runtime.tree.pattern",
+      "groovyjarjarantlr4.v4.runtime.tree.xpath",
+      "groovyjarjarantlr4.v4.semantics",
+      "groovyjarjarantlr4.v4.tool",
+      "groovyjarjarantlr4.v4.tool.ast",
+      "groovyjarjarantlr4.v4.unicode",
+      "groovyjarjarasm.asm",
+      "groovyjarjarasm.asm.commons",
+      "groovyjarjarasm.asm.signature",
+      "groovyjarjarasm.asm.tree",
+      "groovyjarjarasm.asm.util",
+      "groovyjarjarpicocli",
+      "org.apache.groovy.antlr",
+      "org.apache.groovy.ast.tools",
+      "org.apache.groovy.internal.metaclass",
+      "org.apache.groovy.internal.util",
+      "org.apache.groovy.io",
+      "org.apache.groovy.lang",
+      "org.apache.groovy.lang.annotation",
+      "org.apache.groovy.metaclass",
+      "org.apache.groovy.parser.antlr4",
+      "org.apache.groovy.parser.antlr4.internal",
+      "org.apache.groovy.parser.antlr4.internal.atnmanager",
+      "org.apache.groovy.parser.antlr4.util",
+      "org.apache.groovy.plugin",
+      "org.apache.groovy.runtime",
+      "org.apache.groovy.util",
+      "org.apache.groovy.util.concurrent",
+      "org.apache.groovy.util.concurrent.concurrentlinkedhashmap",
+      "org.codehaus.groovy",
+      "org.codehaus.groovy.antlr",
+      "org.codehaus.groovy.ast",
+      "org.codehaus.groovy.ast.builder",
+      "org.codehaus.groovy.ast.decompiled",
+      "org.codehaus.groovy.ast.expr",
+      "org.codehaus.groovy.ast.stmt",
+      "org.codehaus.groovy.ast.tools",
+      "org.codehaus.groovy.classgen",
+      "org.codehaus.groovy.classgen.asm",
+      "org.codehaus.groovy.classgen.asm.indy",
+      "org.codehaus.groovy.classgen.asm.indy.sc",
+      "org.codehaus.groovy.classgen.asm.sc",
+      "org.codehaus.groovy.classgen.asm.util",
+      "org.codehaus.groovy.control",
+      "org.codehaus.groovy.control.customizers",
+      "org.codehaus.groovy.control.customizers.builder",
+      "org.codehaus.groovy.control.io",
+      "org.codehaus.groovy.control.messages",
+      "org.codehaus.groovy.reflection",
+      "org.codehaus.groovy.reflection.android",
+      "org.codehaus.groovy.reflection.stdclasses",
+      "org.codehaus.groovy.reflection.v7",
+      "org.codehaus.groovy.runtime",
+      "org.codehaus.groovy.runtime.callsite",
+      "org.codehaus.groovy.runtime.dgmimpl",
+      "org.codehaus.groovy.runtime.dgmimpl.arrays",
+      "org.codehaus.groovy.runtime.m12n",
+      "org.codehaus.groovy.runtime.memoize",
+      "org.codehaus.groovy.runtime.metaclass",
+      "org.codehaus.groovy.runtime.powerassert",
+      "org.codehaus.groovy.runtime.typehandling",
+      "org.codehaus.groovy.runtime.wrappers",
+      "org.codehaus.groovy.syntax",
+      "org.codehaus.groovy.tools",
+      "org.codehaus.groovy.tools.ast",
+      "org.codehaus.groovy.tools.gse",
+      "org.codehaus.groovy.tools.javac",
+      "org.codehaus.groovy.tools.shell",
+      "org.codehaus.groovy.tools.shell.util",
+      "org.codehaus.groovy.transform",
+      "org.codehaus.groovy.transform.sc",
+      "org.codehaus.groovy.transform.sc.transformers",
+      "org.codehaus.groovy.transform.stc",
+      "org.codehaus.groovy.transform.tailrec",
+      "org.codehaus.groovy.transform.trait",
+      "org.codehaus.groovy.util",
+      "org.codehaus.groovy.vmplugin",
+      "org.codehaus.groovy.vmplugin.v10",
+      "org.codehaus.groovy.vmplugin.v16",
+      "org.codehaus.groovy.vmplugin.v7",
+      "org.codehaus.groovy.vmplugin.v8",
+      "org.codehaus.groovy.vmplugin.v9"
+    ],
+    "org.apache.groovy:groovy-templates": [
+      "groovy.text",
+      "groovy.text.markup"
+    ],
+    "org.apache.groovy:groovy-xml": [
+      "groovy.xml",
+      "groovy.xml.dom",
+      "groovy.xml.markupsupport",
+      "groovy.xml.slurpersupport",
+      "groovy.xml.streamingmarkupsupport",
+      "org.apache.groovy.xml.extensions",
+      "org.apache.groovy.xml.tools"
     ],
     "org.apache.logging.log4j:log4j-api": [
       "org.apache.logging.log4j",
@@ -3018,6 +3184,9 @@
       "org.apache.commons:commons-lang3",
       "org.apache.commons:commons-math3",
       "org.apache.commons:commons-text",
+      "org.apache.groovy:groovy",
+      "org.apache.groovy:groovy-templates",
+      "org.apache.groovy:groovy-xml",
       "org.apache.logging.log4j:log4j-api",
       "org.apache.logging.log4j:log4j-core",
       "org.apache.xmlgraphics:batik-anim",
@@ -3130,6 +3299,11 @@
     "org.apache.commons:commons-jexl": {
       "javax.script.ScriptEngineFactory": [
         "org.apache.commons.jexl2.scripting.JexlScriptEngineFactory"
+      ]
+    },
+    "org.apache.groovy:groovy": {
+      "org.codehaus.groovy.transform.ASTTransformation": [
+        "groovy.grape.GrabAnnotationTransformation"
       ]
     },
     "org.apache.logging.log4j:log4j-api": {

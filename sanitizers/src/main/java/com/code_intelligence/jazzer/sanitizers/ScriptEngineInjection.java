@@ -31,20 +31,47 @@ import java.util.stream.Stream;
  * Detects Script Engine injections.
  *
  * <p>The hooks in this class attempt to detect user input flowing into {@link
- * javax.script.ScriptEngine#eval(String)} and the like that might lead to remote code executions
- * depending on the scripting engine's capabilities. Before JDK 15, the Nashorn Engine was
- * registered by default with ScriptEngineManager under several aliases, including "js". Nashorn
- * allows access to JVM classes, for example {@link java.lang.Runtime} allowing the execution of
- * arbitrary OS commands. Several other scripting engines can be embedded to the JVM (they must
- * follow the <a href="https://www.jcp.org/en/jsr/detail?id=223">JSR-223 </a> specification).
+ * javax.script.ScriptEngine#eval(String)}, {@link javax.script.Compilable#compile(String)} and the
+ * like that might lead to remote code executions depending on the scripting engine's capabilities.
+ * Before JDK 15, the Nashorn Engine was registered by default with ScriptEngineManager under
+ * several aliases, including "js". Nashorn allows access to JVM classes, for example {@link
+ * java.lang.Runtime} allowing the execution of arbitrary OS commands. Several other scripting
+ * engines can be embedded to the JVM (they must follow the <a
+ * href="https://www.jcp.org/en/jsr/detail?id=223">JSR-223 </a> specification).
+ *
+ * <p>Groovy code is additionally detected regardless of the API it is compiled with, e.g.
+ * GroovyShell, GroovyClassLoader, Eval, ConfigSlurper, the JSR-223 engine or the template engines:
+ * All source that Groovy parses is guided towards a reference to a canary variable and a finding is
+ * reported when Groovy's parser creates that reference. This also covers code that is only compiled
+ * and never run, as compiling Groovy code can already execute it, e.g. via {@code @ASTTest}.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
   private static final String PAYLOAD = "\"jaz\"+\"zer\"";
 
+  private static final String GROOVY_CANARY = "jazzerGroovy";
+
+  // Groovy only parses the canary as a variable reference if it lands in code, an interpolated
+  // string or a template expression, so most entries break out of other contexts. Each entry must
+  // fit into an entry of libFuzzer's table of recent compares (64 bytes).
+  private static final String[] GROOVY_ATTACKS = {
+    // Code; survives input filters that only allow identifier characters
+    GROOVY_CANARY,
+    // Code, interpolated (double-quoted and slashy) strings and template text
+    "${" + GROOVY_CANARY + "}",
+    // Single-quoted strings
+    "'+${" + GROOVY_CANARY + "}+'",
+    // Triple-single-quoted strings
+    "'''+${" + GROOVY_CANARY + "}+'''",
+    // Line comments
+    "\n${" + GROOVY_CANARY + "}\n",
+    // Block comments
+    "*/${" + GROOVY_CANARY + "};/*",
+  };
+
   /**
-   * String variants of eval can be intercepted by before hooks, as the script content can directly
-   * be checked for the presence of the payload.
+   * String variants of eval and compile can be intercepted by before hooks, as the script content
+   * can directly be checked for the presence of the payload.
    */
   @MethodHook(
       type = HookType.BEFORE,
@@ -61,14 +88,20 @@ public final class ScriptEngineInjection {
       targetClassName = "javax.script.ScriptEngine",
       targetMethod = "eval",
       targetMethodDescriptor = "(Ljava/lang/String;Ljavax/script/Bindings;)Ljava/lang/Object;")
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "javax.script.Compilable",
+      targetMethod = "compile",
+      targetMethodDescriptor = "(Ljava/lang/String;)Ljavax/script/CompiledScript;")
   public static void checkScriptEngineExecuteString(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
     checkScriptContent((String) arguments[0], hookId);
   }
 
   /**
-   * Reader variants of eval must be intercepted by replace hooks, as their contents are converted
-   * to strings, for the payload check, and back to readers for the actual method invocation.
+   * Reader variants of eval and compile must be intercepted by replace hooks, as their contents are
+   * converted to strings, for the payload check, and back to readers for the actual method
+   * invocation.
    */
   @MethodHook(
       type = HookType.REPLACE,
@@ -85,6 +118,11 @@ public final class ScriptEngineInjection {
       targetClassName = "javax.script.ScriptEngine",
       targetMethod = "eval",
       targetMethodDescriptor = "(Ljava/io/Reader;Ljavax/script/Bindings;)Ljava/lang/Object;")
+  @MethodHook(
+      type = HookType.REPLACE,
+      targetClassName = "javax.script.Compilable",
+      targetMethod = "compile",
+      targetMethodDescriptor = "(Ljava/io/Reader;)Ljavax/script/CompiledScript;")
   public static Object checkScriptEngineExecute(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId) throws Throwable {
     if (arguments[0] != null) {
@@ -94,6 +132,50 @@ public final class ScriptEngineInjection {
     }
     return method.invokeWithArguments(
         Stream.concat(Stream.of(thisObject), Arrays.stream(arguments)).toArray());
+  }
+
+  /**
+   * Guides all source that Groovy parses towards a canary variable reference. Every script, class
+   * and template that Groovy compiles is parsed by {@code SourceUnit.parse}, which passes it to the
+   * parser plugin of the respective Groovy version.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "org.codehaus.groovy.control.ParserPlugin",
+      targetMethod = "parseCST",
+      additionalClassesToHook = {"org.codehaus.groovy.control.SourceUnit"})
+  public static void guideGroovyParse(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    // libFuzzer only uses the needle, so there's no need to peek at the Reader.
+    for (String attack : GROOVY_ATTACKS) {
+      Jazzer.guideTowardsContainment("", attack, hookId);
+    }
+  }
+
+  /**
+   * Reports a finding when Groovy's parser creates a reference to the canary variable, which only
+   * happens if fuzzer-controlled data was parsed as Groovy code rather than, e.g., as part of a
+   * string literal or comment.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "org.codehaus.groovy.ast.expr.VariableExpression",
+      targetMethod = "<init>",
+      additionalClassesToHook = {
+        // Groovy 3 and later
+        "org.apache.groovy.parser.antlr4.AstBuilder",
+        // Groovy 2 and the legacy parser of Groovy 3
+        "org.codehaus.groovy.antlr.AntlrParserPlugin",
+      })
+  public static void checkGroovyVariableExpression(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    if (arguments.length > 0 && GROOVY_CANARY.equals(arguments[0])) {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueCritical(
+              "Script Engine Injection: Insecure user input was parsed as Groovy code.\n"
+                  + "Groovy code can execute arbitrary OS commands, even if it is only compiled"
+                  + " (e.g. via @ASTTest)."));
+    }
   }
 
   private static void checkScriptContent(String content, int hookId) {

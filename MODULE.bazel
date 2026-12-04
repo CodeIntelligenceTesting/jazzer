@@ -97,6 +97,15 @@ TEST_MAVEN_ARTIFACTS = [
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
 ]
 
+# Dependencies used to support Jazzer's own tests whose later versions require a newer Java version
+# than Jazzer's tests run on. Not updated by Renovate.
+TEST_MAVEN_ARTIFACTS_JAVA8 = [
+    # keep sorted
+    "org.apache.groovy:groovy:4.0.33",  # 5.0 and later require Java 11
+    "org.apache.groovy:groovy-templates:4.0.33",  # 5.0 and later require Java 11
+    "org.apache.groovy:groovy-xml:4.0.33",  # Dependency of groovy-templates, declared so that it's testonly
+]
+
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to
 # find and are only used in tests. DO NOT USE.
 # Do not update these deps as doing so may fix the vulnerability that Jazzer is supposed to detect.
@@ -161,7 +170,7 @@ maven.override(
         group = coordinate.split(":")[0],
         version = coordinate.split(":")[2],
     )
-    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + VULNERABLE_TEST_MAVEN_ARTIFACTS
+    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + TEST_MAVEN_ARTIFACTS_JAVA8 + VULNERABLE_TEST_MAVEN_ARTIFACTS
 ]
 
 maven.install(
@@ -294,6 +303,13 @@ http_jar(
     name = "clojure_core_specs_alpha_jar",
     sha256 = "06eea8c070bbe45c158567e443439681bc8c46e9123414f81bfa32ba42d6cbc8",
     url = "https://repo1.maven.org/maven2/org/clojure/core.specs.alpha/0.2.62/core.specs.alpha-0.2.62.jar",
+)
+
+# Groovy 2.5, the last release before Groovy 3 replaced the parser based on ANTLR 2.
+http_jar(
+    name = "groovy_legacy_jar",
+    sha256 = "fe3238310d2334b37ed8e6ed219f8a33429eae6548085e822e4d1aad3a471579",
+    url = "https://repo1.maven.org/maven2/org/codehaus/groovy/groovy/2.5.23/groovy-2.5.23.jar",
 )
 
 http_jar(
