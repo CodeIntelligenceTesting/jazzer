@@ -93,15 +93,7 @@ public final class ExtraCountersTracker {
         idToRange.computeIfAbsent(
             id,
             key -> {
-              int startOffset = nextOffset.getAndAdd(numCounters);
-              if (startOffset > MAX_COUNTERS - numCounters) {
-                throw new IllegalStateException(
-                    String.format(
-                        "Counter space exhausted: requested %d counters at offset %d, "
-                            + "but only %d total counters available. "
-                            + "Increase via %s environment variable or use smaller ranges.",
-                        numCounters, startOffset, MAX_COUNTERS, ENV_MAX_COUNTERS));
-              }
+              int startOffset = reserveCounters(numCounters);
               int endOffset = startOffset + numCounters;
 
               CounterRange newRange = new CounterRange(startOffset, numCounters);
@@ -118,6 +110,35 @@ public final class ExtraCountersTracker {
           String.format(
               "numCounters for id %d must remain constant. Expected %d, got %d.",
               id, range.numCounters, numCounters));
+    }
+  }
+
+  /**
+   * Reserves {@code numCounters} consecutive counters and returns the offset of the first one.
+   *
+   * <p>The reservation is only committed once the whole range is known to fit into the counter
+   * region. A rejected request thus doesn't consume any counter space and {@link #nextOffset} never
+   * exceeds {@link #MAX_COUNTERS}, which rules out negative offsets caused by integer overflow.
+   *
+   * @param numCounters Number of counters to reserve, must be positive
+   * @return The offset of the first reserved counter
+   * @throws IllegalStateException if counter space is exhausted
+   */
+  private static int reserveCounters(int numCounters) {
+    while (true) {
+      int startOffset = nextOffset.get();
+      // startOffset is always in [0, MAX_COUNTERS], so this comparison can't overflow.
+      if (numCounters > MAX_COUNTERS - startOffset) {
+        throw new IllegalStateException(
+            String.format(
+                "Counter space exhausted: requested %d counters at offset %d, "
+                    + "but only %d total counters available. "
+                    + "Increase via %s environment variable or use smaller ranges.",
+                numCounters, startOffset, MAX_COUNTERS, ENV_MAX_COUNTERS));
+      }
+      if (nextOffset.compareAndSet(startOffset, startOffset + numCounters)) {
+        return startOffset;
+      }
     }
   }
 
