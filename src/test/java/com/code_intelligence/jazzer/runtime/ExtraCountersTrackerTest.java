@@ -180,6 +180,33 @@ public class ExtraCountersTrackerTest {
   }
 
   @Test
+  public void testRejectedAllocationDoesNotConsumeCounterSpace() {
+    try {
+      ExtraCountersTracker.ensureCountersAllocated(1011, Integer.MAX_VALUE);
+      fail("Expected IllegalStateException");
+    } catch (IllegalStateException e) {
+      assertTrue(e.getMessage().contains("Counter space exhausted"));
+    }
+
+    // The rejected request must not have reserved any counters, so a small request still succeeds.
+    ExtraCountersTracker.ensureCountersAllocated(1012, 10);
+    ExtraCountersTracker.setCounterRange(1012, 9);
+
+    // Even if the total number of requested counters overflows an int, the offsets handed out for
+    // accepted requests must stay within the counter region.
+    for (int i = 0; i < 3; i++) {
+      try {
+        ExtraCountersTracker.ensureCountersAllocated(1013 + i, Integer.MAX_VALUE);
+        fail("Expected IllegalStateException");
+      } catch (IllegalStateException e) {
+        assertTrue(e.getMessage().contains("Counter space exhausted"));
+      }
+    }
+    ExtraCountersTracker.ensureCountersAllocated(1016, 10);
+    ExtraCountersTracker.setCounterRange(1016, 9);
+  }
+
+  @Test
   public void testConcurrentAllocation() throws InterruptedException {
     final int numThreads = 10;
     final int numAllocationsPerThread = 100;
