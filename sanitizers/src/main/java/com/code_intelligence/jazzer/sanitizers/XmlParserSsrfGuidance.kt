@@ -107,7 +107,7 @@ object XmlParserSsrfGuidance {
     )
     @JvmStatic
     fun guideDocumentBuilderParse(
-        method: MethodHandle,
+        method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any>,
         hookId: Int,
@@ -125,7 +125,7 @@ object XmlParserSsrfGuidance {
     )
     @JvmStatic
     fun guideXmlReaderParse(
-        method: MethodHandle,
+        method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any>,
         hookId: Int,
@@ -142,7 +142,7 @@ object XmlParserSsrfGuidance {
     )
     @JvmStatic
     fun guideSaxParserParse(
-        method: MethodHandle,
+        method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any>,
         hookId: Int,
@@ -171,7 +171,7 @@ object XmlParserSsrfGuidance {
     )
     @JvmStatic
     fun guideStaxCreateReader(
-        method: MethodHandle,
+        method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any>,
         hookId: Int,

@@ -35,6 +35,7 @@ _sanitizer_class_names = [
     "TemplateInjection",
     "UnsafeSanitizer",
     "XPathInjection",
+    "XmlExternalEntity",
     "XmlParserSsrfGuidance",
 ]
 

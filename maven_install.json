@@ -53,6 +53,7 @@
     "org.glassfish:javax.el": 125177410,
     "org.hibernate:hibernate-validator": -1353801614,
     "org.jacoco:org.jacoco.core": -372056147,
+    "org.jdom:jdom2": 2144467984,
     "org.junit.jupiter:junit-jupiter-api": -1488163120,
     "org.junit.jupiter:junit-jupiter-engine": 479628524,
     "org.junit.jupiter:junit-jupiter-params": 1068856624,
@@ -72,7 +73,8 @@
     "org.springframework.cloud:spring-cloud-function-context": 191971828,
     "org.springframework.cloud:spring-cloud-function-core": -1854900684,
     "org.springframework:spring-messaging": 328550982,
-    "repositories": -1949687017
+    "repositories": -1949687017,
+    "xerces:xercesImpl": -840301998
   },
   "__RESOLVED_ARTIFACTS_HASH": {
     "com.alibaba:fastjson": -46287576,
@@ -151,6 +153,7 @@
     "org.jacoco:org.jacoco.core": -1495664227,
     "org.javassist:javassist": 1095674094,
     "org.jboss.logging:jboss-logging": 197007362,
+    "org.jdom:jdom2": -672417091,
     "org.jetbrains.kotlin:kotlin-reflect": -1292560044,
     "org.jetbrains.kotlin:kotlin-stdlib": 89537549,
     "org.jetbrains.kotlin:kotlin-stdlib-common": 1671774946,
@@ -187,6 +190,7 @@
     "org.springframework:spring-messaging": -1462145322,
     "xalan:serializer": 1423473969,
     "xalan:xalan": 393750935,
+    "xerces:xercesImpl": 1299162055,
     "xml-apis:xml-apis": 632917632,
     "xml-apis:xml-apis-ext": 814558833
   },
@@ -650,6 +654,12 @@
       },
       "version": "3.2.1.Final"
     },
+    "org.jdom:jdom2": {
+      "shasums": {
+        "jar": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c"
+      },
+      "version": "2.0.6.1"
+    },
     "org.jetbrains.kotlin:kotlin-reflect": {
       "shasums": {
         "jar": "91fad0b42974a7d5811e30a61f05706e176b144235717c6de7e81e3a781028f2"
@@ -865,6 +875,12 @@
         "jar": "a44bd80e82cb0f4cfac0dac8575746223802514e3cec9dc75235bc0de646af14"
       },
       "version": "2.7.2"
+    },
+    "xerces:xercesImpl": {
+      "shasums": {
+        "jar": "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16"
+      },
+      "version": "2.12.2"
     },
     "xml-apis:xml-apis": {
       "shasums": {
@@ -1186,6 +1202,9 @@
     ],
     "xalan:xalan": [
       "xalan:serializer"
+    ],
+    "xerces:xercesImpl": [
+      "xml-apis:xml-apis"
     ]
   },
   "packages": {
@@ -2160,6 +2179,23 @@
     "org.jboss.logging:jboss-logging": [
       "org.jboss.logging"
     ],
+    "org.jdom:jdom2": [
+      "org.jdom2",
+      "org.jdom2.adapters",
+      "org.jdom2.filter",
+      "org.jdom2.input",
+      "org.jdom2.input.sax",
+      "org.jdom2.input.stax",
+      "org.jdom2.internal",
+      "org.jdom2.located",
+      "org.jdom2.output",
+      "org.jdom2.output.support",
+      "org.jdom2.transform",
+      "org.jdom2.util",
+      "org.jdom2.xpath",
+      "org.jdom2.xpath.jaxen",
+      "org.jdom2.xpath.util"
+    ],
     "org.jetbrains.kotlin:kotlin-reflect": [
       "kotlin.reflect.full",
       "kotlin.reflect.jvm",
@@ -2931,6 +2967,48 @@
       "org.apache.xpath.patterns",
       "org.apache.xpath.res"
     ],
+    "xerces:xercesImpl": [
+      "org.apache.html.dom",
+      "org.apache.wml",
+      "org.apache.wml.dom",
+      "org.apache.xerces.dom",
+      "org.apache.xerces.dom.events",
+      "org.apache.xerces.dom3.as",
+      "org.apache.xerces.impl",
+      "org.apache.xerces.impl.dtd",
+      "org.apache.xerces.impl.dtd.models",
+      "org.apache.xerces.impl.dv",
+      "org.apache.xerces.impl.dv.dtd",
+      "org.apache.xerces.impl.dv.util",
+      "org.apache.xerces.impl.dv.xs",
+      "org.apache.xerces.impl.io",
+      "org.apache.xerces.impl.msg",
+      "org.apache.xerces.impl.validation",
+      "org.apache.xerces.impl.xpath",
+      "org.apache.xerces.impl.xpath.regex",
+      "org.apache.xerces.impl.xs",
+      "org.apache.xerces.impl.xs.identity",
+      "org.apache.xerces.impl.xs.models",
+      "org.apache.xerces.impl.xs.opti",
+      "org.apache.xerces.impl.xs.traversers",
+      "org.apache.xerces.impl.xs.util",
+      "org.apache.xerces.jaxp",
+      "org.apache.xerces.jaxp.datatype",
+      "org.apache.xerces.jaxp.validation",
+      "org.apache.xerces.parsers",
+      "org.apache.xerces.stax",
+      "org.apache.xerces.stax.events",
+      "org.apache.xerces.util",
+      "org.apache.xerces.xinclude",
+      "org.apache.xerces.xni",
+      "org.apache.xerces.xni.grammars",
+      "org.apache.xerces.xni.parser",
+      "org.apache.xerces.xpointer",
+      "org.apache.xerces.xs",
+      "org.apache.xerces.xs.datatypes",
+      "org.apache.xml.serialize",
+      "org.w3c.dom.html"
+    ],
     "xml-apis:xml-apis": [
       "javax.xml",
       "javax.xml.datatype",
@@ -3047,6 +3125,7 @@
       "org.jacoco:org.jacoco.core",
       "org.javassist:javassist",
       "org.jboss.logging:jboss-logging",
+      "org.jdom:jdom2",
       "org.jetbrains.kotlin:kotlin-reflect",
       "org.jetbrains.kotlin:kotlin-stdlib",
       "org.jetbrains.kotlin:kotlin-stdlib-common",
@@ -3083,6 +3162,7 @@
       "org.springframework:spring-messaging",
       "xalan:serializer",
       "xalan:xalan",
+      "xerces:xercesImpl",
       "xml-apis:xml-apis",
       "xml-apis:xml-apis-ext"
     ]
@@ -3255,6 +3335,29 @@
       ],
       "org.apache.xml.dtm.DTMManager": [
         "org.apache.xml.dtm.ref.DTMManagerDefault"
+      ]
+    },
+    "xerces:xercesImpl": {
+      "javax.xml.datatype.DatatypeFactory": [
+        "org.apache.xerces.jaxp.datatype.DatatypeFactoryImpl"
+      ],
+      "javax.xml.parsers.DocumentBuilderFactory": [
+        "org.apache.xerces.jaxp.DocumentBuilderFactoryImpl"
+      ],
+      "javax.xml.parsers.SAXParserFactory": [
+        "org.apache.xerces.jaxp.SAXParserFactoryImpl"
+      ],
+      "javax.xml.stream.XMLEventFactory": [
+        "org.apache.xerces.stax.XMLEventFactoryImpl"
+      ],
+      "javax.xml.validation.SchemaFactory": [
+        "org.apache.xerces.jaxp.validation.XMLSchemaFactory"
+      ],
+      "org.w3c.dom.DOMImplementationSourceList": [
+        "org.apache.xerces.dom.DOMXSImplementationSourceImpl"
+      ],
+      "org.xml.sax.driver": [
+        "org.apache.xerces.parsers.SAXParser"
       ]
     }
   },
