@@ -697,3 +697,44 @@ java_fuzz_target_test(
         "@maven//:org_apache_groovy_groovy",
     ],
 )
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical",
+    ],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting BeanShell for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach BeanShell's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    tags = ["dangerous"],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_apache_extras_beanshell_bsh",
+    ],
+) for target in [
+    "BeanShellCommentInjection",
+    "BeanShellInjection",
+]]
+
+# Verifies that the BeanShell hooks don't report fuzzer data that is only parsed as part of a string
+# literal. Hooks are applied to all classes to also cover BeanShell's internal call sites.
+java_fuzz_target_test(
+    name = "BeanShellEscapedString",
+    srcs = ["BeanShellEscapedString.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    target_class = "com.example.BeanShellEscapedString",
+    deps = [
+        "@maven//:org_apache_extras_beanshell_bsh",
+    ],
+)

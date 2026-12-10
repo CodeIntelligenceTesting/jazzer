@@ -44,6 +44,11 @@ import java.util.stream.Stream;
  * All source that Groovy parses is guided towards a reference to a canary variable and a finding is
  * reported when Groovy's parser creates that reference. This also covers code that is only compiled
  * and never run, as compiling Groovy code can already execute it, e.g. via {@code @ASTTest}.
+ *
+ * <p>BeanShell code is detected in the same way regardless of the API it is evaluated with, e.g.
+ * Interpreter, the JSR-223 and BSF engines or BshServlet: All source that BeanShell parses is
+ * guided towards a reference to a canary variable and a finding is reported when BeanShell's lexer
+ * reads the canary as an identifier.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
@@ -67,6 +72,26 @@ public final class ScriptEngineInjection {
     "\n${" + GROOVY_CANARY + "}\n",
     // Block comments
     "*/${" + GROOVY_CANARY + "};/*",
+  };
+
+  private static final String BEANSHELL_CANARY = "jazzerBsh";
+
+  // BeanShell has no string interpolation, so all but the first entry break out of string literals
+  // or comments. Each entry must fit into an entry of libFuzzer's table of recent compares (64
+  // bytes).
+  private static final String[] BEANSHELL_ATTACKS = {
+    // Code; survives input filters that only allow identifier characters
+    BEANSHELL_CANARY,
+    // Double-quoted strings
+    "\"+" + BEANSHELL_CANARY + "+\"",
+    // Single-quoted strings (BeanShell 3)
+    "'+" + BEANSHELL_CANARY + "+'",
+    // Triple-quoted strings (BeanShell 3)
+    "\"\"\"+" + BEANSHELL_CANARY + "+\"\"\"",
+    // Line and hash-bang comments
+    "\n" + BEANSHELL_CANARY + "\n",
+    // Block comments
+    "*/" + BEANSHELL_CANARY + ";/*",
   };
 
   /**
@@ -175,6 +200,49 @@ public final class ScriptEngineInjection {
               "Script Engine Injection: Insecure user input was parsed as Groovy code.\n"
                   + "Groovy code can execute arbitrary OS commands, even if it is only compiled"
                   + " (e.g. via @ASTTest)."));
+    }
+  }
+
+  /**
+   * Guides all source that BeanShell evaluates towards a canary variable reference. Every API that
+   * evaluates BeanShell code, e.g. {@code Interpreter.eval}, {@code Interpreter.source}, the
+   * JSR-223 and BSF engines or {@code BshServlet}, parses it with a {@code Parser} created by an
+   * {@code Interpreter}.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "bsh.Parser",
+      targetMethod = "<init>",
+      additionalClassesToHook = {"bsh.Interpreter"})
+  public static void guideBeanShellParse(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    // libFuzzer only uses the needle, so there's no need to peek at the Reader.
+    for (String attack : BEANSHELL_ATTACKS) {
+      Jazzer.guideTowardsContainment("", attack, hookId);
+    }
+  }
+
+  /**
+   * Reports a finding when BeanShell's lexer reads the canary as an identifier, which only happens
+   * if fuzzer-controlled data was parsed as BeanShell code: The images of string literals and
+   * comments include their delimiters.
+   *
+   * <p>BeanShell's releases are built for Java 5 or lower, for which Jazzer can only apply before
+   * and after hooks.
+   */
+  @MethodHook(
+      type = HookType.AFTER,
+      targetClassName = "bsh.JavaCharStream",
+      targetMethod = "GetImage",
+      additionalClassesToHook = {"bsh.ParserTokenManager"})
+  public static void checkBeanShellToken(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId, Object image) {
+    if (BEANSHELL_CANARY.equals(image)) {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueCritical(
+              "Script Engine Injection: Insecure user input was parsed as BeanShell code.\n"
+                  + "BeanShell code can call arbitrary Java methods, e.g. to execute OS"
+                  + " commands."));
     }
   }
 

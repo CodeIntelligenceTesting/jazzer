@@ -30,6 +30,7 @@
     "net.bytebuddy:byte-buddy-agent": -1065427230,
     "net.jodah:typetools": 1676712931,
     "ognl:ognl": 2052829285,
+    "org.apache-extras.beanshell:bsh": -923652244,
     "org.apache.commons:commons-imaging": -1220018277,
     "org.apache.commons:commons-jexl": 813523241,
     "org.apache.commons:commons-text": -1377889016,
@@ -120,6 +121,7 @@
     "net.jodah:typetools": -1869254284,
     "net.sf.jopt-simple:jopt-simple": -1677351973,
     "ognl:ognl": 1948208138,
+    "org.apache-extras.beanshell:bsh": 9619489,
     "org.apache.commons:commons-imaging": -1061935142,
     "org.apache.commons:commons-jexl": -336898056,
     "org.apache.commons:commons-lang3": 510221269,
@@ -451,6 +453,12 @@
         "jar": "c69d04d378394ca0cc6a9dcde629555e34a1fa9540ac8ca5d07128d5ed52f491"
       },
       "version": "3.4.10"
+    },
+    "org.apache-extras.beanshell:bsh": {
+      "shasums": {
+        "jar": "a17955976070c0573235ee662f2794a78082758b61accffce8d3f8aedcd91047"
+      },
+      "version": "2.0b6"
     },
     "org.apache.commons:commons-imaging": {
       "shasums": {
@@ -1681,6 +1689,17 @@
       "ognl.internal",
       "ognl.internal.entry",
       "ognl.security"
+    ],
+    "org.apache-extras.beanshell:bsh": [
+      "bsh",
+      "bsh.classpath",
+      "bsh.collection",
+      "bsh.commands",
+      "bsh.engine",
+      "bsh.org.objectweb.asm",
+      "bsh.reflect",
+      "bsh.servlet",
+      "bsh.util"
     ],
     "org.apache.commons:commons-imaging": [
       "org.apache.commons.imaging",
@@ -3179,6 +3198,7 @@
       "net.jodah:typetools",
       "net.sf.jopt-simple:jopt-simple",
       "ognl:ognl",
+      "org.apache-extras.beanshell:bsh",
       "org.apache.commons:commons-imaging",
       "org.apache.commons:commons-jexl",
       "org.apache.commons:commons-lang3",
@@ -3294,6 +3314,11 @@
     "io.projectreactor:reactor-core": {
       "reactor.blockhound.integration.BlockHoundIntegration": [
         "reactor.core.scheduler.ReactorBlockHoundIntegration"
+      ]
+    },
+    "org.apache-extras.beanshell:bsh": {
+      "javax.script.ScriptEngineFactory": [
+        "bsh.engine.BshScriptEngineFactory"
       ]
     },
     "org.apache.commons:commons-jexl": {
