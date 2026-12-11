@@ -76,7 +76,8 @@ public class SqlInjection {
                   "org.h2.jdbc.JdbcSQLSyntaxErrorException",
                   "org.h2.jdbc.JdbcSQLFeatureNotSupportedException",
                   "org.h2.jdbc.JdbcBatchUpdateException",
-                  "java.sql.BatchUpdateException")
+                  "java.sql.BatchUpdateException",
+                  "org.postgresql.util.PSQLException")
               .collect(toSet()));
 
   // Prepared statements whose SQL failed to parse; valid SQL never leads to a finding.
