@@ -115,6 +115,9 @@ public class HookBindingSanityTest {
                       "org.springframework.expression.spel.standard.SpelExpressionParser"),
                   new MethodRef("jakarta.el.ExpressionFactory"),
                   new MethodRef("jakarta.el.ELProcessor"),
+                  // GraalJS 23.1 and later require Java 17.
+                  new MethodRef("com.oracle.js.parser.ir.IdentNode"),
+                  new MethodRef("com.oracle.truffle.js.parser.GraalJSParserHelper"),
                   new MethodRef("java.util.regex.Pattern$CharPredicate"),
                   new MethodRef("javax.xml.xpath.XPath", "evaluateExpression", null),
                   new MethodRef(

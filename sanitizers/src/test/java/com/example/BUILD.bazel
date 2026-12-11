@@ -738,3 +738,56 @@ java_fuzz_target_test(
         "@maven//:org_apache_extras_beanshell_bsh",
     ],
 )
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [finding],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting GraalJS for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach GraalJS's internal call sites through additionalClassesToHook, as in
+        # JUnit fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    # GraalJS 23.1 and later require Java 17.
+    tags = [
+        "dangerous",
+        "no-jdk8",
+    ],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    runtime_deps = [
+        "@maven//:org_graalvm_js_js_language",
+    ],
+    deps = [
+        "@maven//:org_graalvm_polyglot_polyglot",
+    ],
+) for target, finding in [
+    # Calls to Java methods are allowed, so the injection is critical.
+    ("GraalJsHostAccessInjection", "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical"),
+    # GraalJS doesn't allow calls to Java methods by default.
+    ("GraalJsInjection", "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh"),
+]]
+
+# Verifies that the GraalJS hooks don't report fuzzer data that is only parsed as part of a string
+# literal. Hooks are applied to all classes to also cover GraalJS's internal call sites.
+java_fuzz_target_test(
+    name = "GraalJsEscapedString",
+    srcs = ["GraalJsEscapedString.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    # GraalJS 23.1 and later require Java 17.
+    tags = ["no-jdk8"],
+    target_class = "com.example.GraalJsEscapedString",
+    runtime_deps = [
+        "@maven//:org_graalvm_js_js_language",
+    ],
+    deps = [
+        "@maven//:org_graalvm_polyglot_polyglot",
+    ],
+)

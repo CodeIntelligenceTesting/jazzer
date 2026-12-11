@@ -29,6 +29,7 @@ java_junit5_test(
         "@maven//:org_apache_extras_beanshell_bsh",
         "@maven//:org_apache_groovy_groovy",
         "@maven//:org_freemarker_freemarker",
+        "@maven//:org_graalvm_js_js_language",
         "@maven//:org_junit_jupiter_junit_jupiter_api",
         "@maven//:org_junit_jupiter_junit_jupiter_params",
         "@maven//:org_mvel_mvel2",

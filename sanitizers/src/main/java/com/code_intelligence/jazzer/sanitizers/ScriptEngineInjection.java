@@ -17,6 +17,7 @@
 package com.code_intelligence.jazzer.sanitizers;
 
 import com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical;
+import com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh;
 import com.code_intelligence.jazzer.api.HookType;
 import com.code_intelligence.jazzer.api.Jazzer;
 import com.code_intelligence.jazzer.api.MethodHook;
@@ -24,6 +25,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandle;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
@@ -49,6 +51,13 @@ import java.util.stream.Stream;
  * Interpreter, the JSR-223 and BSF engines or BshServlet: All source that BeanShell parses is
  * guided towards a reference to a canary variable and a finding is reported when BeanShell's lexer
  * reads the canary as an identifier in a statement that parses.
+ *
+ * <p>JavaScript code run by GraalJS is detected in the same way regardless of the API it is
+ * evaluated with, e.g. the Polyglot API, the JSR-223 engine or {@code eval} in JavaScript itself:
+ * All source that GraalJS parses is guided towards a reference to a canary variable and a finding
+ * is reported when GraalJS's parser successfully parses a source that references it. As GraalJS
+ * doesn't allow calls to Java methods by default, the finding is only critical if the embedder
+ * enabled host access.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
@@ -96,6 +105,32 @@ public final class ScriptEngineInjection {
 
   // Whether BeanShell's lexer read the canary as an identifier in the statement being parsed.
   private static final ThreadLocal<Boolean> BEANSHELL_CANARY_LEXED =
+      ThreadLocal.withInitial(() -> false);
+
+  private static final String GRAALJS_CANARY = "jazzerJs";
+
+  // JavaScript only parses the canary as an identifier if it lands in code or a template literal
+  // substitution, so most entries break out of other contexts. Each entry must fit into an entry of
+  // libFuzzer's table of recent compares (64 bytes).
+  private static final String[] GRAALJS_ATTACKS = {
+    // Code; survives input filters that only allow identifier characters
+    GRAALJS_CANARY,
+    // Single-quoted strings
+    "'+" + GRAALJS_CANARY + "+'",
+    // Double-quoted strings
+    "\"+" + GRAALJS_CANARY + "+\"",
+    // Template literals
+    "${" + GRAALJS_CANARY + "}",
+    // Line comments; automatic semicolon insertion ends the statement
+    "\n" + GRAALJS_CANARY + "\n",
+    // Block comments
+    "*/" + GRAALJS_CANARY + ";/*",
+    // Regular expression literals
+    "/+" + GRAALJS_CANARY + "+/",
+  };
+
+  // Whether GraalJS's parser created an identifier for the canary in the source being parsed.
+  private static final ThreadLocal<Boolean> GRAALJS_CANARY_PARSED =
       ThreadLocal.withInitial(() -> false);
 
   /**
@@ -279,6 +314,122 @@ public final class ScriptEngineInjection {
               "Script Engine Injection: Insecure user input was parsed as BeanShell code.\n"
                   + "BeanShell code can call arbitrary Java methods, e.g. to execute OS"
                   + " commands."));
+    }
+  }
+
+  /**
+   * Guides all source that GraalJS parses towards a canary variable reference. Every script,
+   * module, {@code eval} argument and {@code Function} body is parsed by {@code
+   * GraalJSParserHelper.parseSource}, regardless of whether it is evaluated via the Polyglot API,
+   * the JSR-223 engine or JavaScript itself.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "com.oracle.truffle.js.parser.GraalJSParserHelper",
+      targetMethod = "parseSource",
+      additionalClassesToHook = {"com.oracle.truffle.js.parser.GraalJSParserHelper"})
+  public static void guideGraalJsParse(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    // The after hook doesn't run for sources that fail to parse.
+    GRAALJS_CANARY_PARSED.set(false);
+    // libFuzzer only uses the needle, so there's no need to look at the source.
+    for (String attack : GRAALJS_ATTACKS) {
+      Jazzer.guideTowardsContainment("", attack, hookId);
+    }
+  }
+
+  /**
+   * Records when GraalJS's parser creates an identifier for the canary, which it only does for
+   * identifiers in code and not for the contents of string literals, template literal text, regular
+   * expressions or comments.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "com.oracle.js.parser.ir.IdentNode",
+      targetMethod = "<init>",
+      additionalClassesToHook = {
+        "com.oracle.js.parser.AbstractParser",
+        "com.oracle.js.parser.Parser",
+      })
+  public static void recordGraalJsIdentifier(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    // The name is a String before GraalJS 23.1 and a TruffleString since then.
+    if (arguments.length == 3 && GRAALJS_CANARY.equals(String.valueOf(arguments[2]))) {
+      GRAALJS_CANARY_PARSED.set(true);
+    }
+  }
+
+  /**
+   * Reports a finding when GraalJS parsed a source that references the canary. GraalJS's parser
+   * recovers from syntax errors, but {@code parseSource} throws on them, so this hook only runs for
+   * sources that parsed successfully.
+   */
+  @MethodHook(
+      type = HookType.AFTER,
+      targetClassName = "com.oracle.truffle.js.parser.GraalJSParserHelper",
+      targetMethod = "parseSource",
+      additionalClassesToHook = {"com.oracle.truffle.js.parser.GraalJSParserHelper"})
+  public static void checkGraalJsParse(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId, Object functionNode) {
+    if (!GRAALJS_CANARY_PARSED.get()) {
+      return;
+    }
+    GRAALJS_CANARY_PARSED.set(false);
+    String message =
+        "Script Engine Injection: Insecure user input was parsed as JavaScript code.\n";
+    if (Boolean.FALSE.equals(canCallJavaFromGraalJs(arguments[0]))) {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueHigh(
+              message
+                  + "The GraalJS context doesn't allow calls to arbitrary Java methods, but the"
+                  + " code can use everything the embedder exposes to it and exhaust resources."));
+    } else {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueCritical(
+              message
+                  + "Unless the GraalJS context restricts host access, the code can call arbitrary"
+                  + " Java methods, e.g. to execute OS commands."));
+    }
+  }
+
+  /**
+   * Returns whether JavaScript code in the GraalJS context that is currently parsing can call
+   * arbitrary Java methods, or null if that can't be determined. This requires both looking up host
+   * classes and accessing their public members, neither of which GraalJS allows by default.
+   */
+  private static Boolean canCallJavaFromGraalJs(Object jsContext) {
+    try {
+      ClassLoader loader = jsContext.getClass().getClassLoader();
+      Class<?> nodeClass = Class.forName("com.oracle.truffle.api.nodes.Node", false, loader);
+      Class<?> realmClass = Class.forName("com.oracle.truffle.js.runtime.JSRealm", false, loader);
+      Object realm = realmClass.getMethod("get", nodeClass).invoke(null, (Object) null);
+      Object env = realmClass.getMethod("getEnv").invoke(realm);
+      Class<?> envClass =
+          Class.forName("com.oracle.truffle.api.TruffleLanguage$Env", false, loader);
+      if (!(Boolean) envClass.getMethod("isHostLookupAllowed").invoke(env)) {
+        return false;
+      }
+      Object runtimeClass;
+      try {
+        runtimeClass =
+            envClass.getMethod("lookupHostSymbol", String.class).invoke(env, "java.lang.Runtime");
+      } catch (InvocationTargetException e) {
+        // The context only allows looking up specific classes.
+        return false;
+      }
+      if (runtimeClass == null) {
+        return false;
+      }
+      Class<?> interopClass =
+          Class.forName("com.oracle.truffle.api.interop.InteropLibrary", false, loader);
+      Object interop = interopClass.getMethod("getUncached").invoke(null);
+      // Static methods of host classes are only invocable if host access covers public members.
+      return (Boolean)
+          interopClass
+              .getMethod("isMemberInvocable", Object.class, String.class)
+              .invoke(interop, runtimeClass, "getRuntime");
+    } catch (ReflectiveOperationException | RuntimeException e) {
+      return null;
     }
   }
 
