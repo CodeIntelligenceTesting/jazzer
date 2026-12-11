@@ -315,6 +315,66 @@ java_fuzz_target_test(
 )
 
 java_fuzz_target_test(
+    name = "SqlInjectionPreparedStatement",
+    srcs = [
+        "SqlInjectionPreparedStatement.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    target_class = "com.example.SqlInjectionPreparedStatement",
+    # The target swallows SQLExceptions, so the reproducer can't crash without the sanitizer.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:com_h2database_h2",
+    ],
+)
+
+java_fuzz_target_test(
+    name = "SqlInjectionCallableStatement",
+    srcs = [
+        "SqlInjectionCallableStatement.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    target_class = "com.example.SqlInjectionCallableStatement",
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:com_h2database_h2",
+    ],
+)
+
+java_fuzz_target_test(
+    name = "SqlInjectionBatch",
+    srcs = [
+        "SqlInjectionBatch.java",
+    ],
+    allowed_findings = [
+        "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh",
+    ],
+    target_class = "com.example.SqlInjectionBatch",
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:com_h2database_h2",
+    ],
+)
+
+java_fuzz_target_test(
+    name = "SqlInjectionPass",
+    srcs = [
+        "SqlInjectionPass.java",
+    ],
+    fuzzer_args = [
+        "-runs=1000",
+    ],
+    target_class = "com.example.SqlInjectionPass",
+    deps = [
+        "@maven//:com_h2database_h2",
+    ],
+)
+
+java_fuzz_target_test(
     name = "TemplateInjection",
     srcs = [
         "TemplateInjection.java",

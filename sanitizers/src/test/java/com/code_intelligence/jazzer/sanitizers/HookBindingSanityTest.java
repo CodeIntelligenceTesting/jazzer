@@ -115,6 +115,7 @@ public class HookBindingSanityTest {
                       "org.springframework.expression.spel.standard.SpelExpressionParser"),
                   new MethodRef("jakarta.el.ExpressionFactory"),
                   new MethodRef("jakarta.el.ELProcessor"),
+                  new MethodRef("jakarta.persistence.EntityManager"),
                   new MethodRef("java.util.regex.Pattern$CharPredicate"),
                   new MethodRef("javax.xml.xpath.XPath", "evaluateExpression", null),
                   new MethodRef(
