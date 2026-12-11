@@ -48,7 +48,7 @@ import java.util.stream.Stream;
  * <p>BeanShell code is detected in the same way regardless of the API it is evaluated with, e.g.
  * Interpreter, the JSR-223 and BSF engines or BshServlet: All source that BeanShell parses is
  * guided towards a reference to a canary variable and a finding is reported when BeanShell's lexer
- * reads the canary as an identifier.
+ * reads the canary as an identifier in a statement that parses.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
@@ -88,11 +88,15 @@ public final class ScriptEngineInjection {
     "'+" + BEANSHELL_CANARY + "+'",
     // Triple-quoted strings (BeanShell 3)
     "\"\"\"+" + BEANSHELL_CANARY + "+\"\"\"",
-    // Line and hash-bang comments
-    "\n" + BEANSHELL_CANARY + "\n",
+    // Line and hash-bang comments; BeanShell has no automatic semicolon insertion
+    "\n" + BEANSHELL_CANARY + ";\n",
     // Block comments
     "*/" + BEANSHELL_CANARY + ";/*",
   };
+
+  // Whether BeanShell's lexer read the canary as an identifier in the statement being parsed.
+  private static final ThreadLocal<Boolean> BEANSHELL_CANARY_LEXED =
+      ThreadLocal.withInitial(() -> false);
 
   /**
    * String variants of eval and compile can be intercepted by before hooks, as the script content
@@ -223,9 +227,9 @@ public final class ScriptEngineInjection {
   }
 
   /**
-   * Reports a finding when BeanShell's lexer reads the canary as an identifier, which only happens
-   * if fuzzer-controlled data was parsed as BeanShell code: The images of string literals and
-   * comments include their delimiters.
+   * Records when BeanShell's lexer reads the canary as an identifier, which only happens if
+   * fuzzer-controlled data was parsed as BeanShell code: The images of string literals and comments
+   * include their delimiters.
    *
    * <p>BeanShell's releases are built for Java 5 or lower, for which Jazzer can only apply before
    * and after hooks.
@@ -235,9 +239,41 @@ public final class ScriptEngineInjection {
       targetClassName = "bsh.JavaCharStream",
       targetMethod = "GetImage",
       additionalClassesToHook = {"bsh.ParserTokenManager"})
-  public static void checkBeanShellToken(
+  public static void recordBeanShellToken(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId, Object image) {
     if (BEANSHELL_CANARY.equals(image)) {
+      BEANSHELL_CANARY_LEXED.set(true);
+    }
+  }
+
+  /**
+   * BeanShell parses and evaluates one statement at a time, so a canary that was lexed for a
+   * statement that failed to parse is forgotten when the next statement is parsed.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "bsh.Parser",
+      targetMethod = "Line",
+      additionalClassesToHook = {"bsh.Interpreter"})
+  public static void resetBeanShellStatement(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    BEANSHELL_CANARY_LEXED.set(false);
+  }
+
+  /**
+   * Reports a finding when a statement in which BeanShell's lexer read the canary parsed
+   * successfully, before BeanShell evaluates it. As the parser may look ahead at the first token of
+   * the next statement, a canary at its start is attributed to the current statement.
+   */
+  @MethodHook(
+      type = HookType.AFTER,
+      targetClassName = "bsh.Parser",
+      targetMethod = "Line",
+      additionalClassesToHook = {"bsh.Interpreter"})
+  public static void checkBeanShellStatement(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId, Object isEof) {
+    if (BEANSHELL_CANARY_LEXED.get()) {
+      BEANSHELL_CANARY_LEXED.set(false);
       Jazzer.reportFindingFromHook(
           new FuzzerSecurityIssueCritical(
               "Script Engine Injection: Insecure user input was parsed as BeanShell code.\n"
