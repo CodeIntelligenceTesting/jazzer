@@ -284,7 +284,7 @@ public class FilePathTraversal {
       }
     } else if (obj instanceof String) {
       try {
-        query = (String) obj;
+        query = Paths.get((String) obj).normalize().toString();
       } catch (InvalidPathException e) {
         return;
       }
