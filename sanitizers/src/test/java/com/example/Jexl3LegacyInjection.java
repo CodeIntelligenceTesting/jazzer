@@ -1,0 +1,39 @@
+/*
+ * Copyright 2026 Code Intelligence GmbH
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.example;
+
+import com.code_intelligence.jazzer.api.FuzzedDataProvider;
+import org.apache.commons.jexl3.JexlBuilder;
+import org.apache.commons.jexl3.JexlEngine;
+import org.apache.commons.jexl3.MapContext;
+
+/**
+ * Concatenates fuzzer data into a single-quoted string literal of a script evaluated by JEXL 3.2,
+ * which allows calls to arbitrary Java methods by default.
+ */
+public class Jexl3LegacyInjection {
+  private static final JexlEngine jexl = new JexlBuilder().create();
+
+  public static void fuzzerTestOneInput(FuzzedDataProvider data) {
+    String script = "var greeting = 'Hello " + data.consumeRemainingAsString() + "'; greeting";
+    try {
+      jexl.createScript(script).execute(new MapContext());
+    } catch (RuntimeException ignored) {
+      // Besides syntax errors, the script may throw any exception when it runs.
+    }
+  }
+}

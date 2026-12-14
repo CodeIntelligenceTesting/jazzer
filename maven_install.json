@@ -33,6 +33,7 @@
     "org.apache-extras.beanshell:bsh": -923652244,
     "org.apache.commons:commons-imaging": -1220018277,
     "org.apache.commons:commons-jexl": 813523241,
+    "org.apache.commons:commons-jexl3": -1923218181,
     "org.apache.commons:commons-text": -1377889016,
     "org.apache.groovy:groovy": 1632671249,
     "org.apache.groovy:groovy-templates": -1386624219,
@@ -109,7 +110,7 @@
     "com.mikesamuel:json-sanitizer": 1715785415,
     "com.unboundid:unboundid-ldapsdk": -911278373,
     "commons-io:commons-io": -666806869,
-    "commons-logging:commons-logging": -2131529292,
+    "commons-logging:commons-logging": -2039356713,
     "io.github.classgraph:classgraph": 1394841189,
     "io.projectreactor:reactor-core": 1200961785,
     "jakarta.el:jakarta.el-api": -78449182,
@@ -128,7 +129,8 @@
     "ognl:ognl": 1948208138,
     "org.apache-extras.beanshell:bsh": 9619489,
     "org.apache.commons:commons-imaging": -1061935142,
-    "org.apache.commons:commons-jexl": -336898056,
+    "org.apache.commons:commons-jexl": -1019297355,
+    "org.apache.commons:commons-jexl3": -1886351107,
     "org.apache.commons:commons-lang3": 510221269,
     "org.apache.commons:commons-math3": -1383243934,
     "org.apache.commons:commons-text": -1906378778,
@@ -137,24 +139,24 @@
     "org.apache.groovy:groovy-xml": -481914657,
     "org.apache.logging.log4j:log4j-api": -1814016300,
     "org.apache.logging.log4j:log4j-core": -938085786,
-    "org.apache.xmlgraphics:batik-anim": -2098269098,
-    "org.apache.xmlgraphics:batik-awt-util": 462854305,
-    "org.apache.xmlgraphics:batik-bridge": -467983036,
+    "org.apache.xmlgraphics:batik-anim": -1103268686,
+    "org.apache.xmlgraphics:batik-awt-util": 197629259,
+    "org.apache.xmlgraphics:batik-bridge": 351994325,
     "org.apache.xmlgraphics:batik-constants": -89901269,
-    "org.apache.xmlgraphics:batik-css": 524877145,
-    "org.apache.xmlgraphics:batik-dom": -1354192638,
+    "org.apache.xmlgraphics:batik-css": -115446525,
+    "org.apache.xmlgraphics:batik-dom": -1720607657,
     "org.apache.xmlgraphics:batik-ext": 1903177318,
-    "org.apache.xmlgraphics:batik-gvt": -1446729210,
+    "org.apache.xmlgraphics:batik-gvt": -685687139,
     "org.apache.xmlgraphics:batik-i18n": 908973681,
-    "org.apache.xmlgraphics:batik-parser": 179594165,
-    "org.apache.xmlgraphics:batik-script": 876278343,
+    "org.apache.xmlgraphics:batik-parser": 1037274828,
+    "org.apache.xmlgraphics:batik-script": 1789964563,
     "org.apache.xmlgraphics:batik-shared-resources": -175153484,
-    "org.apache.xmlgraphics:batik-svg-dom": 1817815083,
-    "org.apache.xmlgraphics:batik-svggen": -1812308407,
-    "org.apache.xmlgraphics:batik-transcoder": -1430439482,
+    "org.apache.xmlgraphics:batik-svg-dom": 1460962637,
+    "org.apache.xmlgraphics:batik-svggen": -1051266336,
+    "org.apache.xmlgraphics:batik-transcoder": 521814044,
     "org.apache.xmlgraphics:batik-util": 57698886,
     "org.apache.xmlgraphics:batik-xml": 1820372382,
-    "org.apache.xmlgraphics:xmlgraphics-commons": -1151421338,
+    "org.apache.xmlgraphics:xmlgraphics-commons": -1833820637,
     "org.apiguardian:apiguardian-api": 1279798469,
     "org.assertj:assertj-core": -313838767,
     "org.freemarker:freemarker": -1834118444,
@@ -370,9 +372,9 @@
     },
     "commons-logging:commons-logging": {
       "shasums": {
-        "jar": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f"
+        "jar": "d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc"
       },
-      "version": "1.1.1"
+      "version": "1.4.0"
     },
     "io.github.classgraph:classgraph": {
       "shasums": {
@@ -487,6 +489,12 @@
         "jar": "03c9a9fae5da78ce52c0bf24467cc37355b7e23196dff4839e2c0ff018a01306"
       },
       "version": "2.1.1"
+    },
+    "org.apache.commons:commons-jexl3": {
+      "shasums": {
+        "jar": "a3d48cfcd4ca18eff86d85f6d1fe246cc3681d2794c6c7e09ce8deabbfc01fb8"
+      },
+      "version": "3.7.1"
     },
     "org.apache.commons:commons-lang3": {
       "shasums": {
@@ -1056,6 +1064,9 @@
       "org.javassist:javassist"
     ],
     "org.apache.commons:commons-jexl": [
+      "commons-logging:commons-logging"
+    ],
+    "org.apache.commons:commons-jexl3": [
       "commons-logging:commons-logging"
     ],
     "org.apache.commons:commons-text": [
@@ -1628,7 +1639,8 @@
     ],
     "commons-logging:commons-logging": [
       "org.apache.commons.logging",
-      "org.apache.commons.logging.impl"
+      "org.apache.commons.logging.impl",
+      "org.apache.commons.logging.jakarta"
     ],
     "io.github.classgraph:classgraph": [
       "io.github.classgraph",
@@ -1863,6 +1875,15 @@
       "org.apache.commons.jexl2.introspection",
       "org.apache.commons.jexl2.parser",
       "org.apache.commons.jexl2.scripting"
+    ],
+    "org.apache.commons:commons-jexl3": [
+      "org.apache.commons.jexl3",
+      "org.apache.commons.jexl3.annotations",
+      "org.apache.commons.jexl3.internal",
+      "org.apache.commons.jexl3.internal.introspection",
+      "org.apache.commons.jexl3.introspection",
+      "org.apache.commons.jexl3.parser",
+      "org.apache.commons.jexl3.scripting"
     ],
     "org.apache.commons:commons-lang3": [
       "org.apache.commons.lang3",
@@ -3533,6 +3554,7 @@
       "org.apache-extras.beanshell:bsh",
       "org.apache.commons:commons-imaging",
       "org.apache.commons:commons-jexl",
+      "org.apache.commons:commons-jexl3",
       "org.apache.commons:commons-lang3",
       "org.apache.commons:commons-math3",
       "org.apache.commons:commons-text",
@@ -3667,6 +3689,11 @@
     "org.apache.commons:commons-jexl": {
       "javax.script.ScriptEngineFactory": [
         "org.apache.commons.jexl2.scripting.JexlScriptEngineFactory"
+      ]
+    },
+    "org.apache.commons:commons-jexl3": {
+      "javax.script.ScriptEngineFactory": [
+        "org.apache.commons.jexl3.scripting.JexlScriptEngineFactory"
       ]
     },
     "org.apache.groovy:groovy": {
