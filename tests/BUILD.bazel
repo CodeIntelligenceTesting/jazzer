@@ -124,6 +124,21 @@ java_fuzz_target_test(
     ],
 )
 
+# Rhino compiles every evaluated script into new classes. Jazzer must not instrument them by default,
+# as each run would otherwise use up more coverage counters until none are left.
+java_fuzz_target_test(
+    name = "RhinoGeneratedClassesFuzzer",
+    srcs = ["src/test/java/com/example/RhinoGeneratedClassesFuzzer.java"],
+    # Rhino's own classes use at most half of these, while the classes it generates for this target
+    # use up the rest in fewer than 200 runs.
+    env = {"JAZZER_MAX_NUM_COUNTERS": "131072"},
+    fuzzer_args = ["-runs=300"],
+    # Rhino 1.8 and later require Java 11.
+    tags = ["no-jdk8"],
+    target_class = "com.example.RhinoGeneratedClassesFuzzer",
+    deps = ["@maven//:org_mozilla_rhino"],
+)
+
 java_binary(
     name = "CoverageWithHooksFuzzerHooks",
     srcs = ["src/test/java/com/example/CoverageWithHooksFuzzerHooks.java"],

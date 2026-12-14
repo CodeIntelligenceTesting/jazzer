@@ -70,6 +70,7 @@
     "org.junit.platform:junit-platform-reporting": 1433126619,
     "org.junit.platform:junit-platform-testkit": 1121001413,
     "org.mockito:mockito-core": -1478341309,
+    "org.mozilla:rhino": 1558607550,
     "org.mvel:mvel2": -14427738,
     "org.openjdk.jmh:jmh-core": -975784527,
     "org.openjdk.jmh:jmh-generator-annprocess": -833845560,
@@ -187,6 +188,7 @@
     "org.junit.platform:junit-platform-reporting": -1669530782,
     "org.junit.platform:junit-platform-testkit": -376494913,
     "org.mockito:mockito-core": 674959039,
+    "org.mozilla:rhino": 1273237237,
     "org.mvel:mvel2": 1496209357,
     "org.objenesis:objenesis": 1798216877,
     "org.openjdk.jmh:jmh-core": 262505124,
@@ -839,6 +841,12 @@
         "jar": "03db23de742cbca42aa3d6127fdace560fac37b036d931870801f84c288bd286"
       },
       "version": "5.21.0"
+    },
+    "org.mozilla:rhino": {
+      "shasums": {
+        "jar": "9c10e8b14d3bc777093d115dd2899b05e831d810efc8bd00aaa55f7812d0fb8f"
+      },
+      "version": "1.9.3"
     },
     "org.mvel:mvel2": {
       "shasums": {
@@ -2897,6 +2905,29 @@
       "org.mockito.stubbing",
       "org.mockito.verification"
     ],
+    "org.mozilla:rhino": [
+      "org.mozilla.classfile",
+      "org.mozilla.javascript",
+      "org.mozilla.javascript.annotations",
+      "org.mozilla.javascript.ast",
+      "org.mozilla.javascript.commonjs.module",
+      "org.mozilla.javascript.commonjs.module.provider",
+      "org.mozilla.javascript.config",
+      "org.mozilla.javascript.debug",
+      "org.mozilla.javascript.dtoa",
+      "org.mozilla.javascript.json",
+      "org.mozilla.javascript.lc",
+      "org.mozilla.javascript.lc.member",
+      "org.mozilla.javascript.lc.type",
+      "org.mozilla.javascript.lc.type.impl",
+      "org.mozilla.javascript.lc.type.impl.factory",
+      "org.mozilla.javascript.optimizer",
+      "org.mozilla.javascript.regexp",
+      "org.mozilla.javascript.serialize",
+      "org.mozilla.javascript.typedarrays",
+      "org.mozilla.javascript.v8dtoa",
+      "org.mozilla.javascript.xml"
+    ],
     "org.mvel:mvel2": [
       "org.mvel2",
       "org.mvel2.asm",
@@ -3561,6 +3592,7 @@
       "org.junit.platform:junit-platform-reporting",
       "org.junit.platform:junit-platform-testkit",
       "org.mockito:mockito-core",
+      "org.mozilla:rhino",
       "org.mvel:mvel2",
       "org.objenesis:objenesis",
       "org.openjdk.jmh:jmh-core",
@@ -3803,6 +3835,11 @@
     "org.junit.platform:junit-platform-reporting": {
       "org.junit.platform.launcher.TestExecutionListener": [
         "org.junit.platform.reporting.open.xml.OpenTestReportGeneratingListener"
+      ]
+    },
+    "org.mozilla:rhino": {
+      "org.mozilla.javascript.RegExpLoader": [
+        "org.mozilla.javascript.regexp.RegExpLoaderImpl"
       ]
     },
     "org.mvel:mvel2": {

@@ -97,6 +97,7 @@ TEST_MAVEN_ARTIFACTS = [
     "org.graalvm.truffle:truffle-api:25.6.5.1",  # Dependency of js-language, declared so that it's testonly
     "org.jacoco:org.jacoco.core:0.8.14",
     "org.mockito:mockito-core:5.21.0",
+    "org.mozilla:rhino:1.9.3",
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
