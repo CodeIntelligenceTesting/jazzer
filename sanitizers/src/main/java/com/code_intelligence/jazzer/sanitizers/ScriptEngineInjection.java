@@ -28,6 +28,8 @@ import java.lang.invoke.MethodHandle;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -66,10 +68,40 @@ import java.util.stream.Stream;
  * when a source is only parsed, e.g. by tools that analyze JavaScript. As Rhino allows calls to
  * Java methods by default, the finding is critical unless a {@code ClassShutter} only allows
  * specific Java classes.
+ *
+ * <p>The JSR-223 engines of Groovy, BeanShell, GraalJS, Rhino and JEXL 3, which {@code
+ * ExpressionLanguageInjection} covers in the same way, are exempt from the generic check of the
+ * scripts passed to {@code eval} and {@code compile}, as it also reports input that doesn't parse
+ * or that is safely embedded in a string literal.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
   private static final String PAYLOAD = "\"jaz\"+\"zer\"";
+
+  // JSR-223 engines that the engine-specific hooks cover. The generic check is skipped for these
+  // engines and their subclasses, which means that the JEXL engine isn't checked at all if
+  // ExpressionLanguageInjection is disabled.
+  private static final Set<String> ENGINES_WITH_SPECIFIC_DETECTION =
+      new HashSet<>(
+          Arrays.asList(
+              "bsh.engine.BshScriptEngine",
+              "com.oracle.truffle.js.scriptengine.GraalJSScriptEngine",
+              "org.apache.commons.jexl3.scripting.JexlScriptEngine",
+              "org.codehaus.groovy.jsr223.GroovyScriptEngineImpl",
+              "org.mozilla.javascript.engine.RhinoScriptEngine"));
+
+  private static final ClassValue<Boolean> HAS_SPECIFIC_DETECTION =
+      new ClassValue<Boolean>() {
+        @Override
+        protected Boolean computeValue(Class<?> engineClass) {
+          for (Class<?> c = engineClass; c != null; c = c.getSuperclass()) {
+            if (ENGINES_WITH_SPECIFIC_DETECTION.contains(c.getName())) {
+              return true;
+            }
+          }
+          return false;
+        }
+      };
 
   private static final String GROOVY_CANARY = "jazzerGroovy";
 
@@ -190,7 +222,9 @@ public final class ScriptEngineInjection {
       targetMethodDescriptor = "(Ljava/lang/String;)Ljavax/script/CompiledScript;")
   public static void checkScriptEngineExecuteString(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
-    checkScriptContent((String) arguments[0], hookId);
+    if (!hasSpecificDetection(thisObject)) {
+      checkScriptContent((String) arguments[0], hookId);
+    }
   }
 
   /**
@@ -220,7 +254,7 @@ public final class ScriptEngineInjection {
       targetMethodDescriptor = "(Ljava/io/Reader;)Ljavax/script/CompiledScript;")
   public static Object checkScriptEngineExecute(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId) throws Throwable {
-    if (arguments[0] != null) {
+    if (arguments[0] != null && !hasSpecificDetection(thisObject)) {
       String content = readAll((Reader) arguments[0]);
       checkScriptContent(content, hookId);
       arguments[0] = new StringReader(content);
@@ -570,6 +604,10 @@ public final class ScriptEngineInjection {
       // E.g. if Rhino is loaded as a named module, its package-private methods aren't accessible.
       return null;
     }
+  }
+
+  private static boolean hasSpecificDetection(Object engine) {
+    return engine != null && HAS_SPECIFIC_DETECTION.get(engine.getClass());
   }
 
   private static void checkScriptContent(String content, int hookId) {

@@ -39,3 +39,14 @@ java_junit5_test(
         "@maven//:org_springframework_cloud_spring_cloud_function_core",
     ],
 )
+
+java_junit5_test(
+    name = "ScriptEngineInjectionTest",
+    srcs = ["ScriptEngineInjectionTest.java"],
+    deps = JUNIT5_DEPS + [
+        "//sanitizers/src/main/java/com/code_intelligence/jazzer/sanitizers:script_engine_injection",
+        "@maven//:com_google_truth_truth",
+        "@maven//:org_apache_commons_commons_jexl3",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+    ],
+)
