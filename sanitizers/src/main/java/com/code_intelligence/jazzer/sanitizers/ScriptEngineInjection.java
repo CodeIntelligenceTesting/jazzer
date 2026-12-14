@@ -26,6 +26,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
@@ -58,6 +59,13 @@ import java.util.stream.Stream;
  * is reported when GraalJS's parser successfully parses a source that references it. As GraalJS
  * doesn't allow calls to Java methods by default, the finding is only critical if the embedder
  * enabled host access.
+ *
+ * <p>JavaScript code run by Mozilla Rhino is detected in the same way regardless of the API it is
+ * evaluated with, e.g. {@code Context}, the JSR-223 engine or {@code eval} in JavaScript itself: A
+ * finding is reported when Rhino compiles a source that references the canary variable, but not
+ * when a source is only parsed, e.g. by tools that analyze JavaScript. As Rhino allows calls to
+ * Java methods by default, the finding is critical unless a {@code ClassShutter} only allows
+ * specific Java classes.
  */
 @SuppressWarnings("unused")
 public final class ScriptEngineInjection {
@@ -107,31 +115,54 @@ public final class ScriptEngineInjection {
   private static final ThreadLocal<Boolean> BEANSHELL_CANARY_LEXED =
       ThreadLocal.withInitial(() -> false);
 
-  private static final String GRAALJS_CANARY = "jazzerJs";
+  private static final String JAVASCRIPT_CANARY = "jazzerJs";
 
   // JavaScript only parses the canary as an identifier if it lands in code or a template literal
-  // substitution, so most entries break out of other contexts. Each entry must fit into an entry of
-  // libFuzzer's table of recent compares (64 bytes).
-  private static final String[] GRAALJS_ATTACKS = {
+  // substitution, so most entries break out of other contexts. Used for both GraalJS and Rhino.
+  // Each entry must fit into an entry of libFuzzer's table of recent compares (64 bytes).
+  private static final String[] JAVASCRIPT_ATTACKS = {
     // Code; survives input filters that only allow identifier characters
-    GRAALJS_CANARY,
+    JAVASCRIPT_CANARY,
     // Single-quoted strings
-    "'+" + GRAALJS_CANARY + "+'",
+    "'+" + JAVASCRIPT_CANARY + "+'",
     // Double-quoted strings
-    "\"+" + GRAALJS_CANARY + "+\"",
+    "\"+" + JAVASCRIPT_CANARY + "+\"",
     // Template literals
-    "${" + GRAALJS_CANARY + "}",
+    "${" + JAVASCRIPT_CANARY + "}",
     // Line comments; automatic semicolon insertion ends the statement
-    "\n" + GRAALJS_CANARY + "\n",
+    "\n" + JAVASCRIPT_CANARY + "\n",
     // Block comments
-    "*/" + GRAALJS_CANARY + ";/*",
+    "*/" + JAVASCRIPT_CANARY + ";/*",
     // Regular expression literals
-    "/+" + GRAALJS_CANARY + "+/",
+    "/+" + JAVASCRIPT_CANARY + "+/",
   };
 
   // Whether GraalJS's parser created an identifier for the canary in the source being parsed.
   private static final ThreadLocal<Boolean> GRAALJS_CANARY_PARSED =
       ThreadLocal.withInitial(() -> false);
+
+  // Whether Rhino's parser created a name for the canary in the source being compiled.
+  private static final ThreadLocal<Boolean> RHINO_CANARY_PARSED =
+      ThreadLocal.withInitial(() -> false);
+
+  // Rhino scripts can only use the Java classes a ClassShutter allows if it hides all of these
+  // classes, as ClassShutters based on allow lists do. Besides classes that allow using reflection,
+  // starting processes, evaluating code in a script engine without the ClassShutter and looking up
+  // JNDI names, this includes classes that ClassShutters based on deny lists typically don't hide,
+  // e.g. ones that allow writing files or running code on new threads, which the ClassShutter of
+  // the current context doesn't apply to.
+  private static final String[] RHINO_DANGEROUS_CLASSES = {
+    "java.io.FileOutputStream",
+    "java.lang.Class",
+    "java.lang.ProcessBuilder",
+    "java.lang.Runtime",
+    "java.lang.Thread",
+    "java.nio.file.Files",
+    "java.util.concurrent.Executors",
+    "javax.naming.InitialContext",
+    "javax.script.ScriptEngineManager",
+    "org.mozilla.javascript.Context",
+  };
 
   /**
    * String variants of eval and compile can be intercepted by before hooks, as the script content
@@ -333,7 +364,7 @@ public final class ScriptEngineInjection {
     // The after hook doesn't run for sources that fail to parse.
     GRAALJS_CANARY_PARSED.set(false);
     // libFuzzer only uses the needle, so there's no need to look at the source.
-    for (String attack : GRAALJS_ATTACKS) {
+    for (String attack : JAVASCRIPT_ATTACKS) {
       Jazzer.guideTowardsContainment("", attack, hookId);
     }
   }
@@ -354,7 +385,7 @@ public final class ScriptEngineInjection {
   public static void recordGraalJsIdentifier(
       MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
     // The name is a String before GraalJS 23.1 and a TruffleString since then.
-    if (arguments.length == 3 && GRAALJS_CANARY.equals(String.valueOf(arguments[2]))) {
+    if (arguments.length == 3 && JAVASCRIPT_CANARY.equals(String.valueOf(arguments[2]))) {
       GRAALJS_CANARY_PARSED.set(true);
     }
   }
@@ -429,6 +460,114 @@ public final class ScriptEngineInjection {
               .getMethod("isMemberInvocable", Object.class, String.class)
               .invoke(interop, runtimeClass, "getRuntime");
     } catch (ReflectiveOperationException | RuntimeException e) {
+      return null;
+    }
+  }
+
+  /**
+   * Guides all source that Rhino parses towards a canary variable reference. Every script,
+   * function, {@code eval} argument and {@code Function} body that Rhino compiles is parsed by a
+   * {@code Parser} that {@code Context} creates, regardless of whether it is evaluated via {@code
+   * Context}, the JSR-223 engine or JavaScript itself.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "org.mozilla.javascript.Parser",
+      targetMethod = "parse",
+      additionalClassesToHook = {"org.mozilla.javascript.Context"})
+  public static void guideRhinoParse(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    // The hook that reports findings doesn't run for sources that fail to parse.
+    RHINO_CANARY_PARSED.set(false);
+    // libFuzzer only uses the needle, so there's no need to look at the source.
+    for (String attack : JAVASCRIPT_ATTACKS) {
+      Jazzer.guideTowardsContainment("", attack, hookId);
+    }
+  }
+
+  /**
+   * Records when Rhino's parser creates a name for the canary. The parser only passes a name to the
+   * constructor for identifiers in code, not for the contents of string literals, template literal
+   * text, regular expressions or comments.
+   */
+  @MethodHook(
+      type = HookType.BEFORE,
+      targetClassName = "org.mozilla.javascript.ast.Name",
+      targetMethod = "<init>",
+      additionalClassesToHook = {"org.mozilla.javascript.Parser"})
+  public static void recordRhinoName(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId) {
+    if (arguments.length > 0 && JAVASCRIPT_CANARY.equals(arguments[arguments.length - 1])) {
+      RHINO_CANARY_PARSED.set(true);
+    }
+  }
+
+  /**
+   * Reports a finding when Rhino compiles a source that references the canary. Rhino transforms the
+   * syntax tree of every source it compiles right after parsing it, which fails for sources with
+   * syntax errors. Tools that only parse JavaScript, e.g. to analyze it, don't transform the tree.
+   */
+  @MethodHook(
+      type = HookType.AFTER,
+      targetClassName = "org.mozilla.javascript.IRFactory",
+      targetMethod = "transformTree",
+      additionalClassesToHook = {"org.mozilla.javascript.Context"})
+  public static void checkRhinoCompile(
+      MethodHandle method, Object thisObject, Object[] arguments, int hookId, Object scriptNode) {
+    if (!RHINO_CANARY_PARSED.get()) {
+      return;
+    }
+    RHINO_CANARY_PARSED.set(false);
+    String message =
+        "Script Engine Injection: Insecure user input was parsed as JavaScript code.\n";
+    if (Boolean.FALSE.equals(canCallJavaFromRhino(thisObject))) {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueHigh(
+              message
+                  + "The Rhino context's ClassShutter doesn't allow calls to arbitrary Java"
+                  + " methods, but the code can use the Java classes it allows and everything the"
+                  + " embedder exposes to it, and exhaust resources."));
+    } else {
+      Jazzer.reportFindingFromHook(
+          new FuzzerSecurityIssueCritical(
+              message
+                  + "Unless a ClassShutter restricts access to Java classes, Rhino lets the code"
+                  + " call arbitrary Java methods, e.g. to execute OS commands."));
+    }
+  }
+
+  /**
+   * Returns whether JavaScript code compiled by the Rhino context of the current thread may be able
+   * to call arbitrary Java methods, or null if that can't be determined. Rhino allows access to all
+   * Java classes unless the embedder sets a {@code ClassShutter}, which isn't publicly accessible.
+   * Only a ClassShutter that hides all of {@link #RHINO_DANGEROUS_CLASSES} is considered to prevent
+   * this.
+   */
+  private static Boolean canCallJavaFromRhino(Object irFactory) {
+    try {
+      ClassLoader loader = irFactory.getClass().getClassLoader();
+      Class<?> contextClass = Class.forName("org.mozilla.javascript.Context", false, loader);
+      Object context = contextClass.getMethod("getCurrentContext").invoke(null);
+      if (context == null) {
+        return null;
+      }
+      Method getClassShutter = contextClass.getDeclaredMethod("getClassShutter");
+      getClassShutter.setAccessible(true);
+      Object classShutter = getClassShutter.invoke(context);
+      if (classShutter == null) {
+        return true;
+      }
+      Method visibleToScripts =
+          Class.forName("org.mozilla.javascript.ClassShutter", false, loader)
+              .getMethod("visibleToScripts", String.class);
+      for (String className : RHINO_DANGEROUS_CLASSES) {
+        if ((Boolean) visibleToScripts.invoke(classShutter, className)) {
+          return true;
+        }
+      }
+      return false;
+    } catch (ReflectiveOperationException | RuntimeException e) {
+      // E.g. if Rhino is loaded as a named module, its package-private methods aren't accessible.
       return null;
     }
   }

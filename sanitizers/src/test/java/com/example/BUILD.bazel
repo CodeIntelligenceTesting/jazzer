@@ -791,3 +791,52 @@ java_fuzz_target_test(
         "@maven//:org_graalvm_polyglot_polyglot",
     ],
 )
+
+[java_fuzz_target_test(
+    name = target,
+    srcs = [target + ".java"],
+    allowed_findings = [finding],
+    fuzzer_args = [
+        # The sanitizer's hints alone lead the fuzzer to the injection. Instrumenting Rhino for
+        # coverage would only make the test slower.
+        "--instrumentation_includes=com.example.**",
+        # Hooks only reach Rhino's internal call sites through additionalClassesToHook, as in JUnit
+        # fuzz tests. This catches hooks that no longer list the classes calling their target.
+        "--custom_hook_includes=com.example.**",
+    ],
+    # Rhino 1.8 and later require Java 11.
+    tags = [
+        "dangerous",
+        "no-jdk8",
+    ],
+    target_class = "com.example." + target,
+    # The reproducer doesn't contain the sanitizer and thus doesn't crash.
+    verify_crash_reproducer = False,
+    deps = [
+        "@maven//:org_mozilla_rhino",
+    ],
+) for target, finding in [
+    # The ClassShutter hides all Java classes outside of the application.
+    ("RhinoClassShutterInjection", "com.code_intelligence.jazzer.api.FuzzerSecurityIssueHigh"),
+    # The ClassShutter only hides specific dangerous classes.
+    ("RhinoDenyListInjection", "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical"),
+    # Rhino allows calls to Java methods by default.
+    ("RhinoInjection", "com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical"),
+]]
+
+# Verifies that the Rhino hooks don't report fuzzer data that is only parsed as part of a string
+# literal. Hooks are applied to all classes to also cover Rhino's internal call sites.
+java_fuzz_target_test(
+    name = "RhinoEscapedString",
+    srcs = ["RhinoEscapedString.java"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "-runs=20000",
+    ],
+    # Rhino 1.8 and later require Java 11.
+    tags = ["no-jdk8"],
+    target_class = "com.example.RhinoEscapedString",
+    deps = [
+        "@maven//:org_mozilla_rhino",
+    ],
+)
