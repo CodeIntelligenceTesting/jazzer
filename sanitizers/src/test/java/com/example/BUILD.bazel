@@ -122,13 +122,28 @@ java_fuzz_target_test(
 ]]
 
 # Verifies that the JEXL 3 hooks don't report fuzzer data that is only parsed as part of a string
-# literal. Hooks are applied to all classes to also cover JEXL's internal call sites.
+# literal or a quoted property name. Hooks are applied to all classes to also cover JEXL's internal
+# call sites.
 java_fuzz_target_test(
     name = "Jexl3EscapedString",
     srcs = ["Jexl3EscapedString.java"],
     fuzzer_args = [
         "--instrumentation_includes=com.example.**",
         "-runs=20000",
+    ],
+    target_class = "com.example.Jexl3EscapedString",
+    deps = ["@maven//:org_apache_commons_commons_jexl3"],
+)
+
+# Runs Jexl3EscapedString on the canary itself, which the fuzzer rarely produces without other
+# characters, as is needed to fill a whole quoted property name.
+java_fuzz_target_test(
+    name = "Jexl3EscapedStringCanary",
+    srcs = ["Jexl3EscapedString.java"],
+    data = ["Jexl3EscapedStringCanaryInput"],
+    fuzzer_args = [
+        "--instrumentation_includes=com.example.**",
+        "$(rlocationpath Jexl3EscapedStringCanaryInput)",
     ],
     target_class = "com.example.Jexl3EscapedString",
     deps = ["@maven//:org_apache_commons_commons_jexl3"],

@@ -23,8 +23,8 @@ import org.apache.commons.jexl3.MapContext;
 
 /**
  * Escapes backslashes, single quotes and line terminators in fuzzer data before concatenating it
- * into a single-quoted string literal of a script evaluated by JEXL, so that JEXL never parses the
- * data as code.
+ * into a single-quoted string literal and a quoted property name of scripts parsed by JEXL, so that
+ * JEXL never parses the data as code.
  */
 public class Jexl3EscapedString {
   private static final JexlEngine jexl = new JexlBuilder().create();
@@ -39,5 +39,6 @@ public class Jexl3EscapedString {
             .replace("\u2028", "\\u2028")
             .replace("\u2029", "\\u2029");
     jexl.createScript("var greeting = 'Hello " + value + "'; greeting").execute(new MapContext());
+    jexl.createScript("user.'" + value + "'");
   }
 }

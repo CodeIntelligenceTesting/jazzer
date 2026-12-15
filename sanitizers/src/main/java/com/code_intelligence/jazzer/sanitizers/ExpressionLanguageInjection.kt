@@ -48,8 +48,8 @@ object ExpressionLanguageInjection {
 
     private const val JEXL_CANARY = "jazzerJexl"
 
-    // JEXL only parses the canary as an identifier if it lands in code, a template expression or
-    // an interpolated (backquoted) string, so most entries break out of other contexts.
+    // JEXL only parses the canary as a variable reference if it lands in code, a template expression
+    // or an interpolated (backquoted) string, so most entries break out of other contexts.
     private val JEXL_ATTACKS =
         listOf(
             // Code; survives input filters that only allow identifier characters
@@ -406,31 +406,25 @@ object ExpressionLanguageInjection {
     }
 
     /**
-     * Records when JEXL 3's parser creates a variable reference or property access for the canary,
-     * which it only does for identifiers in code, template expressions and interpolated strings.
+     * Records when JEXL 3's parser creates a variable reference to the canary, which it only does
+     * for identifiers in code, template expressions and interpolated strings. Other names, e.g. of
+     * properties as in x.name and x.'name' or of declared variables, aren't recorded: Controlling
+     * only a name lets an attacker choose what is accessed, just like x['name'], but not add code.
      */
-    @MethodHooks(
-        MethodHook(
-            type = HookType.BEFORE,
-            targetClassName = "org.apache.commons.jexl3.parser.ASTIdentifier",
-            targetMethod = "setSymbol",
-            additionalClassesToHook = [JEXL_GENERATED_PARSER, JEXL_PARSER],
-        ),
-        MethodHook(
-            type = HookType.BEFORE,
-            targetClassName = "org.apache.commons.jexl3.parser.ASTIdentifierAccess",
-            targetMethod = "setIdentifier",
-            additionalClassesToHook = [JEXL_GENERATED_PARSER, JEXL_PARSER],
-        ),
+    @MethodHook(
+        type = HookType.BEFORE,
+        targetClassName = "org.apache.commons.jexl3.parser.ASTIdentifier",
+        targetMethod = "setSymbol",
+        additionalClassesToHook = [JEXL_GENERATED_PARSER, JEXL_PARSER],
     )
     @JvmStatic
-    fun recordJexlIdentifier(
+    fun recordJexlVariable(
         method: MethodHandle?,
         thisObject: Any?,
         arguments: Array<Any?>,
         hookId: Int,
     ) {
-        // The name is the last argument of all overloads.
+        // The name is the last argument of both overloads.
         if (arguments.lastOrNull() == JEXL_CANARY) {
             JEXL_PARSE.get().canaryParsed = true
         }
