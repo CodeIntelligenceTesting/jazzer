@@ -19,12 +19,17 @@ package com.code_intelligence.jazzer.sanitizers;
 import static com.code_intelligence.jazzer.sanitizers.FilePathTraversal.toAbsolutePath;
 import static com.code_intelligence.jazzer.sanitizers.FilePathTraversal.toRelativePath;
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
+import com.code_intelligence.jazzer.api.FuzzerSecurityIssueCritical;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Optional;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledOnOs;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
@@ -134,5 +139,25 @@ public class FilePathTraversalTest {
     }
     assertThat(toAbsolutePath(target, cwd)).isEqualTo(Optional.of(expectedAbsolute));
     assertThat(expectedAbsolute.isAbsolute()).isTrue();
+  }
+
+  @Test
+  void stringPathHittingTargetViaParentDir_isReported() {
+    Supplier<Path> previousTarget = FilePathTraversal.target.get();
+    FilePathTraversal.target.set(() -> Paths.get("..", "jazzer-traversal"));
+    try {
+      String path = Paths.get("uploads", "..", "..", "jazzer-traversal").toString();
+      assertThrows(
+          FuzzerSecurityIssueCritical.class,
+          () -> FilePathTraversal.fileInputStreamHook(null, null, new Object[] {path}, 0));
+    } finally {
+      FilePathTraversal.target.set(previousTarget);
+    }
+  }
+
+  @Test
+  void stringPathRejectedByTheFileSystem_isIgnored() {
+    assertDoesNotThrow(
+        () -> FilePathTraversal.fileInputStreamHook(null, null, new Object[] {"\u0000"}, 0));
   }
 }
