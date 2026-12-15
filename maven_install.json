@@ -30,9 +30,14 @@
     "net.bytebuddy:byte-buddy-agent": -1065427230,
     "net.jodah:typetools": 1676712931,
     "ognl:ognl": 2052829285,
+    "org.apache-extras.beanshell:bsh": -923652244,
     "org.apache.commons:commons-imaging": -1220018277,
     "org.apache.commons:commons-jexl": 813523241,
+    "org.apache.commons:commons-jexl3": -1923218181,
     "org.apache.commons:commons-text": -1377889016,
+    "org.apache.groovy:groovy": 1632671249,
+    "org.apache.groovy:groovy-templates": -1386624219,
+    "org.apache.groovy:groovy-xml": -1283491321,
     "org.apache.logging.log4j:log4j-api": -1645212456,
     "org.apache.logging.log4j:log4j-core": -521037129,
     "org.apache.xmlgraphics:batik-anim": 1816317577,
@@ -51,6 +56,10 @@
     "org.assertj:assertj-core": 1651685074,
     "org.freemarker:freemarker": -165087457,
     "org.glassfish:javax.el": 125177410,
+    "org.graalvm.js:js-language": 1373649411,
+    "org.graalvm.polyglot:polyglot": 1317225414,
+    "org.graalvm.regex:regex": -1558056792,
+    "org.graalvm.truffle:truffle-api": -1316181783,
     "org.hibernate:hibernate-validator": -1353801614,
     "org.jacoco:org.jacoco.core": -372056147,
     "org.junit.jupiter:junit-jupiter-api": -1488163120,
@@ -62,6 +71,7 @@
     "org.junit.platform:junit-platform-reporting": 1433126619,
     "org.junit.platform:junit-platform-testkit": 1121001413,
     "org.mockito:mockito-core": -1478341309,
+    "org.mozilla:rhino": 1558607550,
     "org.mvel:mvel2": -14427738,
     "org.openjdk.jmh:jmh-core": -975784527,
     "org.openjdk.jmh:jmh-generator-annprocess": -833845560,
@@ -100,7 +110,7 @@
     "com.mikesamuel:json-sanitizer": 1715785415,
     "com.unboundid:unboundid-ldapsdk": -911278373,
     "commons-io:commons-io": -666806869,
-    "commons-logging:commons-logging": -2131529292,
+    "commons-logging:commons-logging": -2039356713,
     "io.github.classgraph:classgraph": 1394841189,
     "io.projectreactor:reactor-core": 1200961785,
     "jakarta.el:jakarta.el-api": -78449182,
@@ -117,35 +127,50 @@
     "net.jodah:typetools": -1869254284,
     "net.sf.jopt-simple:jopt-simple": -1677351973,
     "ognl:ognl": 1948208138,
+    "org.apache-extras.beanshell:bsh": 9619489,
     "org.apache.commons:commons-imaging": -1061935142,
-    "org.apache.commons:commons-jexl": -336898056,
+    "org.apache.commons:commons-jexl": -1019297355,
+    "org.apache.commons:commons-jexl3": -1886351107,
     "org.apache.commons:commons-lang3": 510221269,
     "org.apache.commons:commons-math3": -1383243934,
     "org.apache.commons:commons-text": -1906378778,
+    "org.apache.groovy:groovy": 963892903,
+    "org.apache.groovy:groovy-templates": -938517930,
+    "org.apache.groovy:groovy-xml": -481914657,
     "org.apache.logging.log4j:log4j-api": -1814016300,
     "org.apache.logging.log4j:log4j-core": -938085786,
-    "org.apache.xmlgraphics:batik-anim": -2098269098,
-    "org.apache.xmlgraphics:batik-awt-util": 462854305,
-    "org.apache.xmlgraphics:batik-bridge": -467983036,
+    "org.apache.xmlgraphics:batik-anim": -1103268686,
+    "org.apache.xmlgraphics:batik-awt-util": 197629259,
+    "org.apache.xmlgraphics:batik-bridge": 351994325,
     "org.apache.xmlgraphics:batik-constants": -89901269,
-    "org.apache.xmlgraphics:batik-css": 524877145,
-    "org.apache.xmlgraphics:batik-dom": -1354192638,
+    "org.apache.xmlgraphics:batik-css": -115446525,
+    "org.apache.xmlgraphics:batik-dom": -1720607657,
     "org.apache.xmlgraphics:batik-ext": 1903177318,
-    "org.apache.xmlgraphics:batik-gvt": -1446729210,
+    "org.apache.xmlgraphics:batik-gvt": -685687139,
     "org.apache.xmlgraphics:batik-i18n": 908973681,
-    "org.apache.xmlgraphics:batik-parser": 179594165,
-    "org.apache.xmlgraphics:batik-script": 876278343,
+    "org.apache.xmlgraphics:batik-parser": 1037274828,
+    "org.apache.xmlgraphics:batik-script": 1789964563,
     "org.apache.xmlgraphics:batik-shared-resources": -175153484,
-    "org.apache.xmlgraphics:batik-svg-dom": 1817815083,
-    "org.apache.xmlgraphics:batik-svggen": -1812308407,
-    "org.apache.xmlgraphics:batik-transcoder": -1430439482,
+    "org.apache.xmlgraphics:batik-svg-dom": 1460962637,
+    "org.apache.xmlgraphics:batik-svggen": -1051266336,
+    "org.apache.xmlgraphics:batik-transcoder": 521814044,
     "org.apache.xmlgraphics:batik-util": 57698886,
     "org.apache.xmlgraphics:batik-xml": 1820372382,
-    "org.apache.xmlgraphics:xmlgraphics-commons": -1151421338,
+    "org.apache.xmlgraphics:xmlgraphics-commons": -1833820637,
     "org.apiguardian:apiguardian-api": 1279798469,
     "org.assertj:assertj-core": -313838767,
     "org.freemarker:freemarker": -1834118444,
     "org.glassfish:javax.el": 631698101,
+    "org.graalvm.js:js-language": -1106340338,
+    "org.graalvm.polyglot:polyglot": 1891256800,
+    "org.graalvm.regex:regex": -1832420839,
+    "org.graalvm.sdk:collections": -797251357,
+    "org.graalvm.sdk:jniutils": -573301544,
+    "org.graalvm.sdk:nativeimage": 662564149,
+    "org.graalvm.sdk:word": -790150939,
+    "org.graalvm.shadowed:icu4j": -473676558,
+    "org.graalvm.shadowed:xz": -2093382538,
+    "org.graalvm.truffle:truffle-api": 343936511,
     "org.hamcrest:hamcrest-core": 649657847,
     "org.hibernate:hibernate-validator": 1029552718,
     "org.jacoco:org.jacoco.core": -1495664227,
@@ -165,6 +190,7 @@
     "org.junit.platform:junit-platform-reporting": -1669530782,
     "org.junit.platform:junit-platform-testkit": -376494913,
     "org.mockito:mockito-core": 674959039,
+    "org.mozilla:rhino": 1273237237,
     "org.mvel:mvel2": 1496209357,
     "org.objenesis:objenesis": 1798216877,
     "org.openjdk.jmh:jmh-core": 262505124,
@@ -346,9 +372,9 @@
     },
     "commons-logging:commons-logging": {
       "shasums": {
-        "jar": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f"
+        "jar": "d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc"
       },
-      "version": "1.1.1"
+      "version": "1.4.0"
     },
     "io.github.classgraph:classgraph": {
       "shasums": {
@@ -446,6 +472,12 @@
       },
       "version": "3.4.10"
     },
+    "org.apache-extras.beanshell:bsh": {
+      "shasums": {
+        "jar": "a17955976070c0573235ee662f2794a78082758b61accffce8d3f8aedcd91047"
+      },
+      "version": "2.0b6"
+    },
     "org.apache.commons:commons-imaging": {
       "shasums": {
         "jar": "64d649007364d70dcab24a1f895646e6976f5e2b339ba73a4af20642d041666a"
@@ -457,6 +489,12 @@
         "jar": "03c9a9fae5da78ce52c0bf24467cc37355b7e23196dff4839e2c0ff018a01306"
       },
       "version": "2.1.1"
+    },
+    "org.apache.commons:commons-jexl3": {
+      "shasums": {
+        "jar": "a3d48cfcd4ca18eff86d85f6d1fe246cc3681d2794c6c7e09ce8deabbfc01fb8"
+      },
+      "version": "3.7.1"
     },
     "org.apache.commons:commons-lang3": {
       "shasums": {
@@ -475,6 +513,24 @@
         "jar": "0812f284ac5dd0d617461d9a2ab6ac6811137f25122dfffd4788a4871e732d00"
       },
       "version": "1.9"
+    },
+    "org.apache.groovy:groovy": {
+      "shasums": {
+        "jar": "5240a9151289115e4d447d6b6d4cb9ac8a9fc6374e079714dfeeffda42323be8"
+      },
+      "version": "4.0.33"
+    },
+    "org.apache.groovy:groovy-templates": {
+      "shasums": {
+        "jar": "fe34f48e52686effcf30feba158e1bfabde484303a051fad259f6616bba8ff31"
+      },
+      "version": "4.0.33"
+    },
+    "org.apache.groovy:groovy-xml": {
+      "shasums": {
+        "jar": "d444d22878867ec68fb69b25a65709776cb7b96f843572446e73f8fd9d9ebfac"
+      },
+      "version": "4.0.33"
     },
     "org.apache.logging.log4j:log4j-api": {
       "shasums": {
@@ -620,6 +676,66 @@
       },
       "version": "3.0.1-b06"
     },
+    "org.graalvm.js:js-language": {
+      "shasums": {
+        "jar": "ec5329b958b0fd2802bb9be854c3f8066be7ba8edff61312beceda69e1030f91"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.polyglot:polyglot": {
+      "shasums": {
+        "jar": "c7cf6d7ba949b2eb203aa7b6100bee560c02318da019368d0c9ffb49f7c52608"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.regex:regex": {
+      "shasums": {
+        "jar": "b973017559d182c56bb50ab751df689691d3d9378d641d7d2a42aa269e9f2de7"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.sdk:collections": {
+      "shasums": {
+        "jar": "454efeda311a2bc21e925e081fc8defade37590283f33c9deac28ac63c89aada"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.sdk:jniutils": {
+      "shasums": {
+        "jar": "357d953343514e3a327a866403e80fb543a95b5573bc4b20e0bba38a2bd20e3c"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.sdk:nativeimage": {
+      "shasums": {
+        "jar": "b8a605d481583ecdc6c5d03f3fb2ffd21f374a68bc2d5908fa60dd61f280069b"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.sdk:word": {
+      "shasums": {
+        "jar": "d6b960c860ce640c360721bebb619545ffa799298858dae7716dee7fd71a69b8"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.shadowed:icu4j": {
+      "shasums": {
+        "jar": "858590eb2fb5fb28cab5b70298c1be684445075a3fcb9106d40529c4f194b9a2"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.shadowed:xz": {
+      "shasums": {
+        "jar": "773b516d15f92cc37bea907db253554e21bf02620a7c9bc1c4147f44990af07e"
+      },
+      "version": "25.6.5.1"
+    },
+    "org.graalvm.truffle:truffle-api": {
+      "shasums": {
+        "jar": "2f4a0b4f619ba365a224c1188b9eed6337d53a50e6ed2a8d011b8a54a2f94478"
+      },
+      "version": "25.6.5.1"
+    },
     "org.hamcrest:hamcrest-core": {
       "shasums": {
         "jar": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9"
@@ -733,6 +849,12 @@
         "jar": "03db23de742cbca42aa3d6127fdace560fac37b036d931870801f84c288bd286"
       },
       "version": "5.21.0"
+    },
+    "org.mozilla:rhino": {
+      "shasums": {
+        "jar": "9c10e8b14d3bc777093d115dd2899b05e831d810efc8bd00aaa55f7812d0fb8f"
+      },
+      "version": "1.9.3"
     },
     "org.mvel:mvel2": {
       "shasums": {
@@ -944,8 +1066,18 @@
     "org.apache.commons:commons-jexl": [
       "commons-logging:commons-logging"
     ],
+    "org.apache.commons:commons-jexl3": [
+      "commons-logging:commons-logging"
+    ],
     "org.apache.commons:commons-text": [
       "org.apache.commons:commons-lang3"
+    ],
+    "org.apache.groovy:groovy-templates": [
+      "org.apache.groovy:groovy",
+      "org.apache.groovy:groovy-xml"
+    ],
+    "org.apache.groovy:groovy-xml": [
+      "org.apache.groovy:groovy"
     ],
     "org.apache.logging.log4j:log4j-core": [
       "org.apache.logging.log4j:log4j-api"
@@ -1065,6 +1197,36 @@
     ],
     "org.assertj:assertj-core": [
       "net.bytebuddy:byte-buddy"
+    ],
+    "org.graalvm.js:js-language": [
+      "org.graalvm.polyglot:polyglot",
+      "org.graalvm.regex:regex",
+      "org.graalvm.shadowed:icu4j",
+      "org.graalvm.truffle:truffle-api"
+    ],
+    "org.graalvm.polyglot:polyglot": [
+      "org.graalvm.sdk:collections",
+      "org.graalvm.sdk:nativeimage"
+    ],
+    "org.graalvm.regex:regex": [
+      "org.graalvm.shadowed:icu4j",
+      "org.graalvm.truffle:truffle-api"
+    ],
+    "org.graalvm.sdk:jniutils": [
+      "org.graalvm.sdk:collections",
+      "org.graalvm.sdk:nativeimage"
+    ],
+    "org.graalvm.sdk:nativeimage": [
+      "org.graalvm.sdk:word"
+    ],
+    "org.graalvm.shadowed:icu4j": [
+      "org.graalvm.sdk:nativeimage",
+      "org.graalvm.shadowed:xz"
+    ],
+    "org.graalvm.truffle:truffle-api": [
+      "org.graalvm.polyglot:polyglot",
+      "org.graalvm.sdk:collections",
+      "org.graalvm.sdk:jniutils"
     ],
     "org.hibernate:hibernate-validator": [
       "com.fasterxml:classmate",
@@ -1477,7 +1639,8 @@
     ],
     "commons-logging:commons-logging": [
       "org.apache.commons.logging",
-      "org.apache.commons.logging.impl"
+      "org.apache.commons.logging.impl",
+      "org.apache.commons.logging.jakarta"
     ],
     "io.github.classgraph:classgraph": [
       "io.github.classgraph",
@@ -1651,6 +1814,17 @@
       "ognl.internal.entry",
       "ognl.security"
     ],
+    "org.apache-extras.beanshell:bsh": [
+      "bsh",
+      "bsh.classpath",
+      "bsh.collection",
+      "bsh.commands",
+      "bsh.engine",
+      "bsh.org.objectweb.asm",
+      "bsh.reflect",
+      "bsh.servlet",
+      "bsh.util"
+    ],
     "org.apache.commons:commons-imaging": [
       "org.apache.commons.imaging",
       "org.apache.commons.imaging.color",
@@ -1701,6 +1875,15 @@
       "org.apache.commons.jexl2.introspection",
       "org.apache.commons.jexl2.parser",
       "org.apache.commons.jexl2.scripting"
+    ],
+    "org.apache.commons:commons-jexl3": [
+      "org.apache.commons.jexl3",
+      "org.apache.commons.jexl3.annotations",
+      "org.apache.commons.jexl3.internal",
+      "org.apache.commons.jexl3.internal.introspection",
+      "org.apache.commons.jexl3.introspection",
+      "org.apache.commons.jexl3.parser",
+      "org.apache.commons.jexl3.scripting"
     ],
     "org.apache.commons:commons-lang3": [
       "org.apache.commons.lang3",
@@ -1806,6 +1989,141 @@
       "org.apache.commons.text.matcher",
       "org.apache.commons.text.similarity",
       "org.apache.commons.text.translate"
+    ],
+    "org.apache.groovy:groovy": [
+      "groovy.beans",
+      "groovy.cli",
+      "groovy.cli.internal",
+      "groovy.grape",
+      "groovy.inspect",
+      "groovy.io",
+      "groovy.lang",
+      "groovy.lang.groovydoc",
+      "groovy.namespace",
+      "groovy.security",
+      "groovy.time",
+      "groovy.transform",
+      "groovy.transform.builder",
+      "groovy.transform.options",
+      "groovy.transform.stc",
+      "groovy.ui",
+      "groovy.util",
+      "groovy.util.logging",
+      "groovyjarjarantlr4.runtime",
+      "groovyjarjarantlr4.runtime.debug",
+      "groovyjarjarantlr4.runtime.misc",
+      "groovyjarjarantlr4.runtime.tree",
+      "groovyjarjarantlr4.v4",
+      "groovyjarjarantlr4.v4.analysis",
+      "groovyjarjarantlr4.v4.automata",
+      "groovyjarjarantlr4.v4.codegen",
+      "groovyjarjarantlr4.v4.codegen.model",
+      "groovyjarjarantlr4.v4.codegen.model.chunk",
+      "groovyjarjarantlr4.v4.codegen.model.decl",
+      "groovyjarjarantlr4.v4.codegen.target",
+      "groovyjarjarantlr4.v4.gui",
+      "groovyjarjarantlr4.v4.misc",
+      "groovyjarjarantlr4.v4.parse",
+      "groovyjarjarantlr4.v4.runtime",
+      "groovyjarjarantlr4.v4.runtime.atn",
+      "groovyjarjarantlr4.v4.runtime.dfa",
+      "groovyjarjarantlr4.v4.runtime.misc",
+      "groovyjarjarantlr4.v4.runtime.tree",
+      "groovyjarjarantlr4.v4.runtime.tree.pattern",
+      "groovyjarjarantlr4.v4.runtime.tree.xpath",
+      "groovyjarjarantlr4.v4.semantics",
+      "groovyjarjarantlr4.v4.tool",
+      "groovyjarjarantlr4.v4.tool.ast",
+      "groovyjarjarantlr4.v4.unicode",
+      "groovyjarjarasm.asm",
+      "groovyjarjarasm.asm.commons",
+      "groovyjarjarasm.asm.signature",
+      "groovyjarjarasm.asm.tree",
+      "groovyjarjarasm.asm.util",
+      "groovyjarjarpicocli",
+      "org.apache.groovy.antlr",
+      "org.apache.groovy.ast.tools",
+      "org.apache.groovy.internal.metaclass",
+      "org.apache.groovy.internal.util",
+      "org.apache.groovy.io",
+      "org.apache.groovy.lang",
+      "org.apache.groovy.lang.annotation",
+      "org.apache.groovy.metaclass",
+      "org.apache.groovy.parser.antlr4",
+      "org.apache.groovy.parser.antlr4.internal",
+      "org.apache.groovy.parser.antlr4.internal.atnmanager",
+      "org.apache.groovy.parser.antlr4.util",
+      "org.apache.groovy.plugin",
+      "org.apache.groovy.runtime",
+      "org.apache.groovy.util",
+      "org.apache.groovy.util.concurrent",
+      "org.apache.groovy.util.concurrent.concurrentlinkedhashmap",
+      "org.codehaus.groovy",
+      "org.codehaus.groovy.antlr",
+      "org.codehaus.groovy.ast",
+      "org.codehaus.groovy.ast.builder",
+      "org.codehaus.groovy.ast.decompiled",
+      "org.codehaus.groovy.ast.expr",
+      "org.codehaus.groovy.ast.stmt",
+      "org.codehaus.groovy.ast.tools",
+      "org.codehaus.groovy.classgen",
+      "org.codehaus.groovy.classgen.asm",
+      "org.codehaus.groovy.classgen.asm.indy",
+      "org.codehaus.groovy.classgen.asm.indy.sc",
+      "org.codehaus.groovy.classgen.asm.sc",
+      "org.codehaus.groovy.classgen.asm.util",
+      "org.codehaus.groovy.control",
+      "org.codehaus.groovy.control.customizers",
+      "org.codehaus.groovy.control.customizers.builder",
+      "org.codehaus.groovy.control.io",
+      "org.codehaus.groovy.control.messages",
+      "org.codehaus.groovy.reflection",
+      "org.codehaus.groovy.reflection.android",
+      "org.codehaus.groovy.reflection.stdclasses",
+      "org.codehaus.groovy.reflection.v7",
+      "org.codehaus.groovy.runtime",
+      "org.codehaus.groovy.runtime.callsite",
+      "org.codehaus.groovy.runtime.dgmimpl",
+      "org.codehaus.groovy.runtime.dgmimpl.arrays",
+      "org.codehaus.groovy.runtime.m12n",
+      "org.codehaus.groovy.runtime.memoize",
+      "org.codehaus.groovy.runtime.metaclass",
+      "org.codehaus.groovy.runtime.powerassert",
+      "org.codehaus.groovy.runtime.typehandling",
+      "org.codehaus.groovy.runtime.wrappers",
+      "org.codehaus.groovy.syntax",
+      "org.codehaus.groovy.tools",
+      "org.codehaus.groovy.tools.ast",
+      "org.codehaus.groovy.tools.gse",
+      "org.codehaus.groovy.tools.javac",
+      "org.codehaus.groovy.tools.shell",
+      "org.codehaus.groovy.tools.shell.util",
+      "org.codehaus.groovy.transform",
+      "org.codehaus.groovy.transform.sc",
+      "org.codehaus.groovy.transform.sc.transformers",
+      "org.codehaus.groovy.transform.stc",
+      "org.codehaus.groovy.transform.tailrec",
+      "org.codehaus.groovy.transform.trait",
+      "org.codehaus.groovy.util",
+      "org.codehaus.groovy.vmplugin",
+      "org.codehaus.groovy.vmplugin.v10",
+      "org.codehaus.groovy.vmplugin.v16",
+      "org.codehaus.groovy.vmplugin.v7",
+      "org.codehaus.groovy.vmplugin.v8",
+      "org.codehaus.groovy.vmplugin.v9"
+    ],
+    "org.apache.groovy:groovy-templates": [
+      "groovy.text",
+      "groovy.text.markup"
+    ],
+    "org.apache.groovy:groovy-xml": [
+      "groovy.xml",
+      "groovy.xml.dom",
+      "groovy.xml.markupsupport",
+      "groovy.xml.slurpersupport",
+      "groovy.xml.streamingmarkupsupport",
+      "org.apache.groovy.xml.extensions",
+      "org.apache.groovy.xml.tools"
     ],
     "org.apache.logging.log4j:log4j-api": [
       "org.apache.logging.log4j",
@@ -2062,6 +2380,203 @@
       "com.sun.el.stream",
       "com.sun.el.util",
       "javax.el"
+    ],
+    "org.graalvm.js:js-language": [
+      "com.oracle.js.parser",
+      "com.oracle.js.parser.ir",
+      "com.oracle.js.parser.ir.visitor",
+      "com.oracle.truffle.js.annotations",
+      "com.oracle.truffle.js.api",
+      "com.oracle.truffle.js.builtins",
+      "com.oracle.truffle.js.builtins.asynccontext",
+      "com.oracle.truffle.js.builtins.commonjs",
+      "com.oracle.truffle.js.builtins.foreign",
+      "com.oracle.truffle.js.builtins.helper",
+      "com.oracle.truffle.js.builtins.intl",
+      "com.oracle.truffle.js.builtins.json",
+      "com.oracle.truffle.js.builtins.math",
+      "com.oracle.truffle.js.builtins.sort",
+      "com.oracle.truffle.js.builtins.temporal",
+      "com.oracle.truffle.js.builtins.testing",
+      "com.oracle.truffle.js.builtins.wasm",
+      "com.oracle.truffle.js.builtins.web",
+      "com.oracle.truffle.js.codec",
+      "com.oracle.truffle.js.decorators",
+      "com.oracle.truffle.js.lang",
+      "com.oracle.truffle.js.nodes",
+      "com.oracle.truffle.js.nodes.access",
+      "com.oracle.truffle.js.nodes.arguments",
+      "com.oracle.truffle.js.nodes.array",
+      "com.oracle.truffle.js.nodes.binary",
+      "com.oracle.truffle.js.nodes.cast",
+      "com.oracle.truffle.js.nodes.control",
+      "com.oracle.truffle.js.nodes.function",
+      "com.oracle.truffle.js.nodes.instrumentation",
+      "com.oracle.truffle.js.nodes.interop",
+      "com.oracle.truffle.js.nodes.intl",
+      "com.oracle.truffle.js.nodes.module",
+      "com.oracle.truffle.js.nodes.promise",
+      "com.oracle.truffle.js.nodes.temporal",
+      "com.oracle.truffle.js.nodes.unary",
+      "com.oracle.truffle.js.nodes.wasm",
+      "com.oracle.truffle.js.parser",
+      "com.oracle.truffle.js.parser.date",
+      "com.oracle.truffle.js.parser.env",
+      "com.oracle.truffle.js.parser.internal.ir.debug",
+      "com.oracle.truffle.js.runtime",
+      "com.oracle.truffle.js.runtime.array",
+      "com.oracle.truffle.js.runtime.array.dyn",
+      "com.oracle.truffle.js.runtime.builtins",
+      "com.oracle.truffle.js.runtime.builtins.asynccontext",
+      "com.oracle.truffle.js.runtime.builtins.intl",
+      "com.oracle.truffle.js.runtime.builtins.temporal",
+      "com.oracle.truffle.js.runtime.builtins.wasm",
+      "com.oracle.truffle.js.runtime.doubleconv",
+      "com.oracle.truffle.js.runtime.external",
+      "com.oracle.truffle.js.runtime.interop",
+      "com.oracle.truffle.js.runtime.java",
+      "com.oracle.truffle.js.runtime.objects",
+      "com.oracle.truffle.js.runtime.util"
+    ],
+    "org.graalvm.polyglot:polyglot": [
+      "org.graalvm.home",
+      "org.graalvm.home.impl",
+      "org.graalvm.options",
+      "org.graalvm.polyglot",
+      "org.graalvm.polyglot.impl",
+      "org.graalvm.polyglot.io",
+      "org.graalvm.polyglot.management",
+      "org.graalvm.polyglot.proxy"
+    ],
+    "org.graalvm.regex:regex": [
+      "com.oracle.truffle.regex",
+      "com.oracle.truffle.regex.analysis",
+      "com.oracle.truffle.regex.chardata",
+      "com.oracle.truffle.regex.charset",
+      "com.oracle.truffle.regex.dead",
+      "com.oracle.truffle.regex.errors",
+      "com.oracle.truffle.regex.flavor",
+      "com.oracle.truffle.regex.flavor.java",
+      "com.oracle.truffle.regex.flavor.js",
+      "com.oracle.truffle.regex.flavor.oracledb",
+      "com.oracle.truffle.regex.flavor.python",
+      "com.oracle.truffle.regex.flavor.ruby",
+      "com.oracle.truffle.regex.literal",
+      "com.oracle.truffle.regex.result",
+      "com.oracle.truffle.regex.runtime.nodes",
+      "com.oracle.truffle.regex.tregex",
+      "com.oracle.truffle.regex.tregex.automaton",
+      "com.oracle.truffle.regex.tregex.buffer",
+      "com.oracle.truffle.regex.tregex.dfa",
+      "com.oracle.truffle.regex.tregex.nfa",
+      "com.oracle.truffle.regex.tregex.nodes",
+      "com.oracle.truffle.regex.tregex.nodes.dfa",
+      "com.oracle.truffle.regex.tregex.nodes.input",
+      "com.oracle.truffle.regex.tregex.nodes.nfa",
+      "com.oracle.truffle.regex.tregex.parser",
+      "com.oracle.truffle.regex.tregex.parser.ast",
+      "com.oracle.truffle.regex.tregex.parser.ast.visitors",
+      "com.oracle.truffle.regex.tregex.string",
+      "com.oracle.truffle.regex.tregex.util",
+      "com.oracle.truffle.regex.tregex.util.json",
+      "com.oracle.truffle.regex.util"
+    ],
+    "org.graalvm.sdk:collections": [
+      "org.graalvm.collections"
+    ],
+    "org.graalvm.sdk:jniutils": [
+      "org.graalvm.jniutils"
+    ],
+    "org.graalvm.sdk:nativeimage": [
+      "com.oracle.svm.core.annotate",
+      "org.graalvm.nativeimage",
+      "org.graalvm.nativeimage.c",
+      "org.graalvm.nativeimage.c.constant",
+      "org.graalvm.nativeimage.c.function",
+      "org.graalvm.nativeimage.c.struct",
+      "org.graalvm.nativeimage.c.type",
+      "org.graalvm.nativeimage.dynamicaccess",
+      "org.graalvm.nativeimage.hosted",
+      "org.graalvm.nativeimage.impl",
+      "org.graalvm.nativeimage.impl.clinit"
+    ],
+    "org.graalvm.sdk:word": [
+      "org.graalvm.word",
+      "org.graalvm.word.impl"
+    ],
+    "org.graalvm.shadowed:icu4j": [
+      "org.graalvm.shadowed.com.ibm.icu",
+      "org.graalvm.shadowed.com.ibm.icu.charset",
+      "org.graalvm.shadowed.com.ibm.icu.impl",
+      "org.graalvm.shadowed.com.ibm.icu.impl.breakiter",
+      "org.graalvm.shadowed.com.ibm.icu.impl.coll",
+      "org.graalvm.shadowed.com.ibm.icu.impl.data",
+      "org.graalvm.shadowed.com.ibm.icu.impl.duration",
+      "org.graalvm.shadowed.com.ibm.icu.impl.duration.impl",
+      "org.graalvm.shadowed.com.ibm.icu.impl.locale",
+      "org.graalvm.shadowed.com.ibm.icu.impl.number",
+      "org.graalvm.shadowed.com.ibm.icu.impl.number.parse",
+      "org.graalvm.shadowed.com.ibm.icu.impl.number.range",
+      "org.graalvm.shadowed.com.ibm.icu.impl.personname",
+      "org.graalvm.shadowed.com.ibm.icu.impl.text",
+      "org.graalvm.shadowed.com.ibm.icu.impl.units",
+      "org.graalvm.shadowed.com.ibm.icu.lang",
+      "org.graalvm.shadowed.com.ibm.icu.math",
+      "org.graalvm.shadowed.com.ibm.icu.message2",
+      "org.graalvm.shadowed.com.ibm.icu.number",
+      "org.graalvm.shadowed.com.ibm.icu.segmenter",
+      "org.graalvm.shadowed.com.ibm.icu.text",
+      "org.graalvm.shadowed.com.ibm.icu.util"
+    ],
+    "org.graalvm.shadowed:xz": [
+      "org.graalvm.shadowed.org.tukaani.xz",
+      "org.graalvm.shadowed.org.tukaani.xz.check",
+      "org.graalvm.shadowed.org.tukaani.xz.common",
+      "org.graalvm.shadowed.org.tukaani.xz.delta",
+      "org.graalvm.shadowed.org.tukaani.xz.index",
+      "org.graalvm.shadowed.org.tukaani.xz.lz",
+      "org.graalvm.shadowed.org.tukaani.xz.lzma",
+      "org.graalvm.shadowed.org.tukaani.xz.rangecoder",
+      "org.graalvm.shadowed.org.tukaani.xz.simple"
+    ],
+    "org.graalvm.truffle:truffle-api": [
+      "com.oracle.truffle.api",
+      "com.oracle.truffle.api.bytecode",
+      "com.oracle.truffle.api.bytecode.debug",
+      "com.oracle.truffle.api.bytecode.serialization",
+      "com.oracle.truffle.api.debug",
+      "com.oracle.truffle.api.debug.impl",
+      "com.oracle.truffle.api.dsl",
+      "com.oracle.truffle.api.exception",
+      "com.oracle.truffle.api.frame",
+      "com.oracle.truffle.api.impl",
+      "com.oracle.truffle.api.impl.asm",
+      "com.oracle.truffle.api.impl.asm.commons",
+      "com.oracle.truffle.api.impl.asm.signature",
+      "com.oracle.truffle.api.impl.asm.tree",
+      "com.oracle.truffle.api.instrumentation",
+      "com.oracle.truffle.api.instrumentation.provider",
+      "com.oracle.truffle.api.interop",
+      "com.oracle.truffle.api.io",
+      "com.oracle.truffle.api.library",
+      "com.oracle.truffle.api.library.provider",
+      "com.oracle.truffle.api.memory",
+      "com.oracle.truffle.api.nodes",
+      "com.oracle.truffle.api.object",
+      "com.oracle.truffle.api.profiles",
+      "com.oracle.truffle.api.provider",
+      "com.oracle.truffle.api.source",
+      "com.oracle.truffle.api.staticobject",
+      "com.oracle.truffle.api.strings",
+      "com.oracle.truffle.api.strings.provider",
+      "com.oracle.truffle.api.utilities",
+      "com.oracle.truffle.host",
+      "com.oracle.truffle.host.adapters",
+      "com.oracle.truffle.object",
+      "com.oracle.truffle.object.enterprise",
+      "com.oracle.truffle.polyglot",
+      "com.oracle.truffle.polyglot.isolate",
+      "com.oracle.truffle.sandbox"
     ],
     "org.hamcrest:hamcrest-core": [
       "org.hamcrest",
@@ -2410,6 +2925,29 @@
       "org.mockito.session",
       "org.mockito.stubbing",
       "org.mockito.verification"
+    ],
+    "org.mozilla:rhino": [
+      "org.mozilla.classfile",
+      "org.mozilla.javascript",
+      "org.mozilla.javascript.annotations",
+      "org.mozilla.javascript.ast",
+      "org.mozilla.javascript.commonjs.module",
+      "org.mozilla.javascript.commonjs.module.provider",
+      "org.mozilla.javascript.config",
+      "org.mozilla.javascript.debug",
+      "org.mozilla.javascript.dtoa",
+      "org.mozilla.javascript.json",
+      "org.mozilla.javascript.lc",
+      "org.mozilla.javascript.lc.member",
+      "org.mozilla.javascript.lc.type",
+      "org.mozilla.javascript.lc.type.impl",
+      "org.mozilla.javascript.lc.type.impl.factory",
+      "org.mozilla.javascript.optimizer",
+      "org.mozilla.javascript.regexp",
+      "org.mozilla.javascript.serialize",
+      "org.mozilla.javascript.typedarrays",
+      "org.mozilla.javascript.v8dtoa",
+      "org.mozilla.javascript.xml"
     ],
     "org.mvel:mvel2": [
       "org.mvel2",
@@ -3013,11 +3551,16 @@
       "net.jodah:typetools",
       "net.sf.jopt-simple:jopt-simple",
       "ognl:ognl",
+      "org.apache-extras.beanshell:bsh",
       "org.apache.commons:commons-imaging",
       "org.apache.commons:commons-jexl",
+      "org.apache.commons:commons-jexl3",
       "org.apache.commons:commons-lang3",
       "org.apache.commons:commons-math3",
       "org.apache.commons:commons-text",
+      "org.apache.groovy:groovy",
+      "org.apache.groovy:groovy-templates",
+      "org.apache.groovy:groovy-xml",
       "org.apache.logging.log4j:log4j-api",
       "org.apache.logging.log4j:log4j-core",
       "org.apache.xmlgraphics:batik-anim",
@@ -3042,6 +3585,16 @@
       "org.assertj:assertj-core",
       "org.freemarker:freemarker",
       "org.glassfish:javax.el",
+      "org.graalvm.js:js-language",
+      "org.graalvm.polyglot:polyglot",
+      "org.graalvm.regex:regex",
+      "org.graalvm.sdk:collections",
+      "org.graalvm.sdk:jniutils",
+      "org.graalvm.sdk:nativeimage",
+      "org.graalvm.sdk:word",
+      "org.graalvm.shadowed:icu4j",
+      "org.graalvm.shadowed:xz",
+      "org.graalvm.truffle:truffle-api",
       "org.hamcrest:hamcrest-core",
       "org.hibernate:hibernate-validator",
       "org.jacoco:org.jacoco.core",
@@ -3061,6 +3614,7 @@
       "org.junit.platform:junit-platform-reporting",
       "org.junit.platform:junit-platform-testkit",
       "org.mockito:mockito-core",
+      "org.mozilla:rhino",
       "org.mvel:mvel2",
       "org.objenesis:objenesis",
       "org.openjdk.jmh:jmh-core",
@@ -3127,9 +3681,24 @@
         "reactor.core.scheduler.ReactorBlockHoundIntegration"
       ]
     },
+    "org.apache-extras.beanshell:bsh": {
+      "javax.script.ScriptEngineFactory": [
+        "bsh.engine.BshScriptEngineFactory"
+      ]
+    },
     "org.apache.commons:commons-jexl": {
       "javax.script.ScriptEngineFactory": [
         "org.apache.commons.jexl2.scripting.JexlScriptEngineFactory"
+      ]
+    },
+    "org.apache.commons:commons-jexl3": {
+      "javax.script.ScriptEngineFactory": [
+        "org.apache.commons.jexl3.scripting.JexlScriptEngineFactory"
+      ]
+    },
+    "org.apache.groovy:groovy": {
+      "org.codehaus.groovy.transform.ASTTransformation": [
+        "groovy.grape.GrabAnnotationTransformation"
       ]
     },
     "org.apache.logging.log4j:log4j-api": {
@@ -3193,6 +3762,78 @@
         "org.apache.xmlgraphics.image.writer.internal.TIFFImageWriter"
       ]
     },
+    "org.graalvm.js:js-language": {
+      "com.oracle.truffle.api.provider.TruffleLanguageProvider": [
+        "com.oracle.truffle.js.lang.JavaScriptLanguageProvider"
+      ],
+      "com.oracle.truffle.js.runtime.Evaluator": [
+        "com.oracle.truffle.js.parser.GraalJSEvaluator"
+      ]
+    },
+    "org.graalvm.polyglot:polyglot": {
+      "org.graalvm.home.HomeFinder": [
+        "org.graalvm.home.impl.DefaultHomeFinder"
+      ]
+    },
+    "org.graalvm.regex:regex": {
+      "com.oracle.truffle.api.provider.TruffleLanguageProvider": [
+        "com.oracle.truffle.regex.RegexLanguageProvider"
+      ]
+    },
+    "org.graalvm.sdk:jniutils": {
+      "org.graalvm.jniutils.JNIEntryPointProvider": [
+        "org.graalvm.jniutils.JNIExceptionWrapperEntryPointsJNIProvider"
+      ]
+    },
+    "org.graalvm.sdk:nativeimage": {
+      "org.graalvm.nativeimage.Platform": [
+        "org.graalvm.nativeimage.Platform$ANDROID_AARCH64",
+        "org.graalvm.nativeimage.Platform$IOS_AARCH64",
+        "org.graalvm.nativeimage.Platform$IOS_AMD64",
+        "org.graalvm.nativeimage.Platform$LINUX_AARCH64",
+        "org.graalvm.nativeimage.Platform$LINUX_AMD64",
+        "org.graalvm.nativeimage.Platform$LINUX_RISCV64",
+        "org.graalvm.nativeimage.Platform$MACOS_AARCH64",
+        "org.graalvm.nativeimage.Platform$MACOS_AMD64",
+        "org.graalvm.nativeimage.Platform$WINDOWS_AARCH64",
+        "org.graalvm.nativeimage.Platform$WINDOWS_AMD64"
+      ]
+    },
+    "org.graalvm.truffle:truffle-api": {
+      "com.oracle.truffle.api.instrumentation.provider.TruffleInstrumentProvider": [
+        "com.oracle.truffle.api.debug.impl.DebuggerInstrumentProvider",
+        "com.oracle.truffle.sandbox.SandboxInstrumentProvider"
+      ],
+      "com.oracle.truffle.api.provider.InternalResourceProvider": [
+        "com.oracle.truffle.polyglot.JDKSupportLibTruffleAttachResourceProvider"
+      ],
+      "org.graalvm.jniutils.JNIEntryPointProvider": [
+        "com.oracle.truffle.polyglot.isolate.ForeignDirectoryStreamGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignExecutionEventConsumerGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignFileSystemGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignHostLanguageServiceGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignInputStreamGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignLogHandlerGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignMessageEndpointGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignMessageTransportGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignOutputStreamGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignPathGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignPathIteratorGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignPolyglotHostServiceGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignPolyglotHostServicesGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignProcessGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignProcessHandlerGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignReflectionLibraryDispatchGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignSeekableByteChannelGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignSourcePredicateGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.ForeignStringPredicateGenNativeToHSEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.NativeReflectionLibrarySupportNativeGuestToHostDispatchEndPointJNIProvider",
+        "com.oracle.truffle.polyglot.isolate.PolyglotIsolateCreateExceptionJNIProvider"
+      ],
+      "org.graalvm.polyglot.impl.AbstractPolyglotImpl": [
+        "com.oracle.truffle.polyglot.PolyglotImpl"
+      ]
+    },
     "org.hibernate:hibernate-validator": {
       "javax.validation.spi.ValidationProvider": [
         "org.hibernate.validator.HibernateValidator"
@@ -3221,6 +3862,11 @@
     "org.junit.platform:junit-platform-reporting": {
       "org.junit.platform.launcher.TestExecutionListener": [
         "org.junit.platform.reporting.open.xml.OpenTestReportGeneratingListener"
+      ]
+    },
+    "org.mozilla:rhino": {
+      "org.mozilla.javascript.RegExpLoader": [
+        "org.mozilla.javascript.regexp.RegExpLoaderImpl"
       ]
     },
     "org.mvel:mvel2": {

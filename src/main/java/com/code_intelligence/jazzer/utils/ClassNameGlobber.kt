@@ -55,6 +55,11 @@ private val BASE_EXCLUDED_CLASS_NAME_GLOBS =
         "org.mockito.**", // can cause instrumentation cycles
         "net.bytebuddy.**", // ignore Byte Buddy, though it's probably shaded
         "org.jetbrains.**", // ignore JetBrains products (coverage agent)
+        // Classes generated at runtime
+        // Mozilla Rhino compiles every evaluated script into new classes by default. As each class
+        // gets new coverage counters, every input would appear to increase coverage until the
+        // fuzzer runs out of coverage counters.
+        "org.mozilla.javascript.gen.**",
     ) + if (IS_BAZEL_COVERAGE_RUN) ADDITIONAL_EXCLUDED_NAME_GLOBS_FOR_BAZEL_COVERAGE else listOf()
 
 class ClassNameGlobber(

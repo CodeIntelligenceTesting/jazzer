@@ -85,6 +85,8 @@ Both flags take a list of glob patterns for the java class name separated by col
 
 By default, JVM-internal classes and Java as well as Kotlin standard library classes are not instrumented,
 so these do not need to be excluded manually.
+Neither are the classes that Mozilla Rhino generates when it compiles JavaScript (`org.mozilla.javascript.gen.**`),
+as Rhino creates new ones for every script it evaluates.
 
 ## Trace Instrumentation
 

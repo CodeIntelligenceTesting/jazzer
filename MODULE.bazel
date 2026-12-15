@@ -88,13 +88,29 @@ TEST_MAVEN_ARTIFACTS = [
     "junit:junit:4.13.2",
     "ognl:ognl:3.4.10",
     "org.apache.commons:commons-jexl:2.1.1",
+    "org.apache.commons:commons-jexl3:3.7.1",
+    "org.apache-extras.beanshell:bsh:2.0b6",
     "org.assertj:assertj-core:3.27.7",
     "org.freemarker:freemarker:2.3.34",
+    "org.graalvm.js:js-language:25.6.5.1",
+    "org.graalvm.polyglot:polyglot:25.6.5.1",
+    "org.graalvm.regex:regex:25.6.5.1",  # Dependency of js-language, declared so that it's testonly
+    "org.graalvm.truffle:truffle-api:25.6.5.1",  # Dependency of js-language, declared so that it's testonly
     "org.jacoco:org.jacoco.core:0.8.14",
     "org.mockito:mockito-core:5.21.0",
+    "org.mozilla:rhino:1.9.3",
     "org.mvel:mvel2:2.5.2.Final",
     "org.openjdk.jmh:jmh-core:1.37",
     "org.openjdk.jmh:jmh-generator-annprocess:1.37",
+]
+
+# Dependencies used to support Jazzer's own tests whose later versions require a newer Java version
+# than Jazzer's tests run on. Not updated by Renovate.
+TEST_MAVEN_ARTIFACTS_JAVA8 = [
+    # keep sorted
+    "org.apache.groovy:groovy:4.0.33",  # 5.0 and later require Java 11
+    "org.apache.groovy:groovy-templates:4.0.33",  # 5.0 and later require Java 11
+    "org.apache.groovy:groovy-xml:4.0.33",  # Dependency of groovy-templates, declared so that it's testonly
 ]
 
 # **WARNING**: These Maven dependencies may have known vulnerabilities that Jazzer is supposed to
@@ -161,7 +177,7 @@ maven.override(
         group = coordinate.split(":")[0],
         version = coordinate.split(":")[2],
     )
-    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + VULNERABLE_TEST_MAVEN_ARTIFACTS
+    for coordinate in TEST_MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS_FIXED + TEST_MAVEN_ARTIFACTS_JAVA8 + VULNERABLE_TEST_MAVEN_ARTIFACTS
 ]
 
 maven.install(
@@ -294,6 +310,28 @@ http_jar(
     name = "clojure_core_specs_alpha_jar",
     sha256 = "06eea8c070bbe45c158567e443439681bc8c46e9123414f81bfa32ba42d6cbc8",
     url = "https://repo1.maven.org/maven2/org/clojure/core.specs.alpha/0.2.62/core.specs.alpha-0.2.62.jar",
+)
+
+# Groovy 2.5, the last release before Groovy 3 replaced the parser based on ANTLR 2.
+http_jar(
+    name = "groovy_legacy_jar",
+    sha256 = "fe3238310d2334b37ed8e6ed219f8a33429eae6548085e822e4d1aad3a471579",
+    url = "https://repo1.maven.org/maven2/org/codehaus/groovy/groovy/2.5.23/groovy-2.5.23.jar",
+)
+
+# JEXL 3.2, the last release before JEXL 3.3 restricted the Java classes that scripts can use by default.
+http_jar(
+    name = "jexl3_legacy_jar",
+    sha256 = "0e40a3730b96bf6f2ebbf62552726c1655dba1abaf86ebc4bd14295feea240f6",
+    url = "https://repo1.maven.org/maven2/org/apache/commons/commons-jexl3/3.2.1/commons-jexl3-3.2.1.jar",
+)
+
+# Runtime dependency of @jexl3_legacy_jar. Fetched as a plain jar as declaring it as a test Maven
+# artifact would make it testonly, which other Maven artifacts that depend on it aren't.
+http_jar(
+    name = "jexl3_legacy_commons_logging_jar",
+    sha256 = "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+    url = "https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar",
 )
 
 http_jar(

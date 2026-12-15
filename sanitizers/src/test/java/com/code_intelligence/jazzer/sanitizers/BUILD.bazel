@@ -26,11 +26,27 @@ java_junit5_test(
         "@maven//:javax_validation_validation_api",
         "@maven//:ognl_ognl",
         "@maven//:org_apache_commons_commons_jexl",
+        "@maven//:org_apache_commons_commons_jexl3",
+        "@maven//:org_apache_extras_beanshell_bsh",
+        "@maven//:org_apache_groovy_groovy",
         "@maven//:org_freemarker_freemarker",
+        "@maven//:org_graalvm_js_js_language",
         "@maven//:org_junit_jupiter_junit_jupiter_api",
         "@maven//:org_junit_jupiter_junit_jupiter_params",
+        "@maven//:org_mozilla_rhino",
         "@maven//:org_mvel_mvel2",
         "@maven//:org_springframework_cloud_spring_cloud_function_context",
         "@maven//:org_springframework_cloud_spring_cloud_function_core",
+    ],
+)
+
+java_junit5_test(
+    name = "ScriptEngineInjectionTest",
+    srcs = ["ScriptEngineInjectionTest.java"],
+    deps = JUNIT5_DEPS + [
+        "//sanitizers/src/main/java/com/code_intelligence/jazzer/sanitizers:script_engine_injection",
+        "@maven//:com_google_truth_truth",
+        "@maven//:org_apache_commons_commons_jexl3",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
     ],
 )
