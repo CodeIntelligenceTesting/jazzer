@@ -39,6 +39,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
+import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -153,6 +154,21 @@ public class ArgumentsMutatorFuzzTest {
 
   @SelfFuzzTest
   void fuzzTime(LocalDate date, LocalTime time, LocalDateTime dateTime) {}
+
+  // The last parameter is serialized without a length prefix, unlike the others.
+  @SelfFuzzTest
+  void fuzzBigIntegers(
+      BigInteger nullable,
+      @NotNull @WithSize(max = 3) List<@NotNull BigInteger> list,
+      @NotNull BigInteger last) {
+    if (nullable != null) assertWithinLimits(nullable);
+    list.forEach(ArgumentsMutatorFuzzTest::assertWithinLimits);
+    assertWithinLimits(last);
+  }
+
+  private static void assertWithinLimits(BigInteger value) {
+    assertThat(value.toByteArray().length).isAtMost(1000);
+  }
 
   @SelfFuzzTest
   void fuzz_Arrays(
