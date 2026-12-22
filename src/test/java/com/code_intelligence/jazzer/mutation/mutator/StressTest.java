@@ -87,6 +87,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Array;
+import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -814,6 +815,12 @@ public class StressTest {
             all(
                 manyDistinctElements(),
                 contains(BigInteger.ZERO, BigInteger.ONE, BigInteger.ONE.negate())),
+            manyDistinctElements()),
+        arguments(
+            new TypeHolder<@NotNull BigDecimal>() {}.annotatedType(),
+            "BigDecimal",
+            false,
+            manyDistinctElements(),
             manyDistinctElements()),
         arguments(
             new TypeHolder<@NotNull LocalDate>() {}.annotatedType(),
