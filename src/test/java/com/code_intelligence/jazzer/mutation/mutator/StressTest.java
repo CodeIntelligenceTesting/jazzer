@@ -87,6 +87,8 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Array;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -806,6 +808,20 @@ public class StressTest {
             // See "Short" case.
             expectedNumberOfDistinctElements(
                 1L << Integer.SIZE, NUM_INITS * NUM_MUTATE_PER_INIT * 9 / 10)),
+        arguments(
+            new TypeHolder<@NotNull BigInteger>() {}.annotatedType(),
+            "BigInteger",
+            false,
+            all(
+                manyDistinctElements(),
+                contains(BigInteger.ZERO, BigInteger.ONE, BigInteger.ONE.negate())),
+            manyDistinctElements()),
+        arguments(
+            new TypeHolder<@NotNull BigDecimal>() {}.annotatedType(),
+            "BigDecimal",
+            false,
+            manyDistinctElements(),
+            manyDistinctElements()),
         arguments(
             new TypeHolder<@NotNull LocalDate>() {}.annotatedType(),
             "LocalDate",

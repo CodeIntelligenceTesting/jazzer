@@ -36,6 +36,8 @@ public final class LangMutators {
         new BooleanMutatorFactory(),
         new FloatingPointMutatorFactory(),
         new IntegralMutatorFactory(),
+        new BigIntegerMutatorFactory(),
+        new BigDecimalMutatorFactory(),
         new StringMutatorFactory(),
         new EnumMutatorFactory(),
         new InputStreamMutatorFactory(),
